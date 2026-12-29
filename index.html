@@ -179,6 +179,47 @@ h1{font-size:clamp(26px,4vw,36px)}
 .fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:22px 0 0;font-size:16px}.fb a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
 .about p+p{margin-top:8px}
 .about p{max-width:76ch;margin:0}
+body[data-mode=home] :is(#gPuz,#gSand,.levels,#closeBtn,.banner),body[data-mode=puzzles] :is(#home,#gSand),body[data-mode=sandbox] :is(#gPuz,#home,.levels,.banner){display:none!important}
+.close{width:44px;min-height:44px;padding:0;display:grid;place-items:center}.close svg{width:22px;height:22px}
+.home{display:grid;gap:28px;align-items:center;padding:10px 0 26px}
+.menu{display:grid;gap:12px;max-width:460px;margin:0 auto;width:100%}
+.menu button{text-align:left;padding:18px 20px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);cursor:pointer;display:grid;gap:3px;min-height:84px}
+.menu b{font-family:var(--display);font-size:23px;line-height:1.15}.menu span{color:var(--muted);font-size:15px;line-height:1.35}
+.menu button:not(:disabled):hover{border-color:var(--lg3)}.menu button:disabled{opacity:.55;cursor:not-allowed;border-style:dashed}
+.homeR{display:none}.homeR canvas{width:100%;aspect-ratio:1;display:block;border-radius:18px;background:#0a0f2c}
+body[data-mode=home] .top h1{margin:0 auto}
+body[data-mode=home] .logo{height:112px}
+.sand{padding-top:4px}
+.sbGrid{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 20px}
+.sbStage{border-radius:12px;overflow:hidden;position:relative;background:#0a0f2c;margin:0 auto}.sbStage>canvas{display:block;touch-action:pan-x pan-y;cursor:pointer}.sbStage.zoomed>canvas{touch-action:none;cursor:grab}.sbMain{min-width:0}
+.sbZoom{position:absolute;left:8px;bottom:8px;display:grid;gap:4px}.sbZoom button{width:44px;height:44px;border-radius:10px;border:1px solid rgba(170,185,255,.35);background:rgba(20,28,77,.85);color:#eef1ff;display:grid;place-items:center;cursor:pointer;padding:0}.sbZoom button:disabled{opacity:.45;cursor:default}.sbZoom svg,#sbPlot svg{width:22px;height:22px}.sbZoom [hidden],.sbEnv[hidden],.sbEnv [hidden]{display:none}
+.sbEnv{position:relative;margin-top:8px;border-radius:12px;overflow:hidden}.sbEnv canvas{display:block;width:100%;cursor:pointer}.sbEb{position:absolute;right:4px;top:0;display:flex;max-width:55%;overflow-x:auto}.sbEb button{width:38px;height:40px;flex:none;border:0;background:none;padding:2px 3px 16px;color:#eef1ff;font:700 13px/20px var(--body);cursor:pointer;background:linear-gradient(#26317a,#26317a) center 1px/32px 21px no-repeat}.sbEb [aria-pressed=true]{color:#0a0f2c;background-image:linear-gradient(#eef1ff,#eef1ff)}
+.sbMrow{display:flex;gap:6px}.sbMrow p{flex:1;min-width:0}#sbPlot{width:46px;min-height:44px;padding:0;display:grid;place-items:center;flex:none}#sbPlot[aria-pressed=true]{outline:2px solid var(--lg3);outline-offset:-2px}
+.sbSide{display:grid;gap:8px;align-content:start;min-width:0}.sbSide p{margin:0}
+.sbmsg{font-size:14.5px;line-height:1.35;padding:6px 10px;border-radius:10px;background:var(--chip);min-height:40px;display:flex;align-items:center}
+.sbmsg.e{background:color-mix(in srgb,#ff3c46 20%,var(--panel));font-weight:700}.sbmsg.w{background:color-mix(in srgb,#ffbe3c 24%,var(--panel))}
+.sbPal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+.sbPal button{padding:3px 2px 4px;border-radius:10px;border:1.5px solid transparent;background:#141c4d;color:#eef1ff;cursor:pointer;display:grid;justify-items:center;gap:1px;min-width:0}
+.sbPal canvas{width:44px;height:30px}.sbPal span{font-size:11.5px;font-weight:700;line-height:1.1;text-align:center}
+.sbPal [aria-pressed=true]{border-color:var(--lg3);background:#26317a}
+.sbInsp{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:grid;gap:6px}
+.sbInsp h3{margin:0;font-family:var(--display);font-size:17px;line-height:1.25}.sbBar .btn:disabled{opacity:.4;cursor:default}
+.sbCL{color:var(--muted);font-size:13.5px;line-height:1.3}
+#sbDesc{font-size:14px;line-height:1.35;color:var(--muted)}#sbDesc:empty,#sbPar:empty{display:none}#sbPar{display:grid;gap:6px}
+.sbr{display:grid;grid-template-columns:1fr auto;font-size:14.5px;font-weight:700}.sbr output{font-variant-numeric:tabular-nums}.sbr input{grid-column:1/3;width:100%;height:26px;margin:0;accent-color:var(--dip)}
+.sbPop{position:absolute;display:flex;background:#eef1ff;border-radius:12px;padding:2px;box-shadow:0 4px 18px rgba(0,0,0,.5);z-index:2}.sbPop.v{flex-direction:column}
+.sbPop button{width:44px;height:44px;border:0;background:none;color:#141c4d;border-radius:10px;cursor:pointer;display:grid;place-items:center;padding:0}.sbPop button:hover{background:#cfd6fb}.sbPop svg{width:23px;height:23px}#sbDel{color:#b3122e}.sbPop[hidden],.sbPop button[hidden],.sbMeas[hidden]{display:none}
+.sbMeas{display:flex;gap:6px;overflow-x:auto;min-width:0}.sbMeas button{flex:1 0 212px;display:flex;gap:9px;align-items:center;text-align:left;padding:5px 9px 5px 5px;border-radius:12px;border:1.5px solid transparent;background:#141c4d;color:#eef1ff;cursor:pointer}.sbMeas [aria-pressed=true]{border-color:var(--lg3)}
+.sbMeas canvas{width:60px;height:60px;flex:none}.sbMeas span{display:grid;line-height:1.3;white-space:nowrap}.sbMeas b{font-size:12.5px;color:#aeb9f0}.sbMeas i{font-style:normal;font-weight:700;font-size:14.5px;font-variant-numeric:tabular-nums}.sbMeas i+i{font-size:13px;font-weight:400}
+.sbOut{margin:0;font-size:14px}.sbOut:empty{display:none}.sbOut div{display:flex;justify-content:space-between;gap:8px;padding:2px 0}.sbOut dt{color:var(--muted)}.sbOut dd{margin:0;font-weight:700;text-align:right}
+.sbBar{display:grid;grid-template-columns:1.15fr .85fr 1.1fr;gap:6px}.sbBar .btn{font-size:14.5px;min-height:44px;padding:4px 8px;min-width:0}
+@media (max-width:899px){body:not([data-mode=home]) .tag{display:none}}
+@media (min-width:900px){.home{grid-template-columns:minmax(0,1fr) minmax(0,440px);padding:26px 0 40px}.homeR{display:block}.sbMeas{flex-direction:column}.sbMeas{max-height:240px;overflow:hidden auto}.sbMeas button{flex:none}.sbGrid{grid-template-columns:minmax(0,1fr) 316px;gap:20px}.sbStage{margin:0}}
+@media (max-width:640px){body[data-mode=home] .top{justify-content:center}body[data-mode=home] .top h1{width:100%;display:grid;justify-items:center;order:2;padding:6px 0}body[data-mode=home] .logo{height:92px}body[data-mode=home] .aud{margin-left:auto}
+  #sbZi,#sbZo{display:none!important}
+  .sbMeas button{flex:1 0 auto;gap:7px;padding:4px 7px 4px 4px}.sbMeas canvas{width:44px;height:44px}.sbMeas b{font-size:12px}.sbMeas i{font-size:13px}.sbMeas i+i{font-size:12px}
+  .lang .lf{display:none}.lang{min-width:44px;text-align:center}.logo{height:42px}}
+@media (min-width:641px){.lang .ls{display:none}}
 html[lang=en] div[lang=de],html[lang=de] div[lang=en]{display:none}
 @media (max-width:999px){.tooldesc,.dial p,.pole p{display:none}}
 @media (max-height:860px){.tooldesc,.dial p,.pole p{display:none}}
@@ -229,7 +270,7 @@ details.real ul{padding-left:20px}
 @media (prefers-reduced-motion: reduce){.banner.show{animation:none}}
 </style>
 </head>
-<body>
+<body data-mode="home">
 <div class="wrap">
   <header class="top">
     <h1><b class="vh">Beamline</b><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 612 254" aria-hidden="true" class="logo"><defs><linearGradient id="lgb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset="1" style="stop-color:var(--lg2)"/></linearGradient><filter id="lgg" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs><g style="fill:var(--lg4)"><rect x="5" y="6" width="18" height="18" rx="2.5"/><rect x="25" y="6" width="18" height="18" rx="2.5"/><rect x="45" y="6" width="18" height="18" rx="2.5"/><rect x="65" y="6" width="18" height="18" rx="2.5"/><rect x="5" y="26" width="18" height="18" rx="2.5"/><rect x="85" y="26" width="18" height="18" rx="2.5"/><rect x="5" y="46" width="18" height="18" rx="2.5"/><rect x="85" y="46" width="18" height="18" rx="2.5"/><rect x="5" y="66" width="18" height="18" rx="2.5"/><rect x="25" y="66" width="18" height="18" rx="2.5"/><rect x="45" y="66" width="18" height="18" rx="2.5"/><rect x="65" y="66" width="18" height="18" rx="2.5"/><rect x="5" y="86" width="18" height="18" rx="2.5"/><rect x="85" y="86" width="18" height="18" rx="2.5"/><rect x="5" y="106" width="18" height="18" rx="2.5"/><rect x="85" y="106" width="18" height="18" rx="2.5"/><rect x="5" y="126" width="18" height="18" rx="2.5"/><rect x="25" y="126" width="18" height="18" rx="2.5"/><rect x="45" y="126" width="18" height="18" rx="2.5"/><rect x="65" y="126" width="18" height="18" rx="2.5"/><rect x="145" y="46" width="18" height="18" rx="2.5"/><rect x="165" y="46" width="18" height="18" rx="2.5"/><rect x="185" y="46" width="18" height="18" rx="2.5"/><rect x="125" y="66" width="18" height="18" rx="2.5"/><rect x="205" y="66" width="18" height="18" rx="2.5"/><rect x="125" y="86" width="18" height="18" rx="2.5"/><rect x="145" y="86" width="18" height="18" rx="2.5"/><rect x="165" y="86" width="18" height="18" rx="2.5"/><rect x="185" y="86" width="18" height="18" rx="2.5"/><rect x="205" y="86" width="18" height="18" rx="2.5"/><rect x="125" y="106" width="18" height="18" rx="2.5"/><rect x="145" y="126" width="18" height="18" rx="2.5"/><rect x="165" y="126" width="18" height="18" rx="2.5"/><rect x="185" y="126" width="18" height="18" rx="2.5"/><rect x="205" y="126" width="18" height="18" rx="2.5"/><rect x="265" y="46" width="18" height="18" rx="2.5"/><rect x="285" y="46" width="18" height="18" rx="2.5"/><rect x="305" y="46" width="18" height="18" rx="2.5"/><rect x="325" y="66" width="18" height="18" rx="2.5"/><rect x="265" y="86" width="18" height="18" rx="2.5"/><rect x="285" y="86" width="18" height="18" rx="2.5"/><rect x="305" y="86" width="18" height="18" rx="2.5"/><rect x="325" y="86" width="18" height="18" rx="2.5"/><rect x="245" y="106" width="18" height="18" rx="2.5"/><rect x="325" y="106" width="18" height="18" rx="2.5"/><rect x="265" y="126" width="18" height="18" rx="2.5"/><rect x="285" y="126" width="18" height="18" rx="2.5"/><rect x="305" y="126" width="18" height="18" rx="2.5"/><rect x="325" y="126" width="18" height="18" rx="2.5"/><rect x="365" y="46" width="18" height="18" rx="2.5"/><rect x="385" y="46" width="18" height="18" rx="2.5"/><rect x="405" y="46" width="18" height="18" rx="2.5"/><rect x="445" y="46" width="18" height="18" rx="2.5"/><rect x="465" y="46" width="18" height="18" rx="2.5"/><rect x="365" y="66" width="18" height="18" rx="2.5"/><rect x="425" y="66" width="18" height="18" rx="2.5"/><rect x="485" y="66" width="18" height="18" rx="2.5"/><rect x="365" y="86" width="18" height="18" rx="2.5"/><rect x="425" y="86" width="18" height="18" rx="2.5"/><rect x="485" y="86" width="18" height="18" rx="2.5"/><rect x="365" y="106" width="18" height="18" rx="2.5"/><rect x="425" y="106" width="18" height="18" rx="2.5"/><rect x="485" y="106" width="18" height="18" rx="2.5"/><rect x="365" y="126" width="18" height="18" rx="2.5"/><rect x="425" y="126" width="18" height="18" rx="2.5"/><rect x="485" y="126" width="18" height="18" rx="2.5"/></g><g fill="url(#lgb)"><rect x="1" y="1" width="18" height="18" rx="2.5"/><rect x="21" y="1" width="18" height="18" rx="2.5"/><rect x="41" y="1" width="18" height="18" rx="2.5"/><rect x="61" y="1" width="18" height="18" rx="2.5"/><rect x="1" y="21" width="18" height="18" rx="2.5"/><rect x="81" y="21" width="18" height="18" rx="2.5"/><rect x="1" y="41" width="18" height="18" rx="2.5"/><rect x="81" y="41" width="18" height="18" rx="2.5"/><rect x="1" y="61" width="18" height="18" rx="2.5"/><rect x="21" y="61" width="18" height="18" rx="2.5"/><rect x="41" y="61" width="18" height="18" rx="2.5"/><rect x="61" y="61" width="18" height="18" rx="2.5"/><rect x="1" y="81" width="18" height="18" rx="2.5"/><rect x="81" y="81" width="18" height="18" rx="2.5"/><rect x="1" y="101" width="18" height="18" rx="2.5"/><rect x="81" y="101" width="18" height="18" rx="2.5"/><rect x="1" y="121" width="18" height="18" rx="2.5"/><rect x="21" y="121" width="18" height="18" rx="2.5"/><rect x="41" y="121" width="18" height="18" rx="2.5"/><rect x="61" y="121" width="18" height="18" rx="2.5"/><rect x="141" y="41" width="18" height="18" rx="2.5"/><rect x="161" y="41" width="18" height="18" rx="2.5"/><rect x="181" y="41" width="18" height="18" rx="2.5"/><rect x="121" y="61" width="18" height="18" rx="2.5"/><rect x="201" y="61" width="18" height="18" rx="2.5"/><rect x="121" y="81" width="18" height="18" rx="2.5"/><rect x="141" y="81" width="18" height="18" rx="2.5"/><rect x="161" y="81" width="18" height="18" rx="2.5"/><rect x="181" y="81" width="18" height="18" rx="2.5"/><rect x="201" y="81" width="18" height="18" rx="2.5"/><rect x="121" y="101" width="18" height="18" rx="2.5"/><rect x="141" y="121" width="18" height="18" rx="2.5"/><rect x="161" y="121" width="18" height="18" rx="2.5"/><rect x="181" y="121" width="18" height="18" rx="2.5"/><rect x="201" y="121" width="18" height="18" rx="2.5"/><rect x="261" y="41" width="18" height="18" rx="2.5"/><rect x="281" y="41" width="18" height="18" rx="2.5"/><rect x="301" y="41" width="18" height="18" rx="2.5"/><rect x="321" y="61" width="18" height="18" rx="2.5"/><rect x="261" y="81" width="18" height="18" rx="2.5"/><rect x="281" y="81" width="18" height="18" rx="2.5"/><rect x="301" y="81" width="18" height="18" rx="2.5"/><rect x="321" y="81" width="18" height="18" rx="2.5"/><rect x="241" y="101" width="18" height="18" rx="2.5"/><rect x="321" y="101" width="18" height="18" rx="2.5"/><rect x="261" y="121" width="18" height="18" rx="2.5"/><rect x="281" y="121" width="18" height="18" rx="2.5"/><rect x="301" y="121" width="18" height="18" rx="2.5"/><rect x="321" y="121" width="18" height="18" rx="2.5"/><rect x="361" y="41" width="18" height="18" rx="2.5"/><rect x="381" y="41" width="18" height="18" rx="2.5"/><rect x="401" y="41" width="18" height="18" rx="2.5"/><rect x="441" y="41" width="18" height="18" rx="2.5"/><rect x="461" y="41" width="18" height="18" rx="2.5"/><rect x="361" y="61" width="18" height="18" rx="2.5"/><rect x="421" y="61" width="18" height="18" rx="2.5"/><rect x="481" y="61" width="18" height="18" rx="2.5"/><rect x="361" y="81" width="18" height="18" rx="2.5"/><rect x="421" y="81" width="18" height="18" rx="2.5"/><rect x="481" y="81" width="18" height="18" rx="2.5"/><rect x="361" y="101" width="18" height="18" rx="2.5"/><rect x="421" y="101" width="18" height="18" rx="2.5"/><rect x="481" y="101" width="18" height="18" rx="2.5"/><rect x="361" y="121" width="18" height="18" rx="2.5"/><rect x="421" y="121" width="18" height="18" rx="2.5"/><rect x="481" y="121" width="18" height="18" rx="2.5"/></g><g fill="#fff" opacity=".38"><rect x="3" y="3" width="14" height="3.5" rx="1.5"/><rect x="23" y="3" width="14" height="3.5" rx="1.5"/><rect x="43" y="3" width="14" height="3.5" rx="1.5"/><rect x="63" y="3" width="14" height="3.5" rx="1.5"/><rect x="3" y="23" width="14" height="3.5" rx="1.5"/><rect x="83" y="23" width="14" height="3.5" rx="1.5"/><rect x="3" y="43" width="14" height="3.5" rx="1.5"/><rect x="83" y="43" width="14" height="3.5" rx="1.5"/><rect x="3" y="63" width="14" height="3.5" rx="1.5"/><rect x="23" y="63" width="14" height="3.5" rx="1.5"/><rect x="43" y="63" width="14" height="3.5" rx="1.5"/><rect x="63" y="63" width="14" height="3.5" rx="1.5"/><rect x="3" y="83" width="14" height="3.5" rx="1.5"/><rect x="83" y="83" width="14" height="3.5" rx="1.5"/><rect x="3" y="103" width="14" height="3.5" rx="1.5"/><rect x="83" y="103" width="14" height="3.5" rx="1.5"/><rect x="3" y="123" width="14" height="3.5" rx="1.5"/><rect x="23" y="123" width="14" height="3.5" rx="1.5"/><rect x="43" y="123" width="14" height="3.5" rx="1.5"/><rect x="63" y="123" width="14" height="3.5" rx="1.5"/><rect x="143" y="43" width="14" height="3.5" rx="1.5"/><rect x="163" y="43" width="14" height="3.5" rx="1.5"/><rect x="183" y="43" width="14" height="3.5" rx="1.5"/><rect x="123" y="63" width="14" height="3.5" rx="1.5"/><rect x="203" y="63" width="14" height="3.5" rx="1.5"/><rect x="123" y="83" width="14" height="3.5" rx="1.5"/><rect x="143" y="83" width="14" height="3.5" rx="1.5"/><rect x="163" y="83" width="14" height="3.5" rx="1.5"/><rect x="183" y="83" width="14" height="3.5" rx="1.5"/><rect x="203" y="83" width="14" height="3.5" rx="1.5"/><rect x="123" y="103" width="14" height="3.5" rx="1.5"/><rect x="143" y="123" width="14" height="3.5" rx="1.5"/><rect x="163" y="123" width="14" height="3.5" rx="1.5"/><rect x="183" y="123" width="14" height="3.5" rx="1.5"/><rect x="203" y="123" width="14" height="3.5" rx="1.5"/><rect x="263" y="43" width="14" height="3.5" rx="1.5"/><rect x="283" y="43" width="14" height="3.5" rx="1.5"/><rect x="303" y="43" width="14" height="3.5" rx="1.5"/><rect x="323" y="63" width="14" height="3.5" rx="1.5"/><rect x="263" y="83" width="14" height="3.5" rx="1.5"/><rect x="283" y="83" width="14" height="3.5" rx="1.5"/><rect x="303" y="83" width="14" height="3.5" rx="1.5"/><rect x="323" y="83" width="14" height="3.5" rx="1.5"/><rect x="243" y="103" width="14" height="3.5" rx="1.5"/><rect x="323" y="103" width="14" height="3.5" rx="1.5"/><rect x="263" y="123" width="14" height="3.5" rx="1.5"/><rect x="283" y="123" width="14" height="3.5" rx="1.5"/><rect x="303" y="123" width="14" height="3.5" rx="1.5"/><rect x="323" y="123" width="14" height="3.5" rx="1.5"/><rect x="363" y="43" width="14" height="3.5" rx="1.5"/><rect x="383" y="43" width="14" height="3.5" rx="1.5"/><rect x="403" y="43" width="14" height="3.5" rx="1.5"/><rect x="443" y="43" width="14" height="3.5" rx="1.5"/><rect x="463" y="43" width="14" height="3.5" rx="1.5"/><rect x="363" y="63" width="14" height="3.5" rx="1.5"/><rect x="423" y="63" width="14" height="3.5" rx="1.5"/><rect x="483" y="63" width="14" height="3.5" rx="1.5"/><rect x="363" y="83" width="14" height="3.5" rx="1.5"/><rect x="423" y="83" width="14" height="3.5" rx="1.5"/><rect x="483" y="83" width="14" height="3.5" rx="1.5"/><rect x="363" y="103" width="14" height="3.5" rx="1.5"/><rect x="423" y="103" width="14" height="3.5" rx="1.5"/><rect x="483" y="103" width="14" height="3.5" rx="1.5"/><rect x="363" y="123" width="14" height="3.5" rx="1.5"/><rect x="423" y="123" width="14" height="3.5" rx="1.5"/><rect x="483" y="123" width="14" height="3.5" rx="1.5"/></g><g filter="url(#lgg)" class="glow" opacity=".75" style="fill:var(--lg3)"><g transform="translate(292 214) rotate(-9) scale(0.16 -0.16) skewX(0)"><path transform="translate(0 0)" d="M189 100Q261 182 375.0 320.0Q489 458 543.0 516.0Q597 574 636 604Q727 672 821 672Q842 672 868.5 655.0Q895 638 895 602Q895 567 828 494Q795 458 732.5 420.5Q670 383 593 360Q564 355 550.5 355.0Q537 355 537.0 358.0Q537 361 544 365Q628 411 732.5 504.0Q837 597 837 626Q837 630 831.5 630.0Q826 630 819.5 628.0Q813 626 805.0 624.0Q797 622 771.0 607.5Q745 593 716.5 571.5Q688 550 645.5 505.5Q603 461 560 403Q395 172 346 119Q338 110 326 97Q351 94 401.0 90.0Q451 86 468.5 83.5Q486 81 520.0 73.0Q554 65 574 53Q626 21 674 -34Q685 -46 685.0 -50.0Q685 -54 682 -54Q677 -54 669 -50Q654 -46 625.5 -39.0Q597 -32 503.0 -21.0Q409 -10 330.5 -10.0Q252 -10 216 -11Q163 -61 67.0 -104.0Q-29 -147 -77.5 -147.0Q-126 -147 -169.0 -121.5Q-212 -96 -212 -53Q-212 -22 -165 15Q-57 100 189 100ZM-157 -82Q-157 -92 -133 -95Q-102 -95 -80.0 -91.5Q-58 -88 -15.5 -69.0Q27 -50 74 -13Q10 -13 -73.5 -36.0Q-157 -59 -157 -82Z"/><path transform="translate(595 0)" d="M351 495Q361 495 364 491Q378 474 378.0 463.5Q378 453 372.0 445.5Q366 438 357.5 428.5Q349 419 323.5 402.5Q298 386 274 386Q256 389 256 408Q256 438 292.0 466.5Q328 495 351 495ZM111 101Q103 87 103.0 76.0Q103 65 115 65Q122 65 139 71Q326 169 505 302Q514 295 514.0 285.0Q514 275 504.0 266.0Q494 257 475.5 240.0Q457 223 405.0 179.0Q353 135 308 99Q190 4 134 -13Q116 -18 95 -18Q18 -18 18 64Q18 96 53.0 155.5Q88 215 125.0 260.5Q162 306 174 311Q192 322 213.0 322.0Q234 322 253 314Q259 311 259.0 306.0Q259 301 249.5 291.0Q240 281 220.5 260.0Q201 239 162.5 187.5Q124 136 111 101Z"/><path transform="translate(895 0)" d="M219 331Q227 331 245.5 323.0Q264 315 264 305Q264 298 259 291L184 187Q171 171 171.0 169.0Q171 167 172 167L177 170Q293 251 368 312Q382 322 391.5 322.0Q401 322 404 320L432 312Q442 307 442.0 299.0Q442 291 438 286Q419 265 394.5 238.5Q370 212 358.0 198.5Q346 185 331.0 168.0Q316 151 309.5 142.0Q303 133 295.0 121.5Q287 110 284 102Q278 79 278 62Q278 53 289.5 53.0Q301 53 331.5 67.0Q362 81 404.5 110.0Q447 139 517.5 192.5Q588 246 641 283Q650 276 650.0 266.0Q650 256 641 248Q609 217 560.0 170.5Q511 124 410.5 46.0Q310 -32 270 -32Q193 -32 193 50Q193 81 217 115L260 174Q266 183 266.0 184.5Q266 186 260 181Q86 36 38 11Q30 6 18 6Q-15 6 -15 36Q-15 46 -10 54Q64 122 94 165Q118 189 144.5 232.0Q171 275 189.5 303.0Q208 331 219 331Z"/><path transform="translate(1355 0)" d="M310 302Q284 302 222.0 248.5Q160 195 160 183Q160 181 163 181Q185 181 250.5 230.0Q316 279 316 297Q316 302 310 302ZM97 -18Q20 -18 20 76Q20 135 71.5 201.5Q123 268 193.0 310.5Q263 353 317 353Q341 353 361.5 334.0Q382 315 382 297Q382 264 335.0 222.5Q288 181 236.5 155.5Q185 130 168.5 130.0Q152 130 144 145Q140 148 133.0 148.0Q126 148 110.0 121.5Q94 95 94.0 78.5Q94 62 106 58Q182 58 271.0 102.5Q360 147 517 259Q528 267 550.5 283.0Q573 299 577 302Q586 295 586.0 285.0Q586 275 577 267Q527 217 447.5 155.0Q368 93 265.0 37.5Q162 -18 97 -18Z"/></g></g><g style="stroke:var(--page);fill:var(--page)" stroke-linejoin="round"><g transform="translate(292 214) rotate(-9) scale(0.16 -0.16) skewX(0)" stroke-width="77.38"><path transform="translate(0 0)" d="M189 100Q261 182 375.0 320.0Q489 458 543.0 516.0Q597 574 636 604Q727 672 821 672Q842 672 868.5 655.0Q895 638 895 602Q895 567 828 494Q795 458 732.5 420.5Q670 383 593 360Q564 355 550.5 355.0Q537 355 537.0 358.0Q537 361 544 365Q628 411 732.5 504.0Q837 597 837 626Q837 630 831.5 630.0Q826 630 819.5 628.0Q813 626 805.0 624.0Q797 622 771.0 607.5Q745 593 716.5 571.5Q688 550 645.5 505.5Q603 461 560 403Q395 172 346 119Q338 110 326 97Q351 94 401.0 90.0Q451 86 468.5 83.5Q486 81 520.0 73.0Q554 65 574 53Q626 21 674 -34Q685 -46 685.0 -50.0Q685 -54 682 -54Q677 -54 669 -50Q654 -46 625.5 -39.0Q597 -32 503.0 -21.0Q409 -10 330.5 -10.0Q252 -10 216 -11Q163 -61 67.0 -104.0Q-29 -147 -77.5 -147.0Q-126 -147 -169.0 -121.5Q-212 -96 -212 -53Q-212 -22 -165 15Q-57 100 189 100ZM-157 -82Q-157 -92 -133 -95Q-102 -95 -80.0 -91.5Q-58 -88 -15.5 -69.0Q27 -50 74 -13Q10 -13 -73.5 -36.0Q-157 -59 -157 -82Z"/><path transform="translate(595 0)" d="M351 495Q361 495 364 491Q378 474 378.0 463.5Q378 453 372.0 445.5Q366 438 357.5 428.5Q349 419 323.5 402.5Q298 386 274 386Q256 389 256 408Q256 438 292.0 466.5Q328 495 351 495ZM111 101Q103 87 103.0 76.0Q103 65 115 65Q122 65 139 71Q326 169 505 302Q514 295 514.0 285.0Q514 275 504.0 266.0Q494 257 475.5 240.0Q457 223 405.0 179.0Q353 135 308 99Q190 4 134 -13Q116 -18 95 -18Q18 -18 18 64Q18 96 53.0 155.5Q88 215 125.0 260.5Q162 306 174 311Q192 322 213.0 322.0Q234 322 253 314Q259 311 259.0 306.0Q259 301 249.5 291.0Q240 281 220.5 260.0Q201 239 162.5 187.5Q124 136 111 101Z"/><path transform="translate(895 0)" d="M219 331Q227 331 245.5 323.0Q264 315 264 305Q264 298 259 291L184 187Q171 171 171.0 169.0Q171 167 172 167L177 170Q293 251 368 312Q382 322 391.5 322.0Q401 322 404 320L432 312Q442 307 442.0 299.0Q442 291 438 286Q419 265 394.5 238.5Q370 212 358.0 198.5Q346 185 331.0 168.0Q316 151 309.5 142.0Q303 133 295.0 121.5Q287 110 284 102Q278 79 278 62Q278 53 289.5 53.0Q301 53 331.5 67.0Q362 81 404.5 110.0Q447 139 517.5 192.5Q588 246 641 283Q650 276 650.0 266.0Q650 256 641 248Q609 217 560.0 170.5Q511 124 410.5 46.0Q310 -32 270 -32Q193 -32 193 50Q193 81 217 115L260 174Q266 183 266.0 184.5Q266 186 260 181Q86 36 38 11Q30 6 18 6Q-15 6 -15 36Q-15 46 -10 54Q64 122 94 165Q118 189 144.5 232.0Q171 275 189.5 303.0Q208 331 219 331Z"/><path transform="translate(1355 0)" d="M310 302Q284 302 222.0 248.5Q160 195 160 183Q160 181 163 181Q185 181 250.5 230.0Q316 279 316 297Q316 302 310 302ZM97 -18Q20 -18 20 76Q20 135 71.5 201.5Q123 268 193.0 310.5Q263 353 317 353Q341 353 361.5 334.0Q382 315 382 297Q382 264 335.0 222.5Q288 181 236.5 155.5Q185 130 168.5 130.0Q152 130 144 145Q140 148 133.0 148.0Q126 148 110.0 121.5Q94 95 94.0 78.5Q94 62 106 58Q182 58 271.0 102.5Q360 147 517 259Q528 267 550.5 283.0Q573 299 577 302Q586 295 586.0 285.0Q586 275 577 267Q527 217 447.5 155.0Q368 93 265.0 37.5Q162 -18 97 -18Z"/></g></g><g style="fill:var(--lg3)" transform="translate(292 214) rotate(-9) scale(0.16 -0.16) skewX(0)"><path transform="translate(0 0)" d="M189 100Q261 182 375.0 320.0Q489 458 543.0 516.0Q597 574 636 604Q727 672 821 672Q842 672 868.5 655.0Q895 638 895 602Q895 567 828 494Q795 458 732.5 420.5Q670 383 593 360Q564 355 550.5 355.0Q537 355 537.0 358.0Q537 361 544 365Q628 411 732.5 504.0Q837 597 837 626Q837 630 831.5 630.0Q826 630 819.5 628.0Q813 626 805.0 624.0Q797 622 771.0 607.5Q745 593 716.5 571.5Q688 550 645.5 505.5Q603 461 560 403Q395 172 346 119Q338 110 326 97Q351 94 401.0 90.0Q451 86 468.5 83.5Q486 81 520.0 73.0Q554 65 574 53Q626 21 674 -34Q685 -46 685.0 -50.0Q685 -54 682 -54Q677 -54 669 -50Q654 -46 625.5 -39.0Q597 -32 503.0 -21.0Q409 -10 330.5 -10.0Q252 -10 216 -11Q163 -61 67.0 -104.0Q-29 -147 -77.5 -147.0Q-126 -147 -169.0 -121.5Q-212 -96 -212 -53Q-212 -22 -165 15Q-57 100 189 100ZM-157 -82Q-157 -92 -133 -95Q-102 -95 -80.0 -91.5Q-58 -88 -15.5 -69.0Q27 -50 74 -13Q10 -13 -73.5 -36.0Q-157 -59 -157 -82Z"/><path transform="translate(595 0)" d="M351 495Q361 495 364 491Q378 474 378.0 463.5Q378 453 372.0 445.5Q366 438 357.5 428.5Q349 419 323.5 402.5Q298 386 274 386Q256 389 256 408Q256 438 292.0 466.5Q328 495 351 495ZM111 101Q103 87 103.0 76.0Q103 65 115 65Q122 65 139 71Q326 169 505 302Q514 295 514.0 285.0Q514 275 504.0 266.0Q494 257 475.5 240.0Q457 223 405.0 179.0Q353 135 308 99Q190 4 134 -13Q116 -18 95 -18Q18 -18 18 64Q18 96 53.0 155.5Q88 215 125.0 260.5Q162 306 174 311Q192 322 213.0 322.0Q234 322 253 314Q259 311 259.0 306.0Q259 301 249.5 291.0Q240 281 220.5 260.0Q201 239 162.5 187.5Q124 136 111 101Z"/><path transform="translate(895 0)" d="M219 331Q227 331 245.5 323.0Q264 315 264 305Q264 298 259 291L184 187Q171 171 171.0 169.0Q171 167 172 167L177 170Q293 251 368 312Q382 322 391.5 322.0Q401 322 404 320L432 312Q442 307 442.0 299.0Q442 291 438 286Q419 265 394.5 238.5Q370 212 358.0 198.5Q346 185 331.0 168.0Q316 151 309.5 142.0Q303 133 295.0 121.5Q287 110 284 102Q278 79 278 62Q278 53 289.5 53.0Q301 53 331.5 67.0Q362 81 404.5 110.0Q447 139 517.5 192.5Q588 246 641 283Q650 276 650.0 266.0Q650 256 641 248Q609 217 560.0 170.5Q511 124 410.5 46.0Q310 -32 270 -32Q193 -32 193 50Q193 81 217 115L260 174Q266 183 266.0 184.5Q266 186 260 181Q86 36 38 11Q30 6 18 6Q-15 6 -15 36Q-15 46 -10 54Q64 122 94 165Q118 189 144.5 232.0Q171 275 189.5 303.0Q208 331 219 331Z"/><path transform="translate(1355 0)" d="M310 302Q284 302 222.0 248.5Q160 195 160 183Q160 181 163 181Q185 181 250.5 230.0Q316 279 316 297Q316 302 310 302ZM97 -18Q20 -18 20 76Q20 135 71.5 201.5Q123 268 193.0 310.5Q263 353 317 353Q341 353 361.5 334.0Q382 315 382 297Q382 264 335.0 222.5Q288 181 236.5 155.5Q185 130 168.5 130.0Q152 130 144 145Q140 148 133.0 148.0Q126 148 110.0 121.5Q94 95 94.0 78.5Q94 62 106 58Q182 58 271.0 102.5Q360 147 517 259Q528 267 550.5 283.0Q573 299 577 302Q586 295 586.0 285.0Q586 275 577 267Q527 217 447.5 155.0Q368 93 265.0 37.5Q162 -18 97 -18Z"/></g></svg><span class="tag" data-i="Build a particle accelerator, one magnet at a time."></span></h1>
@@ -238,9 +279,41 @@ details.real ul{padding-left:20px}
       <button class="btn" id="musBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.2" rx="2.7" ry="2.2" fill="currentColor"/><ellipse cx="16.6" cy="15.2" rx="2.7" ry="2.2" fill="currentColor"/><path class="x" d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i="Music"></span></button>
     </div>
     <button class="btn lang" id="lang" type="button"></button>
+    <button class="btn close" id="closeBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
     <nav class="levels" id="levels" data-al="Levels"></nav>
   </header>
 
+  <section id="home" class="home">
+    <div class="homeL">
+      <div class="menu">
+        <button type="button" data-go="puzzles"><b data-i="Puzzles"></b><span data-i="Learn how accelerators work, one level at a time."></span></button>
+        <button type="button" disabled><b data-i="Accelerator Tycoon"></b><span data-i="Run your own accelerator facility. Coming soon."></span></button>
+        <button type="button" data-go="sandbox"><b data-i="Sandbox"></b><span data-i="Build any machine you like on an open grid."></span></button>
+      </div>
+    </div>
+    <div class="homeR"><canvas id="homeCv" aria-hidden="true"></canvas></div>
+  </section>
+
+  <section id="gSand" class="sand">
+    <div class="sbGrid">
+      <div id="sbMain" class="sbMain"><div id="sbStage" class="sbStage"><canvas id="sbCv" tabindex="0" data-al="Accelerator hall. Tap to place or select parts. R rotates, Delete removes, arrow keys move the selected part."></canvas><div id="sbPop" class="sbPop" role="toolbar" data-al="Selected part" hidden><button id="sbFlip" type="button" data-al="Flip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 8.5L12 3l5 5.5zM7 15.5L12 21l5-5.5z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="sbRot" type="button" data-al="Rotate"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.4-5.5M19.5 3v4.5H15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="sbDel" type="button" data-al="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9.5 7V4h5v3M6.5 7l1 13h9l1-13M10.3 11v5M13.7 11v5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="sbZoom"><button id="sbZi" type="button" data-al="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="sbZo" type="button" data-al="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button id="sbFit" type="button" data-al="Show the whole hall"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div>
+      <div id="sbEnv" class="sbEnv" hidden><canvas id="sbEnvC" role="img" data-al="Beam size along the beam line"></canvas><div id="sbEb" class="sbEb" role="group" data-al="Choose a beam"></div></div></div>
+      <div class="sbSide">
+        <div id="sbMeas" class="sbMeas" role="group" data-al="Measurements"></div>
+        <div class="sbMrow"><p id="sbMsg" class="sbmsg" role="status"></p><button id="sbPlot" class="btn" type="button" data-al="Beam size plot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-7 5-7 8-2s6 4 10-4M3 12c3 7 5 7 8 2s6-4 10 4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+        <div id="sbPal" class="sbPal" role="toolbar" data-al="Parts"></div>
+        <div class="sbInsp">
+          <h3 id="sbHead"></h3>
+          <p id="sbDesc"></p><div id="sbPar"></div>
+          <dl id="sbRead" class="sbOut"></dl>
+        </div>
+        <div class="sbBar"><button class="btn" id="sbUndo" type="button" data-i="Undo"></button><button class="btn" id="sbClear" type="button" data-i="Clear"></button><select class="btn" id="sbEx" data-al="Examples"></select></div>
+        <label class="sbr"><span data-i="Hall size"></span><output id="sbNl"></output><input type="range" id="sbN" min="8" max="24" step="1" value="16"></label>
+      </div>
+    </div>
+  </section>
+
+  <div id="gPuz">
   <section class="mission">
     <h2 id="lvTitle"></h2>
     <p id="lvBrief"></p>
@@ -307,6 +380,8 @@ details.real ul{padding-left:20px}
 
   <label class="switch extras"><input type="checkbox" id="envT" checked> <span id="envL"></span></label>
 
+  </div>
+
   <details class="real">
     <summary data-i="What's real in this game"></summary>
     <div lang="en"><p>Every dot is one of 2,000 simulated protons, each with its own small offset and angle. The game tracks all of them through your line and counts how many survive.</p>
@@ -325,6 +400,7 @@ details.real ul{padding-left:20px}
       <li>A proton laps at f = qB/(2&pi;&gamma;m). The frequency only stays constant if the average field rises in step with &gamma;, so the shims have to lift the field toward the edge (an isochronous cyclotron). Any mismatch makes the phase slip a little every lap. Every bunch gets its push at the same moment, so in a well-shaped field the bunches line up like the hand of a clock. When the timing slips, that line curls into a spiral arm. The animation shows only a few bunches so you can follow them, where a real cyclotron carries one in every RF period.</li>
       <li>A field that rises with radius pushes protons out of the midplane. Hills and valleys add flutter, and the vertical tune follows Thomas's result, &nu;<sub>z</sub>&sup2; &asymp; &minus;k + F&sup2;, for straight sectors. The flat pole falls off slightly toward the edge, which gives weak focusing until you shim against it.</li>
       <li>The cyclotron uses the orbit-averaged field. The central region, radial betatron motion, resonances and the extraction system are left out, and the scalloped orbits are drawn for looks.</li>
+      <li>The sandbox follows the size, energy and current of each beam instead of single protons. The pipe is 10 cm wide and drawn to scale. Part sizes and limits are rounded from real machines. A cyclotron catches about a quarter of a continuous beam, an RFQ about 90%. Space charge acts at full strength, without compensation by the residual gas. The largest source current follows the Child-Langmuir law for an 8 mm aperture and a 4 cm gap. The gaps between bunches are not drawn to scale.</li>
       <li>Left out for now: RF bunching in the linac, energy spread (and the dispersion it causes in a bend), and nonlinear fields.</li>
     </ul>
   </div>
@@ -344,6 +420,7 @@ details.real ul{padding-left:20px}
 <li>Ein nach außen steigendes Feld drückt Protonen aus der Mittelebene. Berge und Täler erzeugen eine Feldschwankung, und die vertikale Schwingung folgt dem Ergebnis von Thomas, &nu;<sub>z</sub>&sup2; &asymp; &minus;k + F&sup2;, für gerade Sektoren. Beim flachen Pol fällt das Feld zum Rand leicht ab, was schwach fokussiert, bis du mit Shims dagegenarbeitest.</li>
 <li>Das Zyklotron rechnet mit dem über die Bahn gemittelten Feld. Zentralbereich, radiale Betatronschwingung, Resonanzen und das Extraktionssystem fehlen, und die gewellten Bahnen sind nur gezeichnet.</li>
 <li>In der Werkstatt wirkt mit dem Strahlstrom eine lineare Raumladung, die mit steigender Geschwindigkeit nachlässt (sie skaliert mit 1/(&beta;&gamma;)&sup3;).</li>
+<li>Der Sandkasten verfolgt Größe, Energie und Strom jedes Strahls statt einzelner Protonen. Das Rohr ist 10 cm breit und maßstäblich gezeichnet. Größen und Grenzen der Bauteile sind von echten Maschinen gerundet. Ein Zyklotron fängt etwa ein Viertel eines kontinuierlichen Strahls ein, ein RFQ rund 90 %. Die Raumladung wirkt in voller Stärke, ohne Kompensation durch das Restgas. Der größte Quellenstrom folgt dem Child-Langmuir-Gesetz für 8 mm Öffnung und 4 cm Abstand. Die Lücken zwischen den Teilchenpaketen sind nicht maßstäblich.</li>
 <li>Noch nicht enthalten: Bündelung durch die HF im Linearbeschleuniger, Energiebreite (und die Dispersion, die sie in Kurven verursacht) und nichtlineare Felder.</li>
 </ul></div>
   </details>
@@ -614,10 +691,22 @@ if (typeof module !== 'undefined') module.exports = PHYS;
 (() => {
 'use strict';
 // ---------- settings you may want to change ----------
+let MODE = 'home'; // home, puzzles or sandbox
 const FEEDBACK_URL = 'https://github.com/DanielWinklehner/beamline-game/issues/new'; // or a form, or 'mailto:you@example.org'
 // ---------- languages: English text is the key. To add one, add a table like DE and list it in LANGS ----------
 const DE = {
-'Build a particle accelerator, one magnet at a time.':'Baue einen Teilchenbeschleuniger, Magnet für Magnet.','Levels':'Level','The first push':'Der erste Schub','Vane voltage':'Elektrodenspannung','Start over':'Neu beginnen','of the beam is accelerated':'des Strahls werden beschleunigt','energy at the end':'Energie am Ende','RFQ length':'Länge des RFQ',
+'Build a particle accelerator, one magnet at a time.':'Baue einen Teilchenbeschleuniger, Magnet für Magnet.','Puzzles':'Rätsel','Accelerator Tycoon':'Accelerator Tycoon','Sandbox':'Sandkasten','Close':'Schließen','Learn how accelerators work, one level at a time.':'Lerne Level für Level, wie Beschleuniger funktionieren.','Run your own accelerator facility. Coming soon.':'Betreibe deine eigene Beschleunigeranlage. Kommt bald.','Build any machine you like on an open grid.':'Baue auf einem freien Raster jede Maschine, die du willst.',
+'{n} × {n} tiles, {m} × {m} m':'{n} × {n} Felder, {m} × {m} m','Flip':'Spiegeln','Rotate':'Drehen','Delete':'Löschen','Undo':'Rückgängig','Clear':'Leeren','Examples':'Beispiele','Hall size':'Hallengröße','PET cyclotron':'PET-Zyklotron','Small linac':'Kleiner Linac','Proton therapy':'Protonentherapie','Two sources':'Zwei Quellen',
+'Accelerator hall. Tap to place or select parts. R rotates, Delete removes, arrow keys move the selected part.':'Beschleunigerhalle. Tippen zum Setzen oder Auswählen. R dreht, Entf löscht, Pfeiltasten verschieben das gewählte Bauteil.',
+'Quad':'Quad','Dipole':'Dipol','RFQ':'RFQ','Cyclotron':'Zyklotron','Screen':'Schirm','Beam stop':'Strahlstopper',
+'Makes a continuous proton beam at 30 to 100 keV. More voltage allows more current.':'Erzeugt einen kontinuierlichen Protonenstrahl mit 30 bis 100 keV. Mehr Spannung erlaubt mehr Strom.','Child-Langmuir limit: {i} at {v} kV':'Child-Langmuir-Grenze: {i} bei {v} kV','This beam is continuous. The cavity needs bunches, so put an RFQ in front of it.':'Dieser Strahl ist kontinuierlich. Die Kavität braucht Teilchenpakete, setze also einen RFQ davor.','Focuses in both directions. Best at low energy.':'Fokussiert in beide Richtungen. Am besten bei niedriger Energie.','Focuses in one direction, defocuses in the other. Use at least two.':'Fokussiert in einer Richtung und defokussiert in der anderen. Nimm mindestens zwei.','Bends the beam by 90°. Higher energy needs a bigger one.':'Lenkt den Strahl um 90° ab. Höhere Energie braucht einen größeren.',
+'Takes 30 to 100 keV, forms bunches and accelerates them up to 3 MeV.':'Nimmt 30 bis 100 keV auf, formt Teilchenpakete und beschleunigt sie auf bis zu 3 MeV.','Takes 30 to 100 keV and accelerates up to 230 MeV.':'Nimmt 30 bis 100 keV auf und beschleunigt auf bis zu 230 MeV.','Adds energy. Needs a bunched beam of at least 500 keV, so put an RFQ in front of it.':'Erhöht die Energie. Braucht Teilchenpakete mit mindestens 500 keV, setze also einen RFQ davor.','Shows the beam and lets it pass.':'Zeigt den Strahl und lässt ihn durch.','Ends the beam and measures its current and size.':'Beendet den Strahl und misst seinen Strom und seine Größe.',
+'No room here. This part needs {w} × {h} free tiles.':'Hier ist kein Platz. Dieses Bauteil braucht {w} × {h} freie Felder.','No room to turn it here. Move it first.':'Hier ist kein Platz zum Drehen. Verschiebe es zuerst.','Parts are in the way. Move them to make the hall smaller.':'Bauteile sind im Weg. Verschiebe sie, um die Halle zu verkleinern.',
+'The beam hits the housing. Turn or move the part so the beam meets the entrance arrow.':'Der Strahl trifft das Gehäuse. Drehe oder verschiebe das Bauteil, bis er auf den Eingangspfeil trifft.','Another beam already uses this part. Merging beams comes later.':'Ein anderer Strahl nutzt dieses Bauteil schon. Strahlen zusammenführen kommt später.','Energy too low: needs at least {a}, gets {b}.':'Energie zu niedrig: braucht mindestens {a}, bekommt {b}.','Energy too high: takes {a} to {b}, gets {c}.':'Energie zu hoch: nimmt {a} bis {b}, bekommt {c}.',
+'The beam is too stiff: this size would need {a} T, the limit is {b} T. Choose a bigger dipole.':'Der Strahl ist zu steif: Diese Größe bräuchte {a} T, die Grenze liegt bei {b} T. Wähle einen größeren Dipol.','Wrong field: the beam turns {a}° instead of 90°.':'Falsches Feld: Der Strahl biegt um {a}° ab statt um 90°.','Only {p} of the beam fits through the small entrance. Focus it with a solenoid first.':'Nur {p} des Strahls passen durch den kleinen Eingang. Fokussiere ihn vorher mit einem Solenoid.','This cyclotron delivers at most 1 mA. The rest is lost inside.':'Dieses Zyklotron liefert höchstens 1 mA. Der Rest geht innen verloren.','Too weak for this energy. Use quads instead.':'Zu schwach für diese Energie. Nimm stattdessen Quads.',
+'{a} × {b} mm':'{a} × {b} mm','The beam fills the pipe.':'Der Strahl füllt das Rohr.','No beam':'Kein Strahl','Measurements':'Messungen','Selected part':'Gewähltes Bauteil','Zoom in':'Vergrößern','Zoom out':'Verkleinern','Show the whole hall':'Ganze Halle zeigen','Beam size plot':'Strahlgröße als Diagramm','Beam size along the beam line':'Strahlgröße entlang der Strahlführung','Beam {a}':'Strahl {a}','Choose a beam':'Strahl wählen','Horizontal':'Horizontal','Vertical':'Vertikal','Horizontal size (seen from above)':'Horizontale Größe (von oben gesehen)','Vertical size (seen from the side)':'Vertikale Größe (von der Seite gesehen)','Pipe wall at 50 mm':'Rohrwand bei 50 mm','Double focusing':'Doppelfokussierend','Faces turned by {a}°. A point {d} m in front of the magnet is focused {d} m behind it, in both directions.':'Kanten um {a}° gedreht. Ein Punkt {d} m vor dem Magneten wird {d} m dahinter fokussiert, in beiden Richtungen.','Place an ion source to start a beam.':'Setze eine Ionenquelle, um einen Strahl zu starten.','The beam runs into the hall wall. End it with a beam stop.':'Der Strahl läuft in die Hallenwand. Beende ihn mit einem Strahlstopper.','The beam is lost on the way. Focus it with a solenoid or quads.':'Der Strahl geht unterwegs verloren. Fokussiere ihn mit einem Solenoid oder Quads.','Every beam reaches a beam stop.':'Jeder Strahl erreicht einen Strahlstopper.',
+'Current':'Strom','Energy':'Energie','Beam size':'Strahlgröße','Beam power':'Strahlleistung','Field':'Feld','Beam energy':'Strahlenergie','In':'Eingang','Out':'Ausgang','Pick a part':'Bauteil wählen','Tap a tile to place it.':'Tippe auf ein Feld, um es zu setzen.','Choose a part, then tap a tile. Tap a placed part to change it, drag it to move it.':'Wähle ein Bauteil und tippe auf ein Feld. Tippe auf ein gesetztes Bauteil, um es zu ändern, oder ziehe es an einen anderen Platz.','Final energy':'Endenergie','Energy gain':'Energiegewinn','Size':'Größe','Tune automatically':'Automatisch einstellen',
+'Levels':'Level','The first push':'Der erste Schub','Vane voltage':'Elektrodenspannung','Start over':'Neu beginnen','of the beam is accelerated':'des Strahls werden beschleunigt','energy at the end':'Energie am Ende','RFQ length':'Länge des RFQ',
 'An RFQ takes the beam straight from the ion source. Its wavy metal vanes bunch, focus and accelerate the protons all at once. Shape the push along its length: too hard at the start and you lose the beam, too gentle and it never reaches 3 MeV.':'Ein RFQ übernimmt den Strahl direkt von der Ionenquelle. Seine gewellten Metallelektroden bündeln, fokussieren und beschleunigen die Protonen gleichzeitig. Forme den Schub entlang der Strecke: Am Anfang zu hart, und du verlierst den Strahl. Zu sanft, und er erreicht nie 3 MeV.',
 'Reach 3 MeV with 60% of the beam':'Erreiche 3 MeV mit 60 % des Strahls','Reach 3 MeV with 90% of the beam':'Erreiche 3 MeV mit 90 % des Strahls','Reach 3 MeV within 3 m, keeping 80%':'Erreiche 3 MeV auf höchstens 3 m und behalte 80 %',
 'Short and strong. Every meter of a real RFQ is precisely machined copper, so length costs money. Designers trade it against lost beam, just as you did.':'Kurz und kräftig. Jeder Meter eines echten RFQ besteht aus präzise gefertigtem Kupfer, Länge kostet also Geld. Beim Entwurf wägt man sie gegen Strahlverluste ab, genau wie du gerade.',
@@ -843,7 +932,7 @@ const SND = (() => {
     const { e, tr } = beamState, i = e < 1 ? 0 : 1 + Math.round(e / 5), f0 = hz(deg(i)), t = now(), tc = jump ? 0.01 : 0.18; // one scale step per 5 MeV
     for (const { o, m } of hum.o) o.frequency.setTargetAtTime(f0 * m, t, tc);
     hum.f.frequency.setTargetAtTime(300 + 900 * tr, t, 0.2);
-    hum.g.gain.setTargetAtTime((0.016 + 0.064 * tr) * (music ? 0.55 : 1), t, 0.2);
+    hum.g.gain.setTargetAtTime(Math.max(0, 0.016 + 0.064 * tr) * (music ? 0.55 : 1), t, 0.2);
   }
   function tone(m, t, len, vol, to, type = 'sine', att = 0.004) {
     const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = hz(m);
@@ -963,7 +1052,7 @@ function applyLang() {
   document.querySelectorAll('[data-i]').forEach(e => { e.textContent = T(e.dataset.i); });
   document.querySelectorAll('[data-al]').forEach(e => e.setAttribute('aria-label', T(e.dataset.al)));
   const ks = Object.keys(LANGS), nx = ks[(ks.indexOf(lang) + 1) % ks.length], b = $('lang');
-  b.textContent = LANGS[nx].name; b.lang = nx;
+  b.innerHTML = `<span class="lf">${LANGS[nx].name}</span><span class="ls" aria-hidden="true">${nx.toUpperCase()}</span>`; b.setAttribute('aria-label', LANGS[nx].name); b.lang = nx; $('closeBtn').setAttribute('aria-label', T('Close')); $('closeBtn').title = T('Close');
   $('feedback').href = FEEDBACK_URL;
   renderAudio();
 }
@@ -1438,6 +1527,442 @@ function drawDipole(c, v, bd) {
   c.restore();
 }
 
+// ---------- sandbox physics: 1 tile = 0.5 m, the beam is followed as rms size, divergence, energy and current ----------
+const SBP = (() => {
+  const { pOf, betaOf, bgOf } = PHYS, DX = [1, 0, -1, 0], DY = [0, 1, 0, -1]; // headings: 0 right, 1 down, 2 left, 3 up
+  const U = 0.5, BORE = 0.05, INLET = 0.012, LIM = { dip:1.6, sol:1.0, quad:1.0 }; // m, m, tesla
+  const iMax = E => Math.floor(2 * 25.15 * Math.pow(E / 0.06, 1.5)) / 2; // Child-Langmuir limit in mA: protons, 8 mm aperture, 4 cm gap
+  const rho = E => pOf(E) / 299.792458; // magnetic rigidity in T m
+  const cycSize = E => E <= 12 ? 3 : E <= 20 ? 4 : E <= 30 ? 5 : E <= 50 ? 6 : E <= 100 ? 8 : 9, rfqLen = E => Math.ceil(E * 2 - 1e-6) + 1;
+  const cycRow = () => 0, cycIn = w => Math.floor(w / 2), cycR = w => w * 0.36; // exit in the corner tile, entrance in a middle tile, pole radius in tiles
+  // injection line over the top to the center, then the spiral, then the extraction line to the corner
+  function cycPath(w) {
+    const c = w / 2, yi = cycIn(w) + 0.5, R = cycR(w), T = 5, te = -2.55, A = [], B = [], C = [], n1 = Math.max(6, w * 3);
+    for (let i = 0; i <= n1; i++) { const x = c * i / n1, k = Math.max(0, Math.min(1, (x - (c - 1)) / 0.9)); A.push([x, yi + (c - yi) * k * k * (3 - 2 * k), 0]); }
+    for (let i = 1; i <= T * 26; i++) { const u = i / (T * 26), t = te - (1 - u) * T * 2 * Math.PI, r = R * Math.sqrt(u); B.push([c + r * Math.cos(t), c + r * Math.sin(t), t + Math.PI / 2, u]); }
+    const [x0, y0] = B[B.length - 1], h = te + Math.PI / 2, d = w * 0.3, p1 = [x0 + d * Math.cos(h), y0 + d * Math.sin(h)], p2 = [w - w * 0.45, 0.5];
+    p1[1] = Math.max(0.45, p1[1]);
+    for (let i = 1; i <= 16; i++) { const t = i / 16, q = 1 - t, f = (a, b, e, g) => q * q * q * a + 3 * q * q * t * b + 3 * q * t * t * e + t * t * t * g, g = (a, b, e, z) => 3 * q * q * (b - a) + 6 * q * t * (e - b) + 3 * t * t * (z - e); C.push([f(x0, p1[0], p2[0], w), f(y0, p1[1], p2[1], 0.5), Math.atan2(g(y0, p1[1], p2[1], 0.5), g(x0, p1[0], p2[0], w))]); }
+    return { A, B, C };
+  }
+  const SPEC = {
+    src:{ def:{ E:0.06, I:3 } }, sol:{ def:{ auto:true, B:0.2 }, in:[0, 1e9] }, quad:{ def:{ k:'F', auto:true, B:0.2 }, in:[0, 1e9] }, dip:{ def:{ s:1, df:false, auto:true, B:0.5, flip:false }, in:[0, 1e9] },
+    rf:{ def:{ V:2 }, in:[0.49, 1e9] }, rfq:{ def:{ E:3 }, in:[0.0299, 0.1001] }, cyc:{ def:{ E:18, flip:false }, in:[0.0299, 0.1001] }, scr:{ def:{}, in:[0, 1e9] }, stop:{ def:{}, in:[0, 1e9] } };
+  const dims = p => p.t === 'cyc' ? [cycSize(p.E), cycSize(p.E)] : p.t === 'rfq' ? [rfqLen(p.E), 1] : p.t === 'dip' ? [p.s, p.s] : [1, 1];
+  const box = p => { const [w, h] = dims(p); return p.r % 2 ? [h, w] : [w, h]; };
+  function toGrid(p, lx, ly) { const [w, h] = dims(p); if (p.flip) ly = h - ly; const [a, b] = [[lx, ly], [h - ly, lx], [w - lx, h - ly], [ly, w - lx]][p.r]; return [p.x + a, p.y + b]; }
+  const turnDir = (p, d) => ((p.flip && d % 2 ? 4 - d : d) + p.r) % 4;
+  // local ports as [x, y, heading of a beam going in]; the first is the main entrance
+  function ports(p) {
+    const [w] = dims(p);
+    if (p.t === 'src') return [];
+    if (p.t === 'cyc') return [[0, cycIn(w) + 0.5, 0]];
+    if (p.t === 'dip') return [[0, 0.5, 0], [w - 0.5, w, 3]];
+    if (p.t === 'rfq' || p.t === 'stop') return [[0, 0.5, 0]];
+    return [[0, 0.5, 0], [1, 0.5, 2]];
+  }
+  const erf = x => { const t = 1 / (1 + 0.3275911 * x), y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return y; };
+  const fit = (s, a) => erf(a / s / Math.SQRT2);
+  // auto-tune: all automatic quads and solenoids are optimized together for a small beam everywhere and little loss
+  function solve(st) {
+    const K = {}, q0 = trace(st), ids = st.parts.map((p, i) => i).filter(i => (st.parts[i].t === 'quad' || st.parts[i].t === 'sol') && st.parts[i].auto && q0.info[i].k), isS = i => st.parts[i].t === 'sol';
+    if (!ids.length) return q0;
+    const cost = t => { let c = 0; for (const b of t.beams) { let n = 0, a = 0; for (const z of b.pts) if (!z.soft) { n++; a += Math.min(4, (z.sx * z.sx + z.sy * z.sy) / 1e-4); } c += a / Math.max(1, n) + 9 * (1 - b.hard); } return c; };
+    for (const i of ids) K[i] = Math.min(q0.info[i].kmax, isS(i) ? q0.info[i].k : 0.8);
+    let best = trace(st, K), cb = cost(best);
+    for (const i of ids) if (isS(i)) for (let k = 0.4; k < 14; k *= 1.3) { if (k > best.info[i].kmax) break; const old = K[i]; K[i] = k; const t = trace(st, K), c = cost(t); if (c < cb - 1e-6) { cb = c; best = t; } else K[i] = old; }
+    for (let h = 0.6, pass = 0; pass < (ids.length > 8 ? 4 : 7); pass++, h *= 0.62) for (const i of ids) for (const d of [h, -h]) for (let rep = 0; rep < 3; rep++) {
+      const old = K[i]; K[i] = Math.max(0, Math.min(best.info[i].kmax || 9, old + (isS(i) ? d * 0.4 * Math.max(0.5, old) : d))); if (K[i] === old) break;
+      const t = trace(st, K), c = cost(t); if (c < cb - 1e-6) { cb = c; best = t; } else { K[i] = old; break; }
+    }
+    return best;
+  }
+  function trace(st, K) {
+    const map = new Map(); st.parts.forEach((p, i) => { const [w, h] = box(p); for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) map.set((p.x + a) + ',' + (p.y + b), i); });
+    const info = st.parts.map(() => ({})), beams = [];
+    st.parts.forEach((src, si) => { if (src.t === 'src') beams.push(run(src, si)); });
+    return { beams, info };
+    function run(src, si) {
+      const b = { src:si, pts:[], loss:[], end:'' }, I0 = Math.min(src.I, iMax(src.E)); b.hard = 1; let cur = si; // part the beam is in
+      let E = src.E, alive = 1, path = 0, X = [4e-6, 5e-6, 5e-5], Y = X.slice(), bun = 0; // rms 2 mm and 7 mrad, slightly diverging; bun: 0 continuous, 1 bunched
+      let x = src.x + 0.5, y = src.y + 0.5, dir = src.r;
+      const sig = V => Math.sqrt(V[0]);
+      const push = (px, py, ang, soft) => b.pts.push({ x:px, y:py, a:ang, sx:sig(X), sy:sig(Y), E, f:alive, soft:!!soft, bu:bun, p:cur });
+      const cut = (f, px, py, soft) => { if (f < alive) { if (alive - f > 0.002) b.loss.push({ x:px, y:py, d:alive - f, soft:!!soft }); if (!soft) b.hard *= f / alive; alive = f; } };
+      const drift = (V, L) => { V[0] += 2 * L * V[1] + L * L * V[2]; V[1] += L * V[2]; };
+      const kick = (V, k) => { V[2] += -2 * k * V[1] + k * k * V[0]; V[1] -= k * V[0]; };
+      function step(L) { // free space with full space charge (bunches have five times the average current), clipped at the pipe wall
+        const K = (1 + 4 * bun) * 2 * I0 * alive * 1e-3 / (3.13e7 * Math.pow(bgOf(E), 3)), sx = sig(X), sy = sig(Y);
+        kick(X, -K * L / (2 * sx * (sx + sy))); kick(Y, -K * L / (2 * sy * (sx + sy))); drift(X, L); drift(Y, L);
+        return alive0() ;
+      }
+      let base = 1; const alive0 = () => base * fit(sig(X), BORE) * fit(sig(Y), BORE);
+      const line = (x1, y1, n, len, fn) => { const x0 = x, y0 = y, a = dir * Math.PI / 2; for (let i = 1; i <= n; i++) { const px = x0 + (x1 - x0) * i / n, py = y0 + (y1 - y0) * i / n; const f = step(len * U / n); cut(f, px, py); if (fn) fn(i, n); push(px, py, a); } x = x1; y = y1; };
+      const damp = E2 => { const q = pOf(E) / pOf(E2); for (const V of [X, Y]) { V[1] *= q; V[2] *= q * q; } E = E2; };
+      const fresh = (s, d) => { X = [s * s, 0.3 * s * d, d * d]; Y = X.slice(); base = alive; };
+      const meas = () => ({ E, I:I0 * alive, f:alive, w:[Math.min(100, 4000 * sig(X)), Math.min(100, 4000 * sig(Y))], sx:sig(X), sy:sig(Y) });
+      push(x, y, dir * Math.PI / 2); line(x + DX[dir] / 2, y + DY[dir] / 2, 5, 0.5);
+      info[si].use = si; info[si].m = { E, I:I0 };
+      cur = -1;
+      for (let guard = 0; guard < 900; guard++) {
+        const tx = Math.floor(x + DX[dir] * 0.5), ty = Math.floor(y + DY[dir] * 0.5);
+        if (tx < 0 || ty < 0 || tx >= st.n || ty >= st.n) { b.end = 'wall'; b.loss.push({ x, y, d:alive }); break; }
+        const pi = map.get(tx + ',' + ty);
+        cur = pi === undefined ? -1 : pi;
+        if (pi === undefined) { line(x + DX[dir], y + DY[dir], 10, 1); if (alive < 0.004) { b.end = 'lost'; break; } continue; }
+        const p = st.parts[pi], q = info[pi], bad = (k, v) => { q.err = q.err || { k, v }; b.end = 'blocked'; b.loss.push({ x, y, d:alive }); };
+        const pt = ports(p).findIndex(([lx, ly, d]) => { const [gx, gy] = toGrid(p, lx, ly); return Math.abs(gx - x) < 0.01 && Math.abs(gy - y) < 0.01 && turnDir(p, d) === dir; });
+        if (pt < 0) { bad('side'); break; }
+        if (q.use !== undefined) { bad('busy'); break; }
+        const [lo, hi] = SPEC[p.t].in; q.use = si; q.m = meas();
+        if ((E < lo || E > hi) && (p.t !== 'rf' || bun)) { q.use = undefined; bad(E < lo ? 'low' : 'high', { E, lo, hi }); break; }
+        if (p.t === 'rf' && !bun) { q.use = undefined; bad('dc'); break; }
+        const [w] = dims(p), a0 = dir * Math.PI / 2, br = rho(E);
+        if (p.t === 'stop') { x += DX[dir] * 0.4; y += DY[dir] * 0.4; push(x, y, a0); q.m = meas(); b.end = 'stop'; break; }
+        if (p.t === 'sol' || p.t === 'quad' || p.t === 'scr' || p.t === 'rf') {
+          line(x + DX[dir] / 2, y + DY[dir] / 2, 5, 0.5);
+          if (p.t === 'sol') { // auto: turn the diverging beam into an equally converging one
+            const L = 0.5, kmax = LIM.sol ** 2 * L / (4 * br * br), want = K && K[pi] !== undefined ? K[pi] : Math.max(0.05, 2 * X[1] / X[0]), k = p.auto ? Math.min(want, kmax) : p.B ** 2 * L / (4 * br * br);
+            q.B = Math.sqrt(4 * br * br * k / L); q.k = k; q.kmax = kmax; if (p.auto && want > kmax * 1.05) q.warn = { k:'weak' }; kick(X, k); kick(Y, k);
+          } else if (p.t === 'quad') {
+            const L = 0.3, kmax = LIM.quad / BORE * L / br, V = p.k === 'F' ? X : Y, U = p.k === 'F' ? Y : X, want = K && K[pi] !== undefined ? K[pi] : Math.max(0.05, V[1] / V[0] + 0.4), k = p.auto ? Math.min(want, kmax) : p.B / BORE * L / br;
+            q.B = k * br / L * BORE; q.k = k; q.kmax = kmax; kick(V, k); kick(U, -k);
+          } else if (p.t === 'rf') damp(E + p.V);
+          else q.m = meas();
+          line(x + DX[dir] / 2, y + DY[dir] / 2, 5, 0.5); q.out = E;
+        } else if (p.t === 'dip') {
+          const R = w - 0.5, Rm = R * U, need = br / Rm, B = p.auto ? need : p.B; q.B = B; q.need = need;
+          if (need > LIM.dip) { q.use = undefined; bad('stiff', { need, max:LIM.dip }); break; }
+          const ang = 90 * B / need; q.turn = ang;
+          const s = pt === 0 ? 1 : -1, d0 = dir, N = 10 * w + 6, [ex, ey] = [x, y], sgn = (p.flip ? -1 : 1) * s, stop = Math.abs(ang - 90) > 3;
+          const cx = ex - DY[d0] * R * sgn, cy = ey + DX[d0] * R * sgn, th0 = Math.atan2(ey - cy, ex - cx), full = stop ? Math.PI / 2 * 0.6 : Math.PI / 2, edge = p.df ? 0.5 * B / br : 0;
+          kick(X, -edge); kick(Y, edge); // faces turned by 26.6 degrees (tan = 1/2): the same focusing in both planes, 2R to 2R
+          for (let i = 1; i <= N; i++) { const dl = Rm * full / N, c = Math.cos(dl / Rm), sn = Math.sin(dl / Rm), [a, m, g] = X;
+            X = [c * c * a + 2 * c * Rm * sn * m + Rm * Rm * sn * sn * g, -c * sn / Rm * a + (c * c - sn * sn) * m + Rm * sn * c * g, sn * sn / (Rm * Rm) * a - 2 * sn * c / Rm * m + c * c * g]; drift(Y, dl);
+            const t = th0 + sgn * full * i / N, off = stop ? (90 - ang) / 90 * 0.9 * (i / N) ** 2 : 0, px = cx + (R + off) * Math.cos(t), py = cy + (R + off) * Math.sin(t); cut(alive0(), px, py); push(px, py, a0 + sgn * full * i / N); }
+          kick(X, -edge); kick(Y, edge);
+          if (stop) { const z = b.pts[b.pts.length - 1]; b.loss.push({ x:z.x, y:z.y, d:alive }); q.err = { k:'turn', v:{ ang } }; b.end = 'blocked'; break; }
+          dir = ((d0 + sgn) % 4 + 4) % 4; x = Math.round(ex * 2 + 2 * (DX[d0] + DX[dir]) * R) / 2; y = Math.round(ey * 2 + 2 * (DY[d0] + DY[dir]) * R) / 2;
+        } else { // RFQ and cyclotron: the beam must fit the small entrance, then comes out fresh
+          const g = fit(sig(X), INLET) * fit(sig(Y), INLET), Ein = E, cyc = p.t === 'cyc'; q.fit = g; cut(alive * g, x, y);
+          const cap = cyc ? 0.25 : 0.92, before = alive, pts = []; X = [9e-6, 0, 1e-6]; Y = X.slice();
+          if (cyc) { const { A, B, C } = cycPath(w); A.forEach(z => pts.push([...z, Ein])); B.forEach(([a, d, t, u]) => pts.push([a, d, t, Ein + (p.E - Ein) * u, 1])); C.forEach(z => pts.push([...z, p.E]));
+          } else for (let i = 1; i <= 12 * w; i++) pts.push([i / 12, 0.5, 0, Ein + (p.E - Ein) * (i / (12 * w)) ** 2]);
+          pts.forEach(([lx, ly, t, e, iso], i) => { if (cyc ? iso : i > 8) bun = 1; const [gx, gy] = toGrid(p, lx, ly), u = Math.min(1, i / 14); E = e; const f = before * (1 - (1 - cap) * u); cut(f, gx, gy, true); push(gx, gy, (p.flip ? -t : t) + p.r * Math.PI / 2, true); if (iso) b.pts[b.pts.length - 1].iso = 1 / 26; });
+          let Iout = I0 * alive; if (cyc && Iout > 1) { cut(1 / I0, x, y, true); q.warn = { k:'limit' }; }
+          if (g < 0.6) q.warn = { k:'wide', v:{ g } };
+          E = p.E; fresh(0.003, cyc ? 0.003 * Math.sqrt(pOf(18) / pOf(E)) : 0.004 * pOf(3) / pOf(E)); b.pts[b.pts.length - 1].soft = false;
+          const [ox, oy] = toGrid(p, w, cyc ? cycRow(w) + 0.5 : 0.5); x = ox; y = oy; dir = turnDir(p, 0); q.out = E;
+        }
+        if (alive < 0.004) { b.end = 'lost'; break; }
+      }
+      b.f = alive; b.E = E; return b;
+    }
+  }
+  return { trace, solve, cycRow, cycIn, cycR, cycPath, U, dims, box, toGrid, turnDir, ports, SPEC, LIM, BORE, cycSize, rfqLen, rho, iMax };
+})();
+// ---------- sandbox ----------
+const SB = (() => {
+  const LIST = ['src', 'sol', 'quad', 'dip', 'rfq', 'cyc', 'rf', 'scr', 'stop'];
+  const NAME = { src:'Ion source', sol:'Solenoid', quad:'Quad', dip:'Dipole', rfq:'RFQ', cyc:'Cyclotron', rf:'RF cavity', scr:'Screen', stop:'Beam stop' };
+  const DESC = { src:'Makes a continuous proton beam at 30 to 100 keV. More voltage allows more current.', sol:'Focuses in both directions. Best at low energy.', quad:'Focuses in one direction, defocuses in the other. Use at least two.', dip:'Bends the beam by 90°. Higher energy needs a bigger one.',
+    rfq:'Takes 30 to 100 keV, forms bunches and accelerates them up to 3 MeV.', cyc:'Takes 30 to 100 keV and accelerates up to 230 MeV.', rf:'Adds energy. Needs a bunched beam of at least 500 keV, so put an RFQ in front of it.', scr:'Shows the beam and lets it pass.', stop:'Ends the beam and measures its current and size.' };
+  const mk = (t, x, y, r = 0, o = {}) => ({ t, x, y, r, ...SBP.SPEC[t].def, ...o });
+  const EX = [
+    ['PET cyclotron', 16, () => [mk('src', 0, 5), mk('sol', 2, 5), mk('cyc', 4, 3), mk('quad', 9, 3), mk('quad', 10, 3, 0, { k:'D' }), mk('quad', 11, 3), mk('dip', 13, 3, 0, { s:2, df:true }), mk('scr', 14, 8, 1), mk('stop', 14, 14, 1)]],
+    ['Small linac', 18, () => [mk('src', 0, 3), mk('sol', 1, 3), mk('rfq', 3, 3), mk('quad', 10, 3), mk('quad', 11, 3, 0, { k:'D' }), mk('rf', 12, 3), mk('rf', 13, 3), mk('dip', 15, 3, 0, { s:2 }), mk('quad', 16, 7, 1), mk('quad', 16, 8, 1, { k:'D' }), mk('stop', 16, 14, 1)]],
+    ['Proton therapy', 20, () => [mk('src', 0, 6), mk('sol', 1, 6), mk('cyc', 2, 2, 0, { E:230 }), mk('quad', 12, 2), mk('quad', 13, 2, 0, { k:'D' }), mk('dip', 15, 2, 0, { s:4 }), mk('quad', 18, 7, 1), mk('quad', 18, 8, 1, { k:'D' }), mk('scr', 18, 12, 1), mk('stop', 18, 17, 1)]],
+    ['Two sources', 16, () => [mk('src', 0, 2), mk('sol', 1, 2), mk('rfq', 3, 2), mk('quad', 11, 2), mk('stop', 15, 2), mk('src', 15, 11, 2), mk('sol', 13, 11, 2), mk('cyc', 8, 10, 2), mk('quad', 7, 13, 2), mk('quad', 6, 13, 2, { k:'D' }), mk('dip', 4, 12, 2, { s:2 }), mk('stop', 4, 7, 3)]]
+  ];
+  let st = null, tr = null, sel = -1, tool = '', rot = 0, hov = null, drag = null, undo = [], msg = '', msgT = 0, u = 20, SW = 0, SH = 0, vz = 1, ox = 0, oy = 0, pan = null, pinch = null, eb = 0,  dots = [], sparks = [], emit = 0, flashS = {}, cv, cx, cacheC = document.createElement('canvas'), dp = 1, dirty = false, lastSnd = 0;
+  const kz = () => u * vz, ptrs = new Map(); // pixels per tile at the current zoom
+  const parts = () => st.parts, clone = () => JSON.stringify({ n:st.n, parts:st.parts });
+  const store = () => { save.sand = { n:st.n, parts:st.parts }; persist(); };
+  const snap = () => { undo.push(clone()); if (undo.length > 60) undo.shift(); };
+  const say = t => { msg = t; msgT = performance.now(); info(); };
+  function valid(s) {
+    if (!s || !(s.n >= 6 && s.n <= 30) || !Array.isArray(s.parts)) return null;
+    const ps = s.parts.filter(p => p && SBP.SPEC[p.t] && [p.x, p.y, p.r].every(Number.isInteger) && p.r >= 0 && p.r < 4).map(p => ({ t:p.t, x:p.x, y:p.y, r:p.r, ...SBP.SPEC[p.t].def, ...Object.fromEntries(Object.keys(SBP.SPEC[p.t].def).filter(k => typeof p[k] === typeof SBP.SPEC[p.t].def[k]).map(k => [k, p[k]])) }));
+    return { n:s.n, parts:ps };
+  }
+  function fits(p, skip = -1) {
+    const [w, h] = SBP.box(p); if (p.x < 0 || p.y < 0 || p.x + w > st.n || p.y + h > st.n) return false;
+    return parts().every((q, i) => { if (i === skip) return true; const [a, b] = SBP.box(q); return p.x + w <= q.x || q.x + a <= p.x || p.y + h <= q.y || q.y + b <= p.y; });
+  }
+  const at = (x, y) => parts().findIndex(p => { const [w, h] = SBP.box(p); return x >= p.x && x < p.x + w && y >= p.y && y < p.y + h; });
+  // tapped tile = entrance tile; on a running beam the part turns to face it
+  function propose(t, x, y) {
+    let r = rot;
+    if (t !== 'src' && tr) for (const b of tr.beams) for (const z of b.pts) if (!z.soft && Math.abs(z.x - x - 0.5) < 0.3 && Math.abs(z.y - y - 0.5) < 0.3) r = ((Math.round(z.a / (Math.PI / 2)) % 4) + 4) % 4;
+    const p = mk(t, 0, 0, r), pt = SBP.ports(p)[0];
+    if (pt) { const [gx, gy] = SBP.toGrid(p, pt[0], pt[1]), d = SBP.turnDir(p, pt[2]); p.x = x - Math.floor(gx + [1, 0, -1, 0][d] / 2); p.y = y - Math.floor(gy + [0, 1, 0, -1][d] / 2); } else { p.x = x; p.y = y; }
+    return p;
+  }
+  function solve(quick) {
+    tr = quick ? SBP.trace(st) : SBP.solve(st); tr.of = st.parts; dots = dots.filter(d => tr.beams[d.b]); for (const b of tr.beams) clockUp(b);
+    dirty = true; info(); plot(); sound();
+  }
+  function sound() { const e = tr && MODE === 'sandbox' ? Math.max(0, ...tr.beams.map(b => b.E)) : 0; if (MODE === 'sandbox') SND.beam(e < 1 ? 0.1 : Math.min(60, e), tr.beams.length ? Math.max(...tr.beams.map(b => b.end === 'stop' ? 0.8 : 0.2)) : -0.25); }
+  const commit = () => { store(); solve(); };
+  const put = (t, x, y) => { const p = propose(t, x, y); if (!fits(p)) { const [w, h] = SBP.box(p); say(T('No room here. This part needs {w} × {h} free tiles.', { w, h })); return; } if (t === 'quad') { const q = parts().filter(z => z.t === 'quad').pop(); if (q && q.k === 'F') p.k = 'D'; } snap(); msg = ''; parts().push(p); sel = parts().length - 1; SND.place({ sol:'S', quad:'F', dip:'D', rf:'R' }[t] || 'S'); commit(); panel(); };
+  function change(fn) { // try a change on the selected part; keep it only if the part still fits
+    const p = parts()[sel]; if (!p) return false; const q = { ...p }; fn(q);
+    if (!fits(q, sel)) { const [w, h] = SBP.box(q); say(T('No room here. This part needs {w} × {h} free tiles.', { w, h })); return false; }
+    parts()[sel] = q; return true;
+  }
+  function rotate() {
+    const p = parts()[sel]; if (!p) { rot = (rot + 1) % 4; dirty = true; return; }
+    const [w, h] = SBP.box(p), q = { ...p, r:(p.r + 1) % 4 }, [a, b] = SBP.box(q), bx = Math.round(p.x + (w - a) / 2), by = Math.round(p.y + (h - b) / 2);
+    for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2], [3, 0], [-3, 0], [0, 3], [0, -3]]) { q.x = bx + dx; q.y = by + dy; if (fits(q, sel)) { snap(); parts()[sel] = q; rot = q.r; SND.dial(q.r / 4); commit(); panel(); return; } }
+    say(T('No room to turn it here. Move it first.'));
+  }
+  function flip() { // mirror the part but keep its entrance on the same tile
+    const p = parts()[sel]; if (!p) return; const q = { ...p, flip:!p.flip }, a = SBP.ports(p)[0], b = SBP.ports(q)[0], [ax, ay] = SBP.toGrid(p, a[0], a[1]), [bx, by] = SBP.toGrid(q, b[0], b[1]);
+    q.x += Math.round(ax - bx); q.y += Math.round(ay - by); if (!fits(q, sel)) { q.x = p.x; q.y = p.y; } if (!fits(q, sel)) { say(T('No room to turn it here. Move it first.')); return; }
+    snap(); parts()[sel] = q; SND.dial(0.5); commit(); panel();
+  }
+  const del = () => { if (!parts()[sel]) return; snap(); parts().splice(sel, 1); sel = -1; SND.place('-'); commit(); panel(); };
+  const back = () => { if (!undo.length) return; const s = JSON.parse(undo.pop()); st = s; sel = -1; $('sbN').value = st.n; layout(); commit(); panel(); };
+  function load(i) { snap(); const [, n, f] = EX[i]; st = { n, parts:f() }; sel = -1; rot = 0; tool = ''; msg = ''; dots = []; $('sbN').value = n; vz = 1; eb = 0; layout(); commit(); panel(); }
+
+  // ----- text for problems and measurements -----
+  const fE = E => E < 1 ? nf(E * 1000, 0) + ' keV' : nf(E, E < 10 ? 1 : 0) + ' MeV', fI = I => I < 0.001 ? nf(I * 1e6, 0) + ' nA' : I < 1 ? nf(I * 1000, 0) + ' µA' : nf(I, 1) + ' mA';
+  const fP = W => W < 1 ? nf(W * 1000, 0) + ' W' : nf(W, W < 10 ? 1 : 0) + ' kW';
+  function why(p, q) {
+    const e = q.err, w = q.warn;
+    if (e) return e.k === 'dc' ? T('This beam is continuous. The cavity needs bunches, so put an RFQ in front of it.') : e.k === 'side' ? T('The beam hits the housing. Turn or move the part so the beam meets the entrance arrow.') : e.k === 'busy' ? T('Another beam already uses this part. Merging beams comes later.')
+      : e.k === 'low' ? T('Energy too low: needs at least {a}, gets {b}.', { a:p.t === 'rf' ? fE(0.5) : fE(0.03), b:fE(e.v.E) }) : e.k === 'high' ? T('Energy too high: takes {a} to {b}, gets {c}.', { a:'30 keV', b:'100 keV', c:fE(e.v.E) })
+      : e.k === 'stiff' ? T('The beam is too stiff: this size would need {a} T, the limit is {b} T. Choose a bigger dipole.', { a:nf(e.v.need, 1), b:nf(e.v.max, 1) }) : T('Wrong field: the beam turns {a}° instead of 90°.', { a:nf(e.v.ang, 0) });
+    if (w) return w.k === 'wide' ? T('Only {p} of the beam fits through the small entrance. Focus it with a solenoid first.', { p:pc(w.v.g) }) : w.k === 'limit' ? T('This cyclotron delivers at most 1 mA. The rest is lost inside.') : T('Too weak for this energy. Use quads instead.');
+    return '';
+  }
+  const sizeTxt = m => T('{a} × {b} mm', { a:nf(m.w[0], 0), b:nf(m.w[1], 0) });
+  function info() {
+    const box = $('sbMsg'); if (!box || !tr) return;
+    const bad = parts().findIndex((p, i) => tr.info[i].err), warn = parts().findIndex((p, i) => tr.info[i].warn);
+    let t = '', c = '';
+    if (msg && performance.now() - msgT < 4000) { t = msg; c = 'w'; }
+    else if (sel >= 0 && parts()[sel]) { const q = tr.info[sel]; t = why(parts()[sel], q); c = q.err ? 'e' : q.warn ? 'w' : ''; }
+    if (!t) { const i = bad >= 0 ? bad : warn; if (i >= 0) { t = T(NAME[parts()[i].t]) + ': ' + why(parts()[i], tr.info[i]); c = bad >= 0 ? 'e' : 'w'; }
+      else if (!tr.beams.length) t = T('Place an ion source to start a beam.');
+      else { const w = tr.beams.filter(b => b.end === 'wall').length; t = w ? T('The beam runs into the hall wall. End it with a beam stop.') : tr.beams.some(b => b.end === 'lost') ? T('The beam is lost on the way. Focus it with a solenoid or quads.') : T('Every beam reaches a beam stop.'); c = w ? '' : ''; } }
+    box.textContent = t; box.className = 'sbmsg ' + c; readings();
+  }
+  function readings() {
+    const o = $('sbRead'); if (!o) return; const p = parts()[sel], q = p && tr.info[sel]; let h = '';
+    const row = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
+    if (p && q && q.m && p.t !== 'scr' && p.t !== 'stop') {
+      if (q.B !== undefined && !q.err) h = row(T('Field'), nf(q.B, 2) + ' T') + row(T('Beam energy'), fE(q.m.E));
+      else if (q.out && p.t !== 'src') h = row(T('In'), fE(q.m.E)) + row(T('Out'), fE(q.out));
+    }
+    o.innerHTML = h; cards();
+  }
+  const isM = p => p.t === 'scr' || p.t === 'stop', meters = S => S.parts.map((p, i) => i).filter(i => isM(S.parts[i])); // screens and beam stops, in the order they were placed
+  function cards() { // one always visible reading per screen and beam stop
+    const o = $('sbMeas'), L = meters(st); o.hidden = !L.length;
+    while (o.children.length > L.length) o.lastChild.remove();
+    while (o.children.length < L.length) { const b = document.createElement('button'); b.type = 'button'; b.innerHTML = '<canvas aria-hidden="true"></canvas><span><b></b><i></i><i></i></span>'; b.onclick = () => { sel = +b.dataset.n; tool = ''; panel(); }; o.append(b); }
+    L.forEach((i, n) => { const b = o.children[n], m = tr.info[i].m && !tr.info[i].err ? tr.info[i].m : null, p = parts()[i], x = b.querySelectorAll('i'); b.dataset.n = i; b.setAttribute('aria-pressed', String(i === sel));
+      b.querySelector('b').textContent = T(NAME[p.t]) + (L.length > 1 ? ' ' + (n + 1) : ''); x[0].textContent = m ? fI(m.I) + ', ' + fE(m.E) : T('No beam'); x[1].textContent = m ? sizeTxt(m) + (p.t === 'stop' ? ', ' + fP(m.I * m.E) : '') : ''; b.title = m && (m.w[0] >= 100 || m.w[1] >= 100) ? T('The beam fills the pipe.') : ''; drawScreen(b.firstChild, m); });
+  }
+  function drawScreen(c, m) {
+    const s = 60 * dp; c.width = c.height = s; const g = c.getContext('2d'), R = s / 2 - 3; g.fillStyle = '#070b22'; g.beginPath(); g.arc(s / 2, s / 2, R, 0, 7); g.fill(); g.strokeStyle = CV.pipe; g.lineWidth = 1.5 * dp; g.stroke(); if (!m) return; g.globalCompositeOperation = 'lighter'; g.fillStyle = `rgba(${CV.beam},0.5)`;
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, ga = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(6.283 * rnd());
+    for (let i = 0; i < 700 * Math.max(0.15, m.f); i++) { const x = ga() * m.sx / 0.05, y = ga() * m.sy / 0.05; if (x * x + y * y < 1) g.fillRect(s / 2 + x * R - dp * 0.7, s / 2 + y * R - dp * 0.7, 1.5 * dp, 1.5 * dp); }
+  }
+  // ----- inspector -----
+  const clTxt = E => T('Child-Langmuir limit: {i} at {v} kV', { i:fI(SBP.iMax(E)), v:nf(E * 1000, 0) });
+  function panel() {
+    const box = $('sbPar'), p = parts()[sel], hd = $('sbHead'); palette();
+    $('sbFlip').hidden = !(p && ['dip', 'cyc'].includes(p.t)); $('sbUndo').disabled = !undo.length;
+    hd.textContent = p ? T(NAME[p.t]) : tool ? T(NAME[tool]) : T('Pick a part'); $('sbDesc').textContent = p ? (isM(p) ? T(DESC[p.t]) : '') : tool ? T(DESC[tool]) + ' ' + T('Tap a tile to place it.') : T('Choose a part, then tap a tile. Tap a placed part to change it, drag it to move it.');
+    let h = '';
+    const rng = (k, lab, a, b, s, f) => `<label class="sbr"><span>${lab}</span><output id="o_${k}">${f(p[k])}</output><input type="range" id="p_${k}" min="${a}" max="${b}" step="${s}" value="${p[k]}"></label>`;
+    if (p) {
+      if (p.t === 'src') h = rng('E', T('Energy'), 0.03, 0.1, 0.005, fE) + rng('I', T('Current'), 0.5, SBP.iMax(p.E), 0.5, fI) + `<p id="sbCL" class="sbCL">${clTxt(p.E)}</p>`;
+      if (p.t === 'rfq') h = rng('E', T('Final energy'), 0.5, 3, 0.5, fE); if (p.t === 'cyc') h = rng('E', T('Final energy'), 10, 230, 5, fE); if (p.t === 'rf') h = rng('V', T('Energy gain'), 0.5, 3, 0.5, fE);
+      if (p.t === 'quad') h = `<div class="seg"><button data-k="F" aria-pressed="${p.k === 'F'}">F</button><button data-k="D" aria-pressed="${p.k === 'D'}">D</button></div>`;
+      if (p.t === 'dip') h = rng('s', T('Size'), 1, 4, 1, v => v + ' × ' + v) + `<label class="switch"><input type="checkbox" id="p_df" ${p.df ? 'checked' : ''}> ${T('Double focusing')}</label>` + (p.df ? `<p class="sbCL">${T('Faces turned by {a}°. A point {d} m in front of the magnet is focused {d} m behind it, in both directions.', { a:nf(26.6, 1), d:nf((p.s - 0.5) * 2 * SBP.U, 1) })}</p>` : '');
+      if ('auto' in p) h += `<label class="switch"><input type="checkbox" id="p_auto" ${p.auto ? 'checked' : ''}> ${T('Tune automatically')}</label>` + (p.auto ? '' : rng('B', T('Field'), 0, SBP.LIM[p.t], 0.01, v => nf(v, 2) + ' T'));
+    }
+    box.innerHTML = h;
+    box.querySelectorAll('input[type=range]').forEach(e => { const k = e.id.slice(2); let first = true;
+      e.oninput = () => { const v = +e.value, keep = parts()[sel][k]; if (first) { snap(); first = false; } if (!change(q => { q[k] = v; if (q.t === 'src') q.I = Math.min(q.I, SBP.iMax(q.E)); })) { e.value = keep; return; } if (k === 'E' && $('sbCL')) { const q = parts()[sel], c = $('p_I'); c.max = SBP.iMax(q.E); c.value = q.I; $('o_I').textContent = fI(q.I); $('sbCL').textContent = clTxt(q.E); } if (k === 's') { popup(true); $('sbPar').querySelectorAll('.sbCL').forEach(z => { z.textContent = T('Faces turned by {a}°. A point {d} m in front of the magnet is focused {d} m behind it, in both directions.', { a:nf(26.6, 1), d:nf((v - 0.5) * 2 * SBP.U, 1) }); }); } $('o_' + k).textContent = k === 's' ? v + ' × ' + v : k === 'I' ? fI(v) : k === 'B' ? nf(v, 2) + ' T' : fE(v); SND.dial((v - e.min) / (e.max - e.min)); solve(true); };
+      e.onchange = () => { first = true; commit(); $('sbUndo').disabled = false; }; });
+    box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { snap(); parts()[sel].k = b.dataset.k; commit(); panel(); });
+    const df = $('p_df'); if (df) df.onchange = () => { snap(); parts()[sel].df = df.checked; commit(); panel(); };
+    const a = $('p_auto'); if (a) a.onchange = () => { snap(); const q = parts()[sel]; q.auto = a.checked; const m = tr.info[sel]; if (!q.auto && m.B !== undefined) q.B = Math.round(m.B * 100) / 100; commit(); panel(); };
+    info(); popup(); plot(); dirty = true;
+  }
+  let popFor = -1; // the pop-up keeps its place until another part is selected or this one is moved
+  function popup(move) { // rotate, flip and delete, next to the selected part and off the beam axis
+    const o = $('sbPop'), p = parts()[sel]; o.hidden = !p || !!(drag && drag.moved); if (o.hidden) { popFor = -1; return; } if (popFor === sel && !move) return; popFor = sel;
+    const [w, h] = SBP.box(p), v = p.r % 2 === 1, g = 7, k = kz(); o.classList.toggle('v', v); const W = o.offsetWidth, H = o.offsetHeight, cl = (a, m) => Math.max(3, Math.min(m, a)), x0 = p.x * k - ox, y0 = p.y * k - oy, x1 = x0 + w * k, y1 = y0 + h * k;
+    const x = v ? (x1 + g + W <= SW ? x1 + g : x0 - g - W) : (x0 + x1 - W) / 2, y = v ? (y0 + y1 - H) / 2 : (y0 - g - H >= 0 ? y0 - g - H : y1 + g);
+    o.style.left = cl(x, SW - W - 3) + 'px'; o.style.top = cl(y, SH - H - 3) + 'px';
+  }
+  function palette() {
+    const o = $('sbPal');
+    if (o.dataset.l !== lang) { o.dataset.l = lang; o.innerHTML = LIST.map(t => `<button type="button" data-t="${t}"><canvas width="88" height="60"></canvas><span>${T(NAME[t], { short:1 }).replace('Ionenquelle', 'Quelle').replace('Strahlstopper', 'Stopper')}</span></button>`).join('');
+      o.querySelectorAll('button').forEach(b => { const t = b.dataset.t, g = b.firstChild.getContext('2d'), p = mk(t, 0, 0, 0, t === 'cyc' ? { E:10 } : t === 'rfq' ? { E:0.5 } : {}), [w, h] = SBP.box(p), k = Math.min(80 / w, 54 / h, 44); g.translate((88 - w * k) / 2, (60 - h * k) / 2); drawPart(g, p, k, true);
+        b.onclick = () => { tool = tool === t && sel < 0 ? '' : t; sel = -1; panel(); }; }); }
+    o.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === tool)));
+  }
+  // ----- drawing -----
+  function local(c, p, k) { const [w, h] = SBP.dims(p), [a, b] = SBP.box(p); c.translate((p.x + a / 2) * k, (p.y + b / 2) * k); c.rotate(p.r * Math.PI / 2); if (p.flip) c.scale(1, -1); c.translate(-w * k / 2, -h * k / 2); return [w * k, h * k]; }
+  function drawPart(c, p, k, icon) {
+    c.save(); const [w, h] = local(c, p, k), m = k / 2, H = (x, y, a, b, r) => { rr(c, x, y, a, b, r); };
+    const gl = (col, b = 0.28) => { c.shadowColor = col; c.shadowBlur = Math.min(k, 46) * b * (icon ? 0.5 : dp); }, no = () => { c.shadowBlur = 0; }; c.lineWidth = Math.max(1, k * 0.05);
+    if (p.t === 'src') { gl(CV.src); c.fillStyle = 'rgba(20,80,78,0.95)'; c.strokeStyle = CV.src; H(k * 0.1, k * 0.14, k * 0.66, k * 0.72, k * 0.14); c.fill(); c.stroke(); c.fillStyle = CV.src; H(k * 0.76, k * 0.36, k * 0.2, k * 0.28, k * 0.05); c.fill(); no(); const g = c.createRadialGradient(k * 0.43, m, 0, k * 0.43, m, k * 0.3); g.addColorStop(0, 'rgba(230,255,248,0.95)'); g.addColorStop(1, 'rgba(95,242,210,0)'); c.fillStyle = g; c.fillRect(k * 0.1, k * 0.14, k * 0.66, k * 0.72); }
+    if (p.t === 'sol') { gl(CV.sol); c.strokeStyle = CV.sol; c.lineCap = 'round'; c.lineWidth = k * 0.1; for (let i = 0; i < 4; i++) { const x = k * (0.2 + i * 0.2); c.globalAlpha = 1; c.beginPath(); c.moveTo(x, k * 0.12); c.lineTo(x, k * 0.33); c.moveTo(x, k * 0.67); c.lineTo(x, k * 0.88); c.stroke(); c.globalAlpha = 0.28; c.beginPath(); c.moveTo(x, k * 0.33); c.lineTo(x, k * 0.67); c.stroke(); } }
+    if (p.t === 'quad') { const col = p.k === 'F' ? CV.f : CV.d; gl(col); c.fillStyle = col; H(k * 0.14, k * 0.08, k * 0.72, k * 0.3, k * 0.05); c.fill(); H(k * 0.14, k * 0.62, k * 0.72, k * 0.3, k * 0.05); c.fill(); no(); }
+    if (p.t === 'rf') { gl(CV.rf); c.strokeStyle = CV.rf; c.fillStyle = 'rgba(255,179,64,0.18)'; c.lineWidth = Math.max(1.5, k * 0.08); H(k * 0.16, k * 0.04, k * 0.68, k * 0.92, k * 0.26); c.fill(); c.stroke(); no(); c.fillStyle = CV.rf; c.fillRect(m - k * 0.03, k * 0.04, k * 0.06, k * 0.32); c.fillRect(m - k * 0.03, k * 0.64, k * 0.06, k * 0.32); }
+    if (p.t === 'dip') { const R = w - m, hw = k * (p.df ? 0.32 : 0.47), tb = p.df ? 0.5 : 0; gl(CV.dip); c.strokeStyle = CV.dip; c.fillStyle = 'rgba(169,139,255,0.30)'; c.lineWidth = Math.max(1.5, Math.min(k, 60) * 0.07);
+      // pole faces go through the beam axis; for double focusing they are turned so that the inner side is longer
+      c.beginPath(); for (const s of [1, -1]) { const x = s * hw * tb, y = -(R + s * hw), q = Math.max(k * 0.03, Math.hypot(x, y)), a0 = Math.atan2(y, x), a1 = Math.atan2(-x, -y); s > 0 ? c.arc(0, h, q, a0, a1) : c.arc(0, h, q, a1, a0, true); } c.closePath(); c.fill(); c.stroke(); }
+    if (p.t === 'rfq') { c.fillStyle = 'rgba(30,20,20,0.6)'; H(k * 0.04, k * 0.04, w - k * 0.08, h - k * 0.08, k * 0.1); c.fill(); const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#ffcf87'); g.addColorStop(0.3, '#c27a2c'); g.addColorStop(0.7, '#c27a2c'); g.addColorStop(1, '#ffcf87'); c.fillStyle = g; for (const s of [0, 1]) { const Y = y => s ? h - y : y; c.beginPath(); c.moveTo(k * 0.06, Y(k * 0.05)); for (let x = k * 0.06; x <= w - k * 0.06; x += Math.max(1, k * 0.05)) { const f = x / w; c.lineTo(x, Y(k * (0.34 + 0.05 * f * Math.sin(x / k * 9 / (0.6 + f))))); } c.lineTo(w - k * 0.06, Y(k * 0.05)); c.closePath(); c.fill(); } }
+    if (p.t === 'cyc') { const n = Math.round(w / k), c0 = w / 2, Rp = SBP.cycR(n) * k + k * 0.2, P = SBP.cycPath(n), ln = (A, col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath(); A.forEach(([a, b], i) => i ? c.lineTo(a * k, b * k) : c.moveTo(a * k, b * k)); c.stroke(); };
+      c.fillStyle = 'rgba(52,64,130,0.96)'; c.strokeStyle = 'rgba(140,160,240,0.6)'; H(k * 0.06, k * 0.06, w - k * 0.12, w - k * 0.12, w * 0.2); c.fill(); c.stroke();
+      const X = [[...P.B[P.B.length - 1]], ...P.C]; ln(X, CV.pipe, k * 0.28); ln(X, '#121a49', k * 0.2); // extraction line to the corner
+      c.lineWidth = Math.max(1, k * 0.05); c.beginPath(); c.arc(c0, c0, Rp, 0, 7); c.fillStyle = '#1a2358'; c.fill(); c.strokeStyle = CV.pipe; c.stroke();
+      gl(CV.rf, 0.15); c.strokeStyle = CV.rf; c.fillStyle = 'rgba(255,179,64,0.10)'; for (const s of [-1, 1]) { c.beginPath(); c.arc(c0 + s * k * 0.06, c0, Rp * 0.94, s < 0 ? Math.PI / 2 : -Math.PI / 2, s < 0 ? Math.PI * 1.5 : Math.PI / 2); c.closePath(); c.fill(); c.stroke(); } no();
+      ln(P.A, '#9aa8ea', k * 0.3); ln(P.A, '#1c2766', k * 0.2); // injection line runs over the top and drops into the center
+      c.beginPath(); c.arc(c0, c0, k * 0.32, 0, 7); c.fillStyle = '#2b3a8c'; c.fill(); c.strokeStyle = '#9aa8ea'; c.lineWidth = Math.max(1, k * 0.06); c.stroke(); c.beginPath(); c.arc(c0, c0, k * 0.13, 0, 7); c.fillStyle = '#070b22'; c.fill(); }
+    if (p.t === 'scr') { gl('#ffffff', 0.15); c.strokeStyle = '#dfe6ff'; c.lineWidth = Math.max(1.5, k * 0.09); c.beginPath(); c.moveTo(k * 0.32, k * 0.9); c.lineTo(k * 0.68, k * 0.1); c.stroke(); no(); c.fillStyle = 'rgba(223,230,255,0.25)'; c.beginPath(); c.moveTo(k * 0.32, k * 0.9); c.lineTo(k * 0.68, k * 0.1); c.lineTo(k * 0.84, k * 0.1); c.lineTo(k * 0.48, k * 0.9); c.fill(); }
+    if (p.t === 'stop') { c.fillStyle = '#58628f'; c.strokeStyle = '#aab4e6'; H(k * 0.18, k * 0.08, k * 0.74, k * 0.84, k * 0.08); c.fill(); c.stroke(); c.save(); H(k * 0.66, k * 0.08, k * 0.26, k * 0.84, k * 0.06); c.clip(); c.strokeStyle = '#ffd24a'; c.lineWidth = k * 0.1; for (let i = -2; i < 8; i++) { c.beginPath(); c.moveTo(k * 0.6, k * (i * 0.24)); c.lineTo(k, k * (i * 0.24 - 0.4)); c.stroke(); } c.restore(); c.fillStyle = 'rgba(8,12,38,0.85)'; H(k * 0.1, k * 0.32, k * 0.34, k * 0.36, k * 0.05); c.fill(); }
+    c.restore();
+    if (p.t === 'quad' && k >= 15) { const [a, b] = SBP.box(p), v = p.r % 2; c.save(); c.fillStyle = '#0a0f2c'; c.font = `700 ${Math.max(8, k * 0.22)}px "Bricolage Grotesque", system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(p.k, (p.x + (v ? 0.77 : 0.5)) * k, (p.y + (v ? 0.5 : 0.235)) * k); c.restore(); }
+  }
+  const PIPE = SBP.BORE / SBP.U, MAG = 1 / SBP.U; // the pipe and the beam are drawn to scale
+  function drawAll(c, S, R, k, opt = {}) {
+    const L = S.n * k; const bg = c.createLinearGradient(0, 0, 0, L); bg.addColorStop(0, CV.bg1); bg.addColorStop(1, CV.bg0);
+    if (!opt.bare) { c.fillStyle = bg; c.fillRect(0, 0, L, L); c.strokeStyle = 'rgba(140,160,255,0.10)'; c.lineWidth = 1; c.beginPath(); for (let i = 0; i <= S.n; i++) { c.moveTo(i * k, 0); c.lineTo(i * k, L); c.moveTo(0, i * k); c.lineTo(L, i * k); } c.stroke(); }
+    const run = (b, fn) => { let on = false; c.beginPath(); b.pts.forEach(z => { if (z.soft) { on = false; return; } on ? c.lineTo(z.x * k, z.y * k) : c.moveTo(z.x * k, z.y * k); on = true; }); fn(); };
+    c.lineJoin = 'round'; for (const b of R.beams) run(b, () => { c.strokeStyle = CV.pipe; c.lineWidth = 2 * PIPE * k + 2; c.stroke(); }); for (const b of R.beams) run(b, () => { c.strokeStyle = '#121a49'; c.lineWidth = 2 * PIPE * k - 1; c.stroke(); });
+    S.parts.forEach(p => { if (p.t !== 'src') drawPart(c, p, k); });
+    c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'butt';
+    for (const b of R.beams) for (let i = 1; i < b.pts.length; i++) { const z = b.pts[i], y = b.pts[i - 1]; if (z.soft && !y.soft && Math.hypot(z.x - y.x, z.y - y.y) > 0.9) continue; c.strokeStyle = `rgba(${CV.beam},${z.soft ? 0.04 + 0.08 * z.f : z.bu ? 0.04 + 0.07 * Math.sqrt(z.f) : 0.06 + 0.2 * Math.sqrt(z.f)})`; c.lineWidth = Math.max(1, 2 * Math.min(PIPE, 2 * z.sx * MAG) * k); c.beginPath(); c.moveTo(y.x * k, y.y * k); c.lineTo(z.x * k, z.y * k); c.stroke(); }
+    const bin = new Map(); for (const b of R.beams) for (const l of b.loss) if (!l.soft) { const a = Math.round(l.x * 2) / 2, d = Math.round(l.y * 2) / 2, q = a + ',' + d; const o = bin.get(q) || { x:a, y:d, d:0 }; o.d += l.d; bin.set(q, o); }
+    for (const o of bin.values()) { if (o.d < 0.006) continue; const r = Math.min(k, 26 + k * 0.3) * (0.45 + Math.min(1, o.d * 2) * 0.7), g = c.createRadialGradient(o.x * k, o.y * k, 0, o.x * k, o.y * k, r); g.addColorStop(0, `rgba(${CV.heat},${Math.min(0.9, 0.22 + o.d * 1.8)})`); g.addColorStop(1, `rgba(${CV.heat},0)`); c.fillStyle = g; c.fillRect(o.x * k - r, o.y * k - r, 2 * r, 2 * r); }
+    c.restore(); let ns = 0; const many = R.beams.length > 1; S.parts.forEach(p => { if (p.t !== 'src') return; drawPart(c, p, k); const n = ns++; if (!many) return; const q = Math.min(k, 90), [x, y] = SBP.toGrid(p, 0.43, 0.5); c.fillStyle = '#0a2a2a'; c.font = `800 ${Math.max(9, q * 0.42)}px "Bricolage Grotesque", system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ABC(n), x * k, y * k + 0.5); });
+    const M = opt.demo ? [] : meters(S); if (M.length > 1) M.forEach((i, n) => { const p = S.parts[i], v = p.r % 2, x = (p.x + (v ? 1.22 : 0.5)) * k, y = (p.y + (v ? 0.5 : -0.22)) * k, r = Math.max(7, Math.min(16, k * 0.24)); c.fillStyle = '#eef1ff'; c.beginPath(); c.arc(Math.min(L - r, x), Math.max(r, y), r, 0, 7); c.fill(); c.fillStyle = '#0a0f2c'; c.font = `700 ${Math.round(r * 1.4)}px "Bricolage Grotesque", system-ui, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(n + 1, Math.min(L - r, x), Math.max(r, y) + 0.5); });
+    S.parts.forEach((p, i) => { const q = R.info[i]; if (!q.err && !q.warn) return; const [w, h] = SBP.box(p), col = q.err ? '255,60,70' : '255,190,60'; rr(c, p.x * k + 1, p.y * k + 1, w * k - 2, h * k - 2, k * 0.12); c.fillStyle = `rgba(${col},${q.err ? 0.36 : 0.14})`; c.fill(); c.strokeStyle = `rgba(${col},0.95)`; c.lineWidth = 1.5; c.stroke(); });
+  }
+  function redraw() { dirty = false; const c = cacheC.getContext('2d'); c.setTransform(dp, 0, 0, dp, 0, 0); c.fillStyle = '#070b22'; c.fillRect(0, 0, SW, SH); c.translate(-ox, -oy); drawAll(c, st, tr, kz()); }
+  function view(z, x, y) { // zoom to z and keep the floor point under (x, y) in place
+    z = Math.max(1, Math.min(12, z)); if (x === undefined) { x = SW / 2; y = SH / 2; } const f = z / vz; ox = (ox + x) * f - x; oy = (oy + y) * f - y; vz = z; clampV(); }
+  function clampV() { const C = st.n * kz(), f = (o, S) => C <= S ? (C - S) / 2 : Math.max(0, Math.min(C - S, o)); ox = f(ox, SW); oy = f(oy, SH); dirty = true; sparks.length = 0; const z = vz > 1.001; $('sbFit').hidden = !z; $('sbZo').disabled = !z; $('sbZi').disabled = vz > 11.9; $('sbStage').classList.toggle('zoomed', z); popup(true); }
+  function layout() {
+    const w = Math.round($('sbMain').getBoundingClientRect().width); if (!w || !st) return; const vh = document.documentElement.clientHeight, side = matchMedia('(min-width:900px)').matches, ph = plotOn() ? 156 : 0;
+    SW = w; SH = side ? Math.max(340, vh - 118 - ph) : Math.min(w, Math.max(300, vh - (w > 640 ? 440 + ph : 250))); u = Math.min(SW, SH) / st.n; dp = Math.min(2, window.devicePixelRatio || 1);
+    for (const c of [cv, cacheC]) { c.width = SW * dp; c.height = SH * dp; c.style.width = SW + 'px'; c.style.height = SH + 'px'; } $('sbStage').style.height = SH + 'px'; $('sbNl').textContent = T('{n} × {n} tiles, {m} × {m} m', { n:st.n, m:nf(st.n / 2, st.n % 2) }); clampV(); plot();
+  }
+  // ----- envelope plot: horizontal size up, vertical size down, along the beam line -----
+  const plotOn = () => save.plot === undefined ? matchMedia('(min-width:641px)').matches : save.plot; let plotX = [];
+  const ABC = i => i < 26 ? String.fromCharCode(65 + i) : String(i + 1); // beams are named after the order of their sources
+  function plot() {
+    const box = $('sbEnv'), on = plotOn(); box.hidden = !on; $('sbPlot').setAttribute('aria-pressed', String(on)); if (!on || !tr || tr.of !== st.parts) return;
+    const use = sel >= 0 && tr.info[sel] ? tr.beams.findIndex(b => b.src === tr.info[sel].use) : -1; if (use >= 0) eb = use; eb = Math.min(eb, Math.max(0, tr.beams.length - 1));
+    const nb = tr.beams.length, bt = $('sbEb'); bt.hidden = nb < 2; if (bt.children.length !== nb) { bt.innerHTML = tr.beams.map((b, i) => `<button type="button">${ABC(i)}</button>`).join(''); [...bt.children].forEach((b, i) => { b.onclick = () => { eb = i; sel = -1; panel(); }; }); } [...bt.children].forEach((b, i) => { b.setAttribute('aria-pressed', String(i === eb)); b.setAttribute('aria-label', T('Beam {a}', { a:ABC(i) })); });
+    const c = $('sbEnvC'), W = box.clientWidth, H = 148; if (!W) return; c.width = W * dp; c.height = H * dp; c.style.height = H + 'px'; const g = c.getContext('2d'); g.scale(dp, dp); g.fillStyle = '#0c1236'; g.fillRect(0, 0, W, H); const b = tr.beams[eb]; plotX = [];
+    const x0 = 40, x1 = W - 10, top = 22, bot = H - 26, mid = (top + bot) / 2, Y = v => mid - v * (bot - top) / 100, F = '"Atkinson Hyperlegible Next", Inter, system-ui, sans-serif'; g.textBaseline = 'middle'; g.font = '600 11.5px ' + F;
+    const P = b ? b.pts : [], s = [0]; let L = 0; // real length, except that a cyclotron counts as its own width
+    for (let i = 1; i < P.length; i++) { const z = P[i], q = parts()[z.p]; L += z.soft && q && q.t === 'cyc' ? SBP.dims(q)[0] / P.filter(a => a.soft && a.p === z.p).length : Math.hypot(z.x - P[i - 1].x, z.y - P[i - 1].y); s.push(L); }
+    const X = v => x0 + v / Math.max(1, L) * (x1 - x0), col = { src:CV.src, sol:CV.sol, dip:CV.dip, rf:CV.rf, rfq:'#c27a2c', cyc:'#6d7ee0', scr:'#dfe6ff', stop:'#aab4e6' };
+    let free = 0; const blocks = []; for (let i = 0; i < P.length; i++) { const z = P[i], l = blocks[blocks.length - 1]; if (z.p < 0) continue; if (l && l.p === z.p && l.e === i - 1) { l.e = i; l.b = s[i]; } else blocks.push({ p:z.p, e:i, a:s[Math.max(0, i - 1)], b:s[i] }); }
+    for (const q of blocks) { const p = parts()[q.p], a = X(q.a), w = Math.max(3, X(q.b) - a), cl = p.t === 'quad' ? p.k === 'F' ? CV.f : CV.d : col[p.t]; plotX.push([a, a + w, q.p]); g.fillStyle = cl; g.globalAlpha = q.p === sel ? 0.4 : 0.17; g.fillRect(a, top, w, bot - top); g.globalAlpha = 1; g.fillRect(a, bot + 3, w, 5);
+      if (p.t === 'rfq' || p.t === 'cyc') for (const v of [1, -1]) g.fillRect(a - 1, Y(v * 50), 3, Y(v * 12) - Y(v * 50)); // small entrance
+      const t = p.t === 'quad' ? p.k : T(NAME[p.t]).replace('Ion source', 'Source').replace('Ionenquelle', 'Quelle').replace('Strahlstopper', 'Stopper'), tw = g.measureText(t).width, tx = Math.max(x0 - 6, Math.min(x1 - tw, a + w / 2 - tw / 2)); if (tx > free - (p.t === 'quad' ? 4 : 0)) { g.fillStyle = '#dfe5ff'; g.textAlign = 'left'; g.fillText(t, tx, bot + 16); free = tx + tw + 5; } }
+    g.textAlign = 'right'; g.lineWidth = 1; for (const v of [25, 0, -25]) { g.strokeStyle = 'rgba(140,160,255,0.16)'; g.beginPath(); g.moveTo(x0, Y(v)); g.lineTo(x1, Y(v)); g.stroke(); } g.fillStyle = '#9aa8ea'; for (const v of [50, 0, -50]) g.fillText(Math.abs(v), x0 - 6, Y(v)); g.save(); g.translate(9, mid); g.rotate(-Math.PI / 2); g.textAlign = 'center'; g.fillText('mm', 0, 0); g.restore();
+    const band = (key, sg, cl) => { let q = []; const fl = () => { if (q.length > 1) { g.beginPath(); q.forEach(([a, v], i) => g[i ? 'lineTo' : 'moveTo'](X(a), Y(sg * v))); g.strokeStyle = cl; g.lineWidth = 2; g.stroke(); g.lineTo(X(q[q.length - 1][0]), Y(0)); g.lineTo(X(q[0][0]), Y(0)); g.fillStyle = cl; g.globalAlpha = 0.24; g.fill(); g.globalAlpha = 1; } q = []; }; P.forEach((z, i) => { z.soft ? fl() : q.push([s[i], Math.min(50, 2000 * z[key])]); }); fl(); };
+    band('sx', 1, '#5fd8ff'); band('sy', -1, '#ff9ac6'); g.strokeStyle = '#8f9ce0'; g.lineWidth = 1.5; for (const v of [50, -50]) { g.beginPath(); g.moveTo(x0, Y(v)); g.lineTo(x1, Y(v)); g.stroke(); }
+    for (let i = 1; i < P.length; i++) { const z = P[i], d = P[i - 1].f - z.f; if (z.soft || d < 0.0004) continue; const y = Y(z.sy > z.sx ? -50 : 50), r = 4 + Math.min(12, d * 600), q = g.createRadialGradient(X(s[i]), y, 0, X(s[i]), y, r); q.addColorStop(0, `rgba(${CV.heat},0.85)`); q.addColorStop(1, `rgba(${CV.heat},0)`); g.fillStyle = q; g.fillRect(X(s[i]) - r, y - r, 2 * r, 2 * r); }
+    g.textAlign = 'left'; g.fillStyle = '#5fd8ff'; const t1 = W < 500 ? T('Horizontal') : T('Horizontal size (seen from above)'), t2 = W < 500 ? T('Vertical') : T('Vertical size (seen from the side)'); g.fillText(t1, x0, 10); const a1 = x0 + g.measureText(t1).width + 18; g.fillStyle = '#ff9ac6'; g.fillText(t2, a1, 10); const a2 = a1 + g.measureText(t2).width + 18, t3 = T('Pipe wall at 50 mm'); g.fillStyle = '#aeb9f0'; if (a2 + g.measureText(t3).width < x1 - (nb > 1 ? nb * 38 : 0)) g.fillText(t3, a2, 10);
+  }
+  const spriteFor = (() => { const S = []; return e => { const i = Math.min(7, Math.max(0, Math.round(Math.log10(Math.max(0.06, e) / 0.06) / 3.6 * 7))); if (!S[i]) { const c = document.createElement('canvas'); c.width = c.height = 24; const g = c.getContext('2d'), [r, gg, b] = lerpColor(i / 7), q = g.createRadialGradient(12, 12, 0, 12, 12, 12); q.addColorStop(0, 'rgba(255,255,255,0.95)'); q.addColorStop(0.25, `rgba(${r},${gg},${b},0.8)`); q.addColorStop(1, `rgba(${r},${gg},${b},0)`); g.fillStyle = q; g.fillRect(0, 0, 24, 24); S[i] = c; } return S[i]; }; })();
+  // arrival time at every point of the path; in the cyclotron every turn takes the same time, so the bunches line up like spokes
+  const TB = 0.18; // seconds between bunches on screen
+  function clockUp(b) { let t = 0; b.d = [0]; b.bi = b.pts.findIndex(z => z.bu); for (let i = 1; i < b.pts.length; i++) { const z = b.pts[i], y = b.pts[i - 1]; b.d.push(t += z.iso ? z.iso * 4 * TB : Math.hypot(z.x - y.x, z.y - y.y) / (3.4 * Math.pow(PHYS.betaOf(y.E) / 0.0113, 0.32) * (z.soft ? 2 : 1))); } }
+  function dotsStep(c, R, k, dt, D, quiet) { // particles run along each traced path and drop out where the beam is lost
+    const ga = () => Math.max(-2.2, Math.min(2.2, Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * Math.cos(6.283 * Math.random()))), slow = reduceMotion ? 0.4 : 1;
+    dt *= slow; D.t = (D.t || 0) + dt; D.acc = (D.acc || 0) + dt * 95; while (D.acc > 1) { D.acc--; R.beams.forEach((b, i) => { if (D.length < 1500) D.push({ b:i, s:0, i:0, u:Math.random(), o:ga(), t:D.t - D.acc / 95, h:0 }); }); }
+    c.globalCompositeOperation = 'lighter';
+    for (let n = D.length - 1; n >= 0; n--) {
+      const q = D[n], b = R.beams[q.b]; if (!b || !b.d) { D.splice(n, 1); continue; } const P = b.pts, m = P.length - 1; if (q.i > m - 1) q.i = Math.max(0, m - 1);
+      if (!q.g && b.bi >= 0 && q.i >= b.bi) { q.g = 1; const f = q.t / TB; q.h = (f - Math.round(f)) * TB + ga() * TB * 0.07; } // slide to the nearest bunch
+      const a = Math.sign(q.h) * Math.min(Math.abs(q.h), dt * 0.45); q.h -= a; q.s = Math.max(0, q.s + dt + a); while (q.i < m && b.d[q.i + 1] < q.s) q.i++;
+      const z = P[Math.min(m, q.i)], y = P[Math.min(m, q.i + 1)], f = q.i >= m ? 0 : Math.max(0, (q.s - b.d[q.i]) / Math.max(1e-6, b.d[q.i + 1] - b.d[q.i])), x0 = z.x + (y.x - z.x) * f, y0 = z.y + (y.y - z.y) * f, off = Math.max(-PIPE, Math.min(PIPE, q.o * z.sx * MAG)), X = (x0 - Math.sin(z.a) * off) * k, Y = (y0 + Math.cos(z.a) * off) * k;
+      const end = q.i >= m; if (end || Math.sqrt(z.f) < q.u) { const hit = end ? b.end !== 'stop' && b.end !== 'lost' : !z.soft; if (hit && !quiet && Math.random() < 0.3) { SND.loss(); for (let j = 0; j < 3; j++) sparks.push({ x:X, y:Y, vx:(Math.random() - 0.5) * 90, vy:(Math.random() - 0.5) * 90, l:0.3, m:0.3 }); } D.splice(n, 1); continue; }
+      const r = Math.max(4, k * (z.soft ? 0.1 : 0.055)); c.drawImage(spriteFor(z.E), X - r / 2, Y - r / 2, r, r);
+    }
+    c.globalCompositeOperation = 'source-over';
+  }
+  function frame(dt, now) {
+    if (!st || !tr || !SW) return; const u = kz(); if (dirty) redraw(); if (msg && now - msgT > 4000) { msg = ''; info(); }
+    cx.setTransform(1, 0, 0, 1, 0, 0); cx.drawImage(cacheC, 0, 0); cx.setTransform(dp, 0, 0, dp, -ox * dp, -oy * dp); dotsStep(cx, tr, u, dt, dots);
+    for (let n = sparks.length - 1; n >= 0; n--) { const s = sparks[n]; s.l -= dt; if (s.l <= 0) { sparks.splice(n, 1); continue; } cx.strokeStyle = `rgba(${CV.heat},${s.l / s.m})`; cx.lineWidth = 1.3; cx.beginPath(); cx.moveTo(s.x, s.y); s.x += s.vx * dt; s.y += s.vy * dt; cx.lineTo(s.x, s.y); cx.stroke(); }
+    const p = parts()[sel]; if (p) { const [w, h] = SBP.box(p); cx.setLineDash([5, 4]); cx.lineDashOffset = -now / 60; cx.strokeStyle = '#fff'; cx.lineWidth = 2; rr(cx, p.x * u - 1, p.y * u - 1, w * u + 2, h * u + 2, Math.min(u, 60) * 0.14); cx.stroke(); cx.setLineDash([]); arrows(p); }
+    if (tool && hov && at(hov[0], hov[1]) < 0) { const q = propose(tool, hov[0], hov[1]), ok = fits(q), [w, h] = SBP.box(q); cx.globalAlpha = 0.55; drawPart(cx, q, u); cx.globalAlpha = 1; cx.strokeStyle = ok ? '#8ff5a8' : '#ff5a6e'; cx.lineWidth = 1.5; cx.strokeRect(q.x * u, q.y * u, w * u, h * u); arrows(q); }
+  }
+  function arrows(p) { // where the beam goes in (and out)
+    for (const [i, [lx, ly, d]] of SBP.ports(p).entries()) { if (i && p.t !== 'dip') break; const [x, y] = SBP.toGrid(p, lx, ly), a = SBP.turnDir(p, d) * Math.PI / 2; tri(x, y, a, i ? 'rgba(143,245,168,0.55)' : '#8ff5a8'); }
+    if (p.t === 'cyc' || p.t === 'rfq') { const [w] = SBP.dims(p), [x, y] = SBP.toGrid(p, w, p.t === 'cyc' ? SBP.cycRow(w) + 0.5 : 0.5); tri(x, y, SBP.turnDir(p, 0) * Math.PI / 2, '#ffd27a', 1); }
+  }
+  function tri(x, y, a, col, out) { const u = kz(); cx.save(); cx.translate(x * u, y * u); cx.rotate(a); cx.translate(out ? u * 0.3 : -u * 0.06, 0); cx.fillStyle = col; cx.beginPath(); cx.moveTo(0, 0); cx.lineTo(-u * 0.3, -u * 0.2); cx.lineTo(-u * 0.3, u * 0.2); cx.fill(); cx.restore(); }
+  // ----- input -----
+  const loc = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, tile = e => { const [x, y] = loc(e), k = kz(); return [Math.floor((x + ox) / k), Math.floor((y + oy) / k)]; }, inside = ([x, y]) => x >= 0 && y >= 0 && x < st.n && y < st.n;
+  const endDrag = () => { const d = drag; drag = null; if (d && d.moved) { commit(); panel(); popup(true); } };
+  function init() {
+    cv = $('sbCv'); cx = cv.getContext('2d'); st = valid(save.sand); if (!st) st = { n:EX[0][1], parts:EX[0][2]() }; $('sbN').value = st.n;
+    cv.addEventListener('pointerdown', e => {
+      if (e.button) return; ptrs.set(e.pointerId, loc(e)); try { cv.setPointerCapture(e.pointerId); } catch (_) {}
+      if (ptrs.size === 2) { endDrag(); pan = null; const [a, b] = [...ptrs.values()]; pinch = { d:Math.hypot(a[0] - b[0], a[1] - b[1]), z:vz, x:(a[0] + b[0]) / 2, y:(a[1] + b[1]) / 2 }; return; } if (ptrs.size > 2) return;
+      const t = tile(e), i = inside(t) ? at(...t) : -1;
+      if (i >= 0) { sel = i; tool = ''; drag = { i, dx:t[0] - parts()[i].x, dy:t[1] - parts()[i].y, s:clone(), moved:false }; panel(); } else pan = { p:loc(e), ox, oy, t, moved:false }; });
+    cv.addEventListener('pointermove', e => {
+      const t = tile(e), l = loc(e); hov = e.pointerType === 'mouse' && inside(t) ? t : null; if (ptrs.has(e.pointerId)) ptrs.set(e.pointerId, l);
+      if (pinch && ptrs.size === 2) { const [a, b] = [...ptrs.values()], x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2; ox -= x - pinch.x; oy -= y - pinch.y; pinch.x = x; pinch.y = y; view(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / Math.max(10, pinch.d), x, y); return; }
+      if (pan) { const dx = l[0] - pan.p[0], dy = l[1] - pan.p[1]; if (Math.hypot(dx, dy) > 8) pan.moved = true; if (pan.moved && vz > 1) { ox = pan.ox - dx; oy = pan.oy - dy; clampV(); } return; }
+      if (!drag) return; const p = parts()[drag.i], q = { ...p, x:t[0] - drag.dx, y:t[1] - drag.dy }; if (q.x === p.x && q.y === p.y) return; if (fits(q, drag.i)) { if (!drag.moved) { undo.push(drag.s); drag.moved = true; } parts()[drag.i] = q; solve(true); popup(); } });
+    for (const ev of ['pointerup', 'pointercancel']) cv.addEventListener(ev, e => {
+      ptrs.delete(e.pointerId); if (pinch) { if (!ptrs.size) pinch = null; return; } endDrag(); const a = pan; pan = null;
+      if (a && !a.moved && ev === 'pointerup') { if (tool && inside(a.t)) put(tool, ...a.t); else { sel = -1; panel(); } } });
+    cv.addEventListener('pointerleave', () => { hov = null; });
+    cv.addEventListener('touchstart', e => { const t = tile(e.touches[0]); if (tool || vz > 1 || e.touches.length > 1 || at(...t) >= 0) e.preventDefault(); }, { passive:false });
+    cv.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive:false });
+    cv.addEventListener('wheel', e => { if (e.deltaY > 0 && vz <= 1.001 && !e.ctrlKey) return; e.preventDefault(); view(vz * Math.exp(-Math.max(-60, Math.min(60, e.deltaMode ? e.deltaY * 20 : e.deltaY)) * (e.ctrlKey ? 0.012 : 0.0045)), ...loc(e)); }, { passive:false });
+    $('sbZi').onclick = () => view(vz * 1.6); $('sbZo').onclick = () => view(vz / 1.6); $('sbFit').onclick = () => view(1);
+    $('sbPlot').onclick = () => { save.plot = !plotOn(); persist(); layout(); };
+    $('sbEnvC').onclick = e => { const x = e.clientX - e.target.getBoundingClientRect().left, q = plotX.find(z => x >= z[0] - 4 && x <= z[1] + 4); sel = q ? q[2] : -1; tool = ''; panel(); };
+    document.addEventListener('keydown', e => { if (MODE !== 'sandbox' || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName) || e.altKey) return; const k = e.key;
+      if ((e.ctrlKey || e.metaKey) && k.toLowerCase() === 'z') { back(); e.preventDefault(); return; } if (e.ctrlKey || e.metaKey) return;
+      if (k === '+' || k === '=') view(vz * 1.6); else if (k === '-') view(vz / 1.6); else if (k === '0') view(1); else if (k.toLowerCase() === 'r') rotate(); else if (k === 'Delete' || k === 'Backspace') { del(); e.preventDefault(); } else if (k === 'Escape') { tool = ''; sel = -1; panel(); }
+      else if (k.startsWith('Arrow') && parts()[sel] && e.target.tagName !== 'BUTTON') { const d = { ArrowRight:[1, 0], ArrowLeft:[-1, 0], ArrowDown:[0, 1], ArrowUp:[0, -1] }[k], q = { ...parts()[sel] }; q.x += d[0]; q.y += d[1]; if (fits(q, sel)) { snap(); parts()[sel] = q; commit(); panel(); popup(true); } e.preventDefault(); } });
+    $('sbRot').onclick = rotate; $('sbDel').onclick = del; $('sbUndo').onclick = back; $('sbFlip').onclick = flip;
+    $('sbClear').onclick = () => { if (!parts().length) return; snap(); st.parts = []; sel = -1; rot = 0; dots = []; commit(); panel(); };
+    $('sbEx').onchange = e => { if (e.target.value !== '') load(+e.target.value); e.target.value = ''; };
+    $('sbN').oninput = e => { const need = Math.max(6, ...parts().map(p => Math.max(p.x + SBP.box(p)[0], p.y + SBP.box(p)[1]))), n = Math.max(need, +e.target.value); if (n !== +e.target.value) { e.target.value = n; say(T('Parts are in the way. Move them to make the hall smaller.')); } st.n = n; vz = 1; layout(); solve(true); }; $('sbN').onchange = commit;
+    new ResizeObserver(() => { if (MODE === 'sandbox') layout(); }).observe($('sbMain'));
+  }
+  function texts() { if (!st) return; $('sbEx').innerHTML = `<option value="">${T('Examples')}</option>` + EX.map((e, i) => `<option value="${i}">${T(e[0])}</option>`).join(''); panel(); }
+  // the start screen shows one of the machines running
+  const demo = { st:null, tr:null, D:[], c:null };
+  function demoFrame(dt) { const c = $('homeCv'); if (!c || !c.clientWidth) return; if (!demo.tr) { demo.st = { n:16, parts:EX[0][2]() }; demo.tr = SBP.solve(demo.st); for (const b of demo.tr.beams) clockUp(b); }
+    const d = Math.min(2, window.devicePixelRatio || 1), w = c.clientWidth, k = w / 16; if (c.width !== Math.round(w * d)) { c.width = c.height = Math.round(w * d); demo.c = document.createElement('canvas'); demo.c.width = demo.c.height = c.width; const g = demo.c.getContext('2d'); g.setTransform(d, 0, 0, d, 0, 0); dp = d; drawAll(g, demo.st, demo.tr, k, { demo:true }); }
+    const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(demo.c, 0, 0); g.setTransform(d, 0, 0, d, 0, 0); dotsStep(g, demo.tr, k, dt, demo.D, true); }
+  return { enter() { if (!st) init(); $('sbPal').dataset.l = ''; texts(); layout(); solve(); }, leave() { dots = []; }, frame, demoFrame, texts, get state() { return st; }, get tr() { return tr; } };
+})();
+// ---------- start screen and switching between games ----------
+function go(m, fromUrl) {
+  if (m !== 'puzzles' && m !== 'sandbox') m = 'home';
+  const was = MODE; MODE = m; document.body.dataset.mode = m; $('banner').classList.remove('show');
+  if (was === 'sandbox') SB.leave(); live.length = 0; sparks.length = 0;
+  if (m === 'puzzles') setLevel(level ? level.id : save.level || 6, false); else if (m === 'sandbox') SB.enter(); else SND.beam(0.1, -0.25);
+  if (!fromUrl) { try { if (m !== 'home') { location.hash = m; go.pushed = true; } else if (go.pushed) { go.pushed = false; history.back(); } else history.replaceState(null, '', location.pathname + location.search); } catch (e) {} }
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (h !== MODE && !(h === '' && MODE === 'home')) go(h, true); });
+
 // ---------- animation ----------
 let acc = 0, last = performance.now(), flash = [0, 0];
 const beta0 = () => PHYS.betaOf((level.beam && level.beam.T0) || BEAM.T0);
@@ -1457,7 +1982,8 @@ function slotBox(v, k, color, alpha, lw) {
 }
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  if (geo && sim && geo.cyc) { if (sim.R) frameCyclo(dt, now); }
+  if (MODE === 'home') SB.demoFrame(dt); else if (MODE === 'sandbox') SB.frame(dt, now);
+  else if (geo && sim && geo.cyc) { if (sim.R) frameCyclo(dt, now); }
   else if (geo && sim && geo.rfq) { if (sim.cz) frameRfq(dt, now); }
   else if (geo && sim && sim.X) {
     const views = geo.views, nS = sim.nS, ds = sim.ds;
@@ -2117,19 +2643,21 @@ for (const ev of ['pointerup', 'keydown', 'input']) document.addEventListener(ev
 $('start').onclick = () => document.querySelector('.mission').classList.remove('open');
 $('task').onclick = () => document.querySelector('.mission').classList.toggle('open');
 $('hintBtn').onclick = () => { hintOpen = !hintOpen; renderHint(); };
-$('lang').onclick = () => { const ks = Object.keys(LANGS); lang = ks[(ks.indexOf(lang) + 1) % ks.length]; save.lang = lang; persist(); $('banner').classList.remove('show'); applyLang(); renderTexts(); recompute(true); };
+$('lang').onclick = () => { const ks = Object.keys(LANGS); lang = ks[(ks.indexOf(lang) + 1) % ks.length]; save.lang = lang; persist(); $('banner').classList.remove('show'); applyLang(); if (MODE === 'puzzles') { renderTexts(); recompute(true); } if (MODE === 'sandbox') SB.texts(); };
+document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(b.dataset.go); });
+$('closeBtn').onclick = () => go('home');
 $('bClose').onclick = () => $('banner').classList.remove('show');
 $('bNext').onclick = () => { const next = LEVELS[LEVELS.indexOf(level) + 1]; if (next) setLevel(next.id); window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); };
-new ResizeObserver(() => { const w = Math.round(stage.getBoundingClientRect().width); if (w && w !== W) layout(); }).observe(stage);
-window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { renderNav(); renderGoals(); });
+new ResizeObserver(() => { const w = Math.round(stage.getBoundingClientRect().width); if (w && w !== W && MODE === 'puzzles' && level) layout(); }).observe(stage);
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { if (level) { renderNav(); renderGoals(); } });
 
 { // language: link (#de), then last choice, then browser setting
   const want = [location.hash.slice(1), save.lang, (navigator.language || '').slice(0, 2)].find(l => LANGS[l]); if (want) lang = want;
 }
-if (window.__test) window.__snd = SND, window.__rfq = { adv:rfqAdvice, get s() { return shims; }, get st() { return stars(7); }, res:() => res, f:() => field };
+if (window.__test) window.__sb = SB, window.__snd = SND, window.__rfq = { adv:rfqAdvice, get s() { return shims; }, get st() { return stars(7); }, res:() => res, f:() => field };
 SND.restore(save.sound === true, save.music === true);
-applyLang(); setLevel(save.level || 6, false);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawStatic());
+applyLang(); go(location.hash.slice(1), true);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (MODE === 'puzzles') drawStatic(); });
 requestAnimationFrame(frame);
 })();
 </script>
