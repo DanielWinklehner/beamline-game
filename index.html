@@ -691,8 +691,10 @@ if (typeof module !== 'undefined') module.exports = PHYS;
 (() => {
 'use strict';
 // ---------- settings you may want to change ----------
+// Google Form for comments; the field "Where in the game?" is filled in, and people can change it before sending
 let MODE = 'home'; // home, puzzles or sandbox
-const FEEDBACK_URL = 'https://github.com/DanielWinklehner/beamline-game/issues/new'; // or a form, or 'mailto:you@example.org'
+const FEEDBACK_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdhu4aGk1TPCyO1c5QyyqDP4wA_nAw0-2Kdaxg4zZ0sdPWx4w/viewform?usp=pp_url&entry.510467719=';
+const feedbackUrl = () => FEEDBACK_URL + encodeURIComponent([MODE === 'puzzles' && level ? `Puzzles, level ${levelNum(level)} (${level.name})` : MODE === 'sandbox' ? 'Sandbox' : 'Start screen', lang.toUpperCase(), `${innerWidth} x ${innerHeight}`].join(', '));
 // ---------- languages: English text is the key. To add one, add a table like DE and list it in LANGS ----------
 const DE = {
 'Build a particle accelerator, one magnet at a time.':'Baue einen Teilchenbeschleuniger, Magnet für Magnet.','Puzzles':'Rätsel','Accelerator Tycoon':'Accelerator Tycoon','Sandbox':'Sandkasten','Close':'Schließen','Learn how accelerators work, one level at a time.':'Lerne Level für Level, wie Beschleuniger funktionieren.','Run your own accelerator facility. Coming soon.':'Betreibe deine eigene Beschleunigeranlage. Kommt bald.','Build any machine you like on an open grid.':'Baue auf einem freien Raster jede Maschine, die du willst.',
@@ -1053,7 +1055,7 @@ function applyLang() {
   document.querySelectorAll('[data-al]').forEach(e => e.setAttribute('aria-label', T(e.dataset.al)));
   const ks = Object.keys(LANGS), nx = ks[(ks.indexOf(lang) + 1) % ks.length], b = $('lang');
   b.innerHTML = `<span class="lf">${LANGS[nx].name}</span><span class="ls" aria-hidden="true">${nx.toUpperCase()}</span>`; b.setAttribute('aria-label', LANGS[nx].name); b.lang = nx; $('closeBtn').setAttribute('aria-label', T('Close')); $('closeBtn').title = T('Close');
-  $('feedback').href = FEEDBACK_URL;
+  $('feedback').href = feedbackUrl();
   renderAudio();
 }
 function renderGoals() {
@@ -2647,6 +2649,7 @@ $('start').onclick = () => document.querySelector('.mission').classList.remove('
 $('task').onclick = () => document.querySelector('.mission').classList.toggle('open');
 $('hintBtn').onclick = () => { hintOpen = !hintOpen; renderHint(); };
 $('lang').onclick = () => { const ks = Object.keys(LANGS); lang = ks[(ks.indexOf(lang) + 1) % ks.length]; save.lang = lang; persist(); $('banner').classList.remove('show'); applyLang(); if (MODE === 'puzzles') { renderTexts(); recompute(true); } if (MODE === 'sandbox') SB.texts(); };
+for (const ev of ['pointerdown', 'focus', 'click']) $('feedback').addEventListener(ev, () => { $('feedback').href = feedbackUrl(); });
 document.querySelectorAll('[data-go]').forEach(b => { b.onclick = () => go(b.dataset.go); });
 $('closeBtn').onclick = () => go('home');
 $('bClose').onclick = () => $('banner').classList.remove('show');
