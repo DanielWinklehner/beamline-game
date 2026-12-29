@@ -389,7 +389,7 @@ details.real ul{padding-left:20px}
       <li>Level 1 starts at 100 keV, a typical ion source energy. The later beamline levels start at 10 MeV, which no ion source reaches alone. That takes an injector: the source plus, for example, a Cockcroft-Walton generator, or an RFQ and a drift tube linac. Space charge matters most at low energy, but level 1 leaves it out.</li>
       <li>The solenoid in level 1 is a coil around the pipe. It focuses in both planes at once, with a strength that grows with the square of the field and falls with the square of the momentum. That is why it suits the beam energies near an ion source. A real solenoid also twists the beam around its axis, which the game leaves out.</li>
       <li>Quadrupoles are thin lenses. Each focuses in one plane and defocuses in the other, which is why the top and side views differ. Alternating them gives net focusing in both planes, the principle behind every large accelerator since the 1950s.</li>
-      <li>The RFQ is tracked cell by cell at 352 MHz, with 400 protons and up to 640 cells. The push curve sets both the acceleration and the timing of the wave: gentle sections mostly bunch, hard ones mostly accelerate. Focusing uses a smooth average and is weakened by the accelerating field, as in a real RFQ. Ripples and bunches are drawn much further apart than they are, the spark limit is a simple cutoff at 100 kV, and space charge is left out.</li>
+      <li>The RFQ is tracked cell by cell at 352 MHz, with 400 protons and up to 640 cells. The handles set the depth of the vane modulation, and the timing of the wave follows it: flat sections mostly bunch, deep ones mostly accelerate. Each cell is as long as half an RF period of flight, so the cells grow by themselves with the speed. The LEBT in front is not simulated. Focusing uses a smooth average and is weakened by the accelerating field, as in a real RFQ. Ripples and bunches are drawn much further apart than they are, the spark limit is a simple cutoff at 100 kV (many real RFQs near this frequency run at about 80 kV, and some rise to 120 kV toward the end), and space charge is left out.</li>
       <li>From level 3 on, quad strength is fixed, so a magnet's focal length grows with the protons' momentum. Faster beams are stiffer and harder to bend.</li>
       <li>Each RF cavity adds 5 MeV. Angles shrink in proportion to the momentum gain (adiabatic damping), so the beam tightens as it accelerates.</li>
       <li>The pipe wall is a hard aperture. A proton that touches it is lost, and the glow on the wall shows where losses pile up.</li>
@@ -409,7 +409,7 @@ details.real ul{padding-left:20px}
 <li>Level 1 startet bei 100 keV, einer typischen Energie für Ionenquellen. Die späteren Strahlführungen starten bei 10 MeV, das schafft keine Ionenquelle allein. Dafür braucht es einen Injektor: die Quelle und dazu zum Beispiel einen Cockcroft-Walton-Generator oder einen RFQ und einen Driftröhren-Linac. Raumladung wirkt bei niedriger Energie am stärksten, Level 1 lässt sie aber weg.</li>
 <li>Der Solenoid in Level 1 ist eine Spule um das Strahlrohr. Er fokussiert in beiden Ebenen zugleich. Seine Stärke wächst mit dem Quadrat des Feldes und sinkt mit dem Quadrat des Impulses. Deshalb passt er gut zu den Strahlenergien nahe der Ionenquelle. Ein echter Solenoid dreht den Strahl außerdem um seine Achse, das lässt das Spiel weg.</li>
 <li>Quadrupole sind dünne Linsen. Jeder fokussiert in einer Ebene und defokussiert in der anderen, deshalb sehen Draufsicht und Seitenansicht verschieden aus. Abwechselnd angeordnet fokussieren sie insgesamt in beiden Ebenen. Nach diesem Prinzip arbeiten große Beschleuniger seit den 1950er-Jahren.</li>
-<li>Der RFQ wird bei 352 MHz Zelle für Zelle berechnet, mit 400 Protonen und bis zu 640 Zellen. Die Schubkurve bestimmt die Beschleunigung und die Lage zur Welle: Sanfte Abschnitte bündeln vor allem, harte beschleunigen vor allem. Die Fokussierung ist gemittelt und wird wie im echten RFQ durch das beschleunigende Feld geschwächt. Wellen und Pakete sind viel weiter auseinander gezeichnet als in Wirklichkeit, die Grenze für Überschläge liegt vereinfacht fest bei 100 kV, und Raumladung fehlt.</li>
+<li>Der RFQ wird bei 352 MHz Zelle für Zelle berechnet, mit 400 Protonen und bis zu 640 Zellen. Die Griffe bestimmen die Tiefe der Elektrodenmodulation, und die Lage zur Welle folgt daraus: Flache Abschnitte bündeln vor allem, tiefe beschleunigen vor allem. Jede Zelle ist so lang wie der Weg in einer halben HF-Periode, die Zellen wachsen also von selbst mit dem Tempo. Die LEBT davor wird nicht simuliert. Die Fokussierung ist gemittelt und wird wie im echten RFQ durch das beschleunigende Feld geschwächt. Wellen und Pakete sind viel weiter auseinander gezeichnet als in Wirklichkeit, die Grenze für Überschläge liegt vereinfacht fest bei 100 kV (viele echte RFQs nahe dieser Frequenz laufen bei etwa 80 kV, manche steigern sich zum Ende hin auf 120 kV), und Raumladung fehlt.</li>
 <li>Ab Level 3 ist die Stärke der Quads fest, daher wächst die Brennweite mit dem Impuls der Protonen. Schnellere Strahlen sind steifer und schwerer abzulenken.</li>
 <li>Jede HF-Kavität liefert 5 MeV. Die Winkel schrumpfen im selben Maß, wie der Impuls wächst (adiabatische Dämpfung), der Strahl wird beim Beschleunigen also schmaler.</li>
 <li>Die Rohrwand ist eine harte Grenze. Ein Proton, das sie berührt, ist verloren. Das Glühen zeigt, wo sich die Verluste häufen.</li>
@@ -709,12 +709,12 @@ const DE = {
 '{a} × {b} mm':'{a} × {b} mm','The beam fills the pipe.':'Der Strahl füllt das Rohr.','No beam':'Kein Strahl','Measurements':'Messungen','Selected part':'Gewähltes Bauteil','Zoom in':'Vergrößern','Zoom out':'Verkleinern','Show the whole hall':'Ganze Halle zeigen','Beam size plot':'Strahlgröße als Diagramm','Beam size along the beam line':'Strahlgröße entlang der Strahlführung','Beam {a}':'Strahl {a}','Choose a beam':'Strahl wählen','Horizontal':'Horizontal','Vertical':'Vertikal','Horizontal size (seen from above)':'Horizontale Größe (von oben gesehen)','Vertical size (seen from the side)':'Vertikale Größe (von der Seite gesehen)','Pipe wall at 50 mm':'Rohrwand bei 50 mm','Double focusing':'Doppelfokussierend','Faces turned by {a}°. A point {d} m in front of the magnet is focused {d} m behind it, in both directions.':'Kanten um {a}° gedreht. Ein Punkt {d} m vor dem Magneten wird {d} m dahinter fokussiert, in beiden Richtungen.','Place an ion source to start a beam.':'Setze eine Ionenquelle, um einen Strahl zu starten.','The beam runs into the hall wall. End it with a beam stop.':'Der Strahl läuft in die Hallenwand. Beende ihn mit einem Strahlstopper.','The beam is lost on the way. Focus it with a solenoid or quads.':'Der Strahl geht unterwegs verloren. Fokussiere ihn mit einem Solenoid oder Quads.','Every beam reaches a beam stop.':'Jeder Strahl erreicht einen Strahlstopper.',
 'Current':'Strom','Energy':'Energie','Beam size':'Strahlgröße','Beam power':'Strahlleistung','Field':'Feld','Beam energy':'Strahlenergie','In':'Eingang','Out':'Ausgang','Pick a part':'Bauteil wählen','Tap a tile to place it.':'Tippe auf ein Feld, um es zu setzen.','Choose a part, then tap a tile. Tap a placed part to change it, drag it to move it.':'Wähle ein Bauteil und tippe auf ein Feld. Tippe auf ein gesetztes Bauteil, um es zu ändern, oder ziehe es an einen anderen Platz.','Final energy':'Endenergie','Energy gain':'Energiegewinn','Size':'Größe','Tune automatically':'Automatisch einstellen',
 'Levels':'Level','The first push':'Der erste Schub','Vane voltage':'Elektrodenspannung','Start over':'Neu beginnen','of the beam is accelerated':'des Strahls werden beschleunigt','energy at the end':'Energie am Ende','RFQ length':'Länge des RFQ',
-'An RFQ takes the beam straight from the ion source. Its wavy metal vanes bunch, focus and accelerate the protons all at once. Shape the push along its length: too hard at the start and you lose the beam, too gentle and it never reaches 3 MeV.':'Ein RFQ übernimmt den Strahl direkt von der Ionenquelle. Seine gewellten Metallelektroden bündeln, fokussieren und beschleunigen die Protonen gleichzeitig. Forme den Schub entlang der Strecke: Am Anfang zu hart, und du verlierst den Strahl. Zu sanft, und er erreicht nie 3 MeV.',
+'The beam from the ion source usually passes a short transport line, the LEBT, and then enters an RFQ. Its wavy metal vanes bunch, focus and accelerate the protons all at once. Drag the handles to set how deep the waves are. Deep waves push hard: too deep at the start and you lose the beam, too flat and it never reaches 3 MeV.':'Der Strahl aus der Ionenquelle läuft meist durch eine kurze Transportstrecke, die LEBT, und dann in einen RFQ. Dessen gewellte Metallelektroden bündeln, fokussieren und beschleunigen die Protonen gleichzeitig. Ziehe die Griffe, um die Tiefe der Wellen einzustellen. Tiefe Wellen schieben kräftig: Am Anfang zu tief, und du verlierst den Strahl. Zu flach, und er erreicht nie 3 MeV.',
 'Reach 3 MeV with 60% of the beam':'Erreiche 3 MeV mit 60 % des Strahls','Reach 3 MeV with 90% of the beam':'Erreiche 3 MeV mit 90 % des Strahls','Reach 3 MeV within 3 m, keeping 80%':'Erreiche 3 MeV auf höchstens 3 m und behalte 80 %',
 'Short and strong. Every meter of a real RFQ is precisely machined copper, so length costs money. Designers trade it against lost beam, just as you did.':'Kurz und kräftig. Jeder Meter eines echten RFQ besteht aus präzise gefertigtem Kupfer, Länge kostet also Geld. Beim Entwurf wägt man sie gegen Strahlverluste ab, genau wie du gerade.',
 'First gather, then push. The RFQ was proposed by Kapchinsky and Teplyakov in the Soviet Union around 1970. A few meters of copper could replace a high-voltage machine the size of a house, and today RFQs start the beam at many of the world’s big accelerators.':'Erst sammeln, dann schieben. Kapchinsky und Teplyakov schlugen den RFQ um 1970 in der Sowjetunion vor. Ein paar Meter Kupfer konnten eine Hochspannungsanlage von der Größe eines Hauses ersetzen, und heute steht ein RFQ am Anfang vieler großer Beschleuniger.',
-'Between the vanes':'Zwischen den Elektroden','Timing: a steady stream becomes bunches':'Takt: Aus einem Strom werden Pakete','Push: drag to shape the RFQ':'Schub: ziehen und formen','orange = energy':'orange = Energie','hard':'hart','gentle':'sanft',
-'Drag the round handles to set how hard each part of the RFQ pushes.':'Ziehe die runden Griffe, um den Schub in jedem Abschnitt des RFQ einzustellen.','More voltage focuses and pushes harder. Above {n} kV the vanes spark.':'Mehr Spannung fokussiert und schiebt stärker. Über {n} kV gibt es Überschläge.',
+'Between the vanes':'Zwischen den Elektroden','Timing: a steady stream becomes bunches':'Takt: Aus einem Strom werden Pakete','Depth of the vane waves':'Tiefe der Elektrodenwellen','cells: {a} to {b} mm':'Zellen: {a} bis {b} mm','cells: {a} to {b} mm, set by speed':'Zellen: {a} bis {b} mm, je nach Tempo','orange = energy':'orange = Energie','deep':'tief','flat':'flach',
+'Drag the round handles to set how deep the waves in the vanes are. Deeper waves push harder. The cell length follows the speed of the beam by itself.':'Ziehe die runden Griffe, um die Tiefe der Wellen in den Elektroden einzustellen. Tiefere Wellen schieben stärker. Die Zellenlänge passt sich von selbst an das Tempo des Strahls an.','More voltage focuses and pushes harder. Above {n} kV the vanes spark.':'Mehr Spannung fokussiert und schiebt stärker. Über {n} kV gibt es Überschläge.',
 'RFQ. Use left and right arrows to choose a handle, and up and down arrows to raise or lower it.':'RFQ. Mit den Pfeiltasten links und rechts einen Griff wählen, mit oben und unten erhöhen oder verringern.',
 '<b>All three stars.</b> Your design does what every real RFQ does: a gentle start, then a hard push. Try full push from the start again and watch where the beam goes.':'<b>Alle drei Sterne.</b> Dein Entwurf macht, was jeder echte RFQ macht: sanft beginnen, dann kräftig schieben. Probiere noch einmal vollen Schub von Anfang an und schau, wo der Strahl bleibt.',
 '<b>Sparks!</b> Above {n} kV the vanes arc over and the beam is gone. Turn the voltage down.':'<b>Überschlag!</b> Über {n} kV funkt es zwischen den Elektroden, und der Strahl ist weg. Verringere die Spannung.',
@@ -830,49 +830,49 @@ const TOOLS = {
   R:{ name:'RF cavity', desc:'RF cavity: gives every proton a 5 MeV push. It does not focus.', color:'rf' },
   X:{ name:'Remove', desc:'Remove: tap a slot to empty it.', color:'muted' }
 };
-const pct = v => Math.round(v * 100);
+const pct = v => Math.round(v * 100), ge = (v, p) => pct(v) >= p; // compare what the player reads
 const LEVELS = [
   { id:6, name:'First light', N:6, tools:['S','F','D'], single:true, qB:0.1, beam:{ sig0:0.06, sigp:0.2, T0:0.1 }, bull:0.25,
     dial:{ label:'Magnet field', min:0, max:0.2, step:0.001, unit:'T', digits:3, def:0.06 },
     brief:'Your ion source produces a beam of protons at 100 keV. Left alone, it spreads out and hits the pipe. You get one magnet. Pick a type, tap the pipe to place it, then set its field. Try both types and compare the two views.',
     goals:[
-      { text:'Get 85% of the beam to the target', test:r => r.tr >= 0.85, live:r => pc(r.tr) },
-      { text:'Swap in a quad and fit 85% of the beam between the dashed lines', test:r => r.quad && r.band >= 0.85, live:r => r.quad ? pc(r.band) : T('needs a quad'), tip:'Pick F or D and tap a slot. The dashed lines are in the target view.',
+      { text:'Get 85% of the beam to the target', test:r => ge(r.tr, 85), live:r => pc(r.tr) },
+      { text:'Swap in a quad and fit 85% of the beam between the dashed lines', test:r => r.quad && ge(r.band, 85), live:r => r.quad ? pc(r.band) : T('needs a quad'), tip:'Pick F or D and tap a slot. The dashed lines are in the target view.',
         note:'That is what one quad does: it squeezes the beam in one direction and stretches it in the other. A single quad can never focus both. Remember this for the next level.' },
-      { text:'Put 75% in the bullseye', test:r => r.bull >= 0.75, live:r => pc(r.bull), tip:'A small spot needs the magnet a little closer to the target.',
+      { text:'Put 75% in the bullseye', test:r => ge(r.bull, 75), live:r => pc(r.bull), tip:'A small spot needs the magnet a little closer to the target.',
         note:'Bullseye. You imaged the source onto the target, just as a glass lens images a candle onto a wall.' } ],
     win:'You built a lens for protons. Solenoids often sit right behind a real ion source. At higher energies they get weak, and quads take over. If you have not tried a quad yet, place one here and compare the two views before you move on.' },
   { id:7, name:'The first push', kind:'rfq', N:6, tools:[],
-    dial:{ label:'Vane voltage', min:40, max:120, step:1, unit:'kV', digits:0, def:80 },
-    brief:'An RFQ takes the beam straight from the ion source. Its wavy metal vanes bunch, focus and accelerate the protons all at once. Shape the push along its length: too hard at the start and you lose the beam, too gentle and it never reaches 3 MeV.',
+    dial:{ label:'Vane voltage', min:40, max:110, step:1, unit:'kV', digits:0, def:80 },
+    brief:'The beam from the ion source usually passes a short transport line, the LEBT, and then enters an RFQ. Its wavy metal vanes bunch, focus and accelerate the protons all at once. Drag the handles to set how deep the waves are. Deep waves push hard: too deep at the start and you lose the beam, too flat and it never reaches 3 MeV.',
     goals:[
-      { text:'Reach 3 MeV with 60% of the beam', test:r => r.W > 2.99 && r.good >= 0.6, live:r => nf(r.W, 1) + ' MeV, ' + pc(r.good) },
-      { text:'Reach 3 MeV with 90% of the beam', test:r => r.W > 2.99 && r.good >= 0.9, live:r => pc(r.good) },
-      { text:'Reach 3 MeV within 3 m, keeping 80%', test:r => r.W > 2.99 && r.good >= 0.8 && r.len <= 3, live:r => nf(r.len, 2) + ' m, ' + pc(r.good),
+      { text:'Reach 3 MeV with 60% of the beam', test:r => +r.W.toFixed(1) >= 3 && ge(r.good, 60), live:r => nf(r.W, 1) + ' MeV, ' + pc(r.good) },
+      { text:'Reach 3 MeV with 90% of the beam', test:r => +r.W.toFixed(1) >= 3 && ge(r.good, 90), live:r => pc(r.good) },
+      { text:'Reach 3 MeV within 3 m, keeping 80%', test:r => +r.W.toFixed(1) >= 3 && ge(r.good, 80) && +r.len.toFixed(2) <= 3, live:r => nf(r.len, 2) + ' m, ' + pc(r.good),
         note:'Short and strong. Every meter of a real RFQ is precisely machined copper, so length costs money. Designers trade it against lost beam, just as you did.' } ],
     win:'First gather, then push. The RFQ was proposed by Kapchinsky and Teplyakov in the Soviet Union around 1970. A few meters of copper could replace a high-voltage machine the size of a house, and today RFQs start the beam at many of the world\u2019s big accelerators.' },
   { id:1, name:'Push and pull', N:8, tools:['F','D'],
     brief:'Behind the RFQ, a drift tube linac brings the protons to 10 MeV. Ion source, RFQ and linac together are your injector. At this energy, quads beat solenoids. Combine F and D quads to focus in both directions.',
     goals:[
-      { text:'Get 90% of the beam to the target', test:r => r.tr >= 0.90, live:r => pc(r.tr) },
-      { text:'Get 97% to the target', test:r => r.tr >= 0.97, live:r => pc(r.tr) },
-      { text:'Get 90% using 6 magnets or fewer', test:r => r.tr >= 0.90 && r.mags <= 6, live:r => T('{n} magnets', { n:r.mags }) } ],
+      { text:'Get 90% of the beam to the target', test:r => ge(r.tr, 90), live:r => pc(r.tr) },
+      { text:'Get 97% to the target', test:r => ge(r.tr, 97), live:r => pc(r.tr) },
+      { text:'Get 90% using 6 magnets or fewer', test:r => ge(r.tr, 90) && r.mags <= 6, live:r => T('{n} magnets', { n:r.mags }) } ],
     win:'That alternating pattern has a name: a FODO lattice (focus, gap, defocus, gap). Alternating-gradient focusing was worked out in 1952, and it holds the beam together in nearly every large accelerator built since, including the LHC.' },
   { id:2, name:'Faster', N:10, tools:['F','D','R'],
     brief:'Now speed it up. RF cavities push the protons to higher energy, but every slot a cavity takes is one less magnet.',
     goals:[
-      { text:'Reach 25 MeV with 90% delivered', test:r => r.T >= 25 && r.tr >= 0.90, live:r => r.T + ' MeV, ' + pc(r.tr) },
-      { text:'Reach 25 MeV with 97% delivered', test:r => r.T >= 25 && r.tr >= 0.97, live:r => pc(r.tr) },
-      { text:'Reach 30 MeV with 90% delivered', test:r => r.T >= 30 && r.tr >= 0.90, live:r => r.T + ' MeV' } ],
+      { text:'Reach 25 MeV with 90% delivered', test:r => r.T >= 25 && ge(r.tr, 90), live:r => r.T + ' MeV, ' + pc(r.tr) },
+      { text:'Reach 25 MeV with 97% delivered', test:r => r.T >= 25 && ge(r.tr, 97), live:r => pc(r.tr) },
+      { text:'Reach 30 MeV with 90% delivered', test:r => r.T >= 30 && ge(r.tr, 90), live:r => r.T + ' MeV' } ],
     win:'As the protons speed up they get stiffer, so each magnet bends them a little less. At the same time every push shrinks the beam slightly. Accelerator designers juggle both effects in every machine.' },
   { id:4, name:'Around the corner', N:10, tools:['F','D','R'], fixed:{ 4:'B', 5:'B' }, bend:true,
     dial:{ label:'Dipole field', min:0, max:1, step:0.002, unit:'T', digits:3, def:0 },
     brief:'The target is around a corner. The purple dipole magnet can turn the beam, but only with the right field. Set the dial, then keep the beam focused through the turn.',
     goals:[
-      { text:'Turn the beam 90° with 90% delivered', test:r => r.tr >= 0.90, live:r => nf(r.turn, 1) + '°, ' + pc(r.tr) },
-      { text:'Get 97% around the corner', test:r => r.tr >= 0.97, live:r => pc(r.tr),
+      { text:'Turn the beam 90° with 90% delivered', test:r => ge(r.tr, 90), live:r => nf(r.turn, 1) + '°, ' + pc(r.tr) },
+      { text:'Get 97% around the corner', test:r => ge(r.tr, 97), live:r => pc(r.tr),
         tip:'An accelerated beam is a smaller beam.' },
-      { text:'Turn a 20 MeV beam with 90% delivered', test:r => r.Tb >= 20 && r.tr >= 0.90, live:r => T('{n} MeV at the corner', { n:r.Tb }),
+      { text:'Turn a 20 MeV beam with 90% delivered', test:r => r.Tb >= 20 && ge(r.tr, 90), live:r => T('{n} MeV at the corner', { n:r.Tb }),
         tip:'Faster protons are stiffer, so the dipole will need more field.' } ],
     win:'The field you needed depends on the beam\u2019s momentum, its magnetic rigidity. Faster protons are stiffer and take more field to turn, which is why the LHC needs superconducting dipoles of about 8 tesla to steer its 6.8 TeV protons.' },
   { id:5, name:'Spin cycle', kind:'cyclo', N:6, tools:[],
@@ -880,18 +880,18 @@ const LEVELS = [
     brief:'A cyclotron bends protons into circles and pushes them each time they cross the gap between two D-shaped electrodes, so they spiral out. Match the radio frequency to their laps, then shape the magnet to keep them in step to the edge.',
     goals:[
       { text:'Get 90% of the beam to 10 MeV', test:r => r.E90 >= 10, live:r => Math.floor(r.E90) + ' MeV' },
-      { text:'Get 90% of the beam out at the edge', test:r => r.ext >= 0.9, live:r => T('{p} out', { p:pc(r.ext) }),
+      { text:'Get 90% of the beam out at the edge', test:r => ge(r.ext, 90), live:r => T('{p} out', { p:pc(r.ext) }),
         note:'Out at the edge, past the limit that stopped the first cyclotrons. Raising the field toward the edge keeps every lap taking the same time even as the protons get heavier, and the hills and valleys, an idea Llewellyn Thomas published in 1938, keep the beam from drifting into the poles. Cyclotrons built this way make medical isotopes and treat cancer with proton beams.' },
-      { text:'Get 90% out, all within 20\u00b0 of the crest', test:r => r.crest >= 0.9, live:r => T('{p} on the crest', { p:pc(r.crest) }),
+      { text:'Get 90% out, all within 20\u00b0 of the crest', test:r => ge(r.crest, 90), live:r => T('{p} on the crest', { p:pc(r.crest) }),
         tip:'The green band on the timing plot is the crest of the wave.',
         note:'Riding the crest. With the field shaped just right, every proton gets nearly the full push on every lap. Real cyclotrons are shimmed to a few parts in ten thousand to get there.' } ],
     win:'That is resonance. A slow proton takes the same time for every lap, big or small, so one steady radio frequency can push it every time it crosses the gap. Ernest Lawrence built the first cyclotron on this idea in 1931, and it was small enough to hold in one hand.' },
   { id:3, name:'Workshop', N:12, tools:['F','D','R'], current:true, sandbox:true,
     brief:'Twelve slots, every beamline part, and a beam current dial. More current means more protons, and they repel each other. Build whatever you like, then chase the stars.',
     goals:[
-      { text:'Reach 40 MeV with 90% delivered', test:r => r.T >= 40 && r.tr >= 0.90, live:r => r.T + ' MeV, ' + pc(r.tr) },
-      { text:'At full current, reach 25 MeV with 78% delivered', test:r => r.cur >= 0.995 && r.T >= 25 && r.tr >= 0.78, live:r => r.cur >= 0.995 ? r.T + ' MeV, ' + pc(r.tr) : T('current {p}', { p:pc(r.cur) }) },
-      { text:'Reach 50 MeV with 90% delivered', test:r => r.T >= 50 && r.tr >= 0.90, live:r => r.T + ' MeV, ' + pc(r.tr) } ],
+      { text:'Reach 40 MeV with 90% delivered', test:r => r.T >= 40 && ge(r.tr, 90), live:r => r.T + ' MeV, ' + pc(r.tr) },
+      { text:'At full current, reach 25 MeV with 78% delivered', test:r => r.cur >= 0.995 && r.T >= 25 && ge(r.tr, 78), live:r => r.cur >= 0.995 ? r.T + ' MeV, ' + pc(r.tr) : T('current {p}', { p:pc(r.cur) }) },
+      { text:'Reach 50 MeV with 90% delivered', test:r => r.T >= 50 && ge(r.tr, 90), live:r => r.T + ' MeV, ' + pc(r.tr) } ],
     win:'' }
 ];
 const STAR = (on, color) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7z" fill="${on ? color : 'none'}" stroke="${color}" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
@@ -1027,7 +1027,7 @@ function renderTools() {
     return `<button class="tool" data-t="${k}" style="--tc:${col}" aria-pressed="${tool === k}"><span style="color:${col}">${ICON[k]}</span>${T(TOOLS[k].name)}</button>`;
   }).join('');
   $('tools').querySelectorAll('.tool').forEach(b => b.onclick = () => { tool = b.dataset.t; renderTools(); drawStatic(); });
-  $('toolDesc').textContent = isRfq() ? T('Drag the round handles to set how hard each part of the RFQ pushes.') : isCyc() ? T('Drag the round handles on the shim plot to make the magnetic field stronger at that radius.') : T(TOOLS[tool].desc);
+  $('toolDesc').textContent = isRfq() ? T('Drag the round handles to set how deep the waves in the vanes are. Deeper waves push harder. The cell length follows the speed of the beam by itself.') : isCyc() ? T('Drag the round handles on the shim plot to make the magnetic field stronger at that radius.') : T(TOOLS[tool].desc);
 }
 function renderHint() {
   const h = makeHint(); if (!hintOpen) hintSlots = [];
@@ -1114,7 +1114,7 @@ function recompute(silent) {
     res = cycStats();
     for (const p of live) { p.n = 0; p.g = null; }
     put('rDel', Math.floor(res.E90) + ' MeV', res.E90 >= 10 ? 'ok' : res.E90 < 5 ? 'bad' : ''); $('rDelL').textContent = T('reached by 90% of the beam');
-    put('rE', pc(res.ext), res.ext >= 0.9 ? 'ok' : ''); $('rEL').textContent = T('of the beam out at the edge');
+    put('rE', pc(res.ext), ge(res.ext, 90) ? 'ok' : ''); $('rEL').textContent = T('of the beam out at the edge');
     put('rV', pc(PHYS.betaOf(res.E90), 1)); $('rVl').textContent = T('of light speed');
     $('bNote').textContent = T('The dees flip {a} million times a second. Protons near the center go around {b} million times a second.', { a:nf(field, 2), b:nf(PHYS.FMHZ * CYC.Bc, 2) });
     finishRecompute(silent); return;
@@ -1122,8 +1122,8 @@ function recompute(silent) {
   if (isRfq()) {
     sim = PHYS.rfq({ ...RFQ, push:shims.slice(), kV:field }, NRFQ, 5); res = rfqStats();
     for (const p of live) p.k = Math.min(p.k, sim.end[p.i]);
-    put('rDel', pc(res.good), res.good >= 0.6 ? 'ok' : res.good < 0.35 ? 'bad' : ''); $('rDelL').textContent = T('of the beam is accelerated');
-    put('rE', res.W < 1 ? Math.round(res.W * 1000) + ' keV' : nf(res.W, 1) + ' MeV', res.W > 2.99 ? 'ok' : 'bad'); $('rEL').textContent = T('energy at the end');
+    put('rDel', pc(res.good), ge(res.good, 60) ? 'ok' : res.good < 0.35 ? 'bad' : ''); $('rDelL').textContent = T('of the beam is accelerated');
+    put('rE', res.W < 1 ? Math.round(res.W * 1000) + ' keV' : nf(res.W, 1) + ' MeV', +res.W.toFixed(1) >= 3 ? 'ok' : 'bad'); $('rEL').textContent = T('energy at the end');
     put('rV', nf(res.len, 2) + ' m'); $('rVl').textContent = T('RFQ length');
     $('bNote').textContent = T('More voltage focuses and pushes harder. Above {n} kV the vanes spark.', { n:RFQ.kVmax });
     finishRecompute(silent); return;
@@ -1139,15 +1139,15 @@ function recompute(silent) {
       for (let i = 0; i < sim.nPart; i++) if (sim.lossS[i] < 0) { a++; if (Math.abs(A[i * sim.nS + sim.nS - 1]) < LINE) m++; }
       res.band = a ? m / a : 0;
     } }
-  put('rDel', pc(res.tr), res.tr >= (level.bull ? 0.85 : 0.9) ? 'ok' : res.tr < 0.5 ? 'bad' : ''); $('rDelL').textContent = T('of the beam reaches the target');
+  put('rDel', pc(res.tr), ge(res.tr, level.bull ? 85 : 90) ? 'ok' : res.tr < 0.5 ? 'bad' : ''); $('rDelL').textContent = T('of the beam reaches the target');
   put('rE', sim.T < 1 ? Math.round(sim.T * 1000) + ' keV' : res.T + ' MeV'); $('rEL').textContent = T('proton energy');
   if (level.bend) {
     const e = Math.abs(res.turn - 90); put('rV', nf(res.turn, 1) + '\u00b0', e <= 1 ? 'ok' : e > 4 ? 'bad' : ''); $('rVl').textContent = T('turn at the corner');
     $('bNote').textContent = res.Tb > BEAM.T0 ? T('Your beam reaches the corner at {n} MeV. Aim for a 90\u00b0 turn.', { n:res.Tb })
       : T('Aim for a 90\u00b0 turn. Slide to set the field, then fine-tune with the buttons.');
   } else if (level.bull) {
-    if (res.quad) { put('rV', pc(res.band), res.band >= 0.85 ? 'ok' : ''); $('rVl').textContent = T('between the lines'); }
-    else { put('rV', pc(res.bull), res.bull >= 0.75 ? 'ok' : ''); $('rVl').textContent = T('in the bullseye'); }
+    if (res.quad) { put('rV', pc(res.band), ge(res.band, 85) ? 'ok' : ''); $('rVl').textContent = T('between the lines'); }
+    else { put('rV', pc(res.bull), ge(res.bull, 75) ? 'ok' : ''); $('rVl').textContent = T('in the bullseye'); }
     $('bNote').textContent = T('More field squeezes harder. Too much makes the beam cross over and spread again.');
   } else { put('rV', pc(PHYS.betaOf(sim.T), 1)); $('rVl').textContent = T('of light speed'); }
   finishRecompute(silent);
@@ -2134,7 +2134,7 @@ function cycloHint() {
   }
   if (!st[0] && res.E90 < 10) return T('<b>Almost in tune.</b> The protons start on time but drift late as they spiral out. Try a slightly lower frequency, so they start a little early and stay near the crest for longer.');
   if (shims.every(v => v === 0)) return T('<b>Stuck below 30 MeV?</b> This is the limit the first cyclotrons ran into. Fast protons get heavier (relativity), so each lap takes a little longer and they fall behind the pushes. Drag the shim handles up toward the edge to make the field stronger there.');
-  const a = cycAdvice(res.ext >= 0.9 ? 10 : 45);
+  const a = cycAdvice(ge(res.ext, 90) ? 10 : 45);
   if (a) {
     if (a.j < 0) return a.late ? T('<b>Running late from the start.</b> Lower the frequency a little.') : T('<b>Running early from the start.</b> Raise the frequency a little.');
     hintSlots = [a.j];
@@ -2484,7 +2484,7 @@ function drawStaticRfq() {
   c.fillStyle = CV.dot; for (let x = 8; x < W; x += 16) for (let y = 8; y < H; y += 16) c.fillRect(x, y, 1, 1);
   const txt = (t, x, y, al = 'left', col = CV.label, f = '600 12px') => { c.font = f + ' "Atkinson Hyperlegible", system-ui, sans-serif'; c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(t, x, y); };
   // beam between the vanes; ripples are drawn much longer than the real cells
-  txt(T('Between the vanes'), lx, sa.y0 - 10); panel(c, sa, x0, x1);
+  txt(T('Between the vanes'), lx, sa.y0 - 10); txt(T(W < 480 ? 'cells: {a} to {b} mm' : 'cells: {a} to {b} mm, set by speed', { a:nf(s.cz[1] * 1000, 0), b:nf((s.cz[s.n] - s.cz[s.n - 1]) * 1000, 0) }), x1, sa.y0 - 10, 'right', CV.label, '600 11px'); panel(c, sa, x0, x1);
   const mod = z => { let k = Math.min(s.n - 1, Math.floor(z / s.len * s.n)); while (k > 0 && s.cz[k] > z) k--; while (k < s.n - 1 && s.cz[k + 1] < z) k++; return [s.cp[k], k + (z - s.cz[k]) / Math.max(1e-6, s.cz[k + 1] - s.cz[k])]; };
   const g0 = c.createLinearGradient(0, sa.y0, 0, sa.y0 + sa.h); g0.addColorStop(0, '#ffcf87'); g0.addColorStop(0.2, '#c27a2c'); g0.addColorStop(0.8, '#c27a2c'); g0.addColorStop(1, '#ffcf87');
   for (const sg of [1, -1]) {
@@ -2492,14 +2492,14 @@ function drawStaticRfq() {
     for (let X = xr(0); X <= xr(s.len); X += 1) { const z = (X - x0) / (x1 - x0) * 4.12, [p, k] = mod(z), hf = p / (2 + p); c.lineTo(X, geo.yU(sg * (1 - hf * Math.cos(k * Math.PI / 5)))); }
     c.lineTo(xr(s.len), geo.yU(sg * 1.5)); c.closePath(); c.fillStyle = g0; c.globalAlpha = 0.85; c.fill(); c.globalAlpha = 1;
   }
-  { const h = sa.h * 0.62, y = sa.y0 + sa.h / 2; c.shadowColor = CV.src; c.shadowBlur = 10; c.fillStyle = 'rgba(95,242,210,0.18)'; c.strokeStyle = CV.src; c.lineWidth = 1.5; rr(c, 12, y - h / 2, x0 - 24, h, 6); c.fill(); c.stroke(); c.shadowBlur = 0; txt('100 keV', 12 + (x0 - 24) / 2, y, 'center', '#eafff9', '700 9px'); }
+  { const h = sa.h * 0.62, y = sa.y0 + sa.h / 2; c.shadowColor = CV.src; c.shadowBlur = 10; c.fillStyle = 'rgba(95,242,210,0.18)'; c.strokeStyle = CV.src; c.lineWidth = 1.5; rr(c, 12, y - h / 2, x0 - 24, h, 6); c.fill(); c.stroke(); c.shadowBlur = 0; txt('LEBT', 12 + (x0 - 24) / 2, y - 7, 'center', '#eafff9', '700 12px'); txt('100 keV', 12 + (x0 - 24) / 2, y + 7, 'center', '#eafff9', '700 9px'); }
   const bins = new Float32Array(84 * 2);
   for (let i = 0; i < s.nPart; i++) if (s.status[i] === 2) bins[Math.min(83, Math.floor(s.cz[s.end[i]] * 20)) * 2 + (s.side[i] > 0 ? 0 : 1)] += 1 / s.nPart;
   c.globalCompositeOperation = 'lighter';
   if (!s.spark) for (let b = 0; b < bins.length; b++) { const v = bins[b]; if (v < 0.002) continue; const x = xr((Math.floor(b / 2) + 0.5) / 20), y = geo.yU(b % 2 ? -0.95 : 0.95), a = Math.min(0.95, 0.3 + v * 12), r = Math.min(30, 8 + v * 260);
     const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${CV.heat},${a})`); g.addColorStop(1, `rgba(${CV.heat},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
   c.globalCompositeOperation = 'source-over';
-  const xe = xr(s.len), ok = s.Wout > 2.99 && !s.spark;
+  const xe = xr(s.len), ok = +s.Wout.toFixed(1) >= 3 && !s.spark;
   for (const q of [sa, sb, sc]) { c.setLineDash([3, 3]); c.strokeStyle = ok ? 'rgba(130,236,180,0.7)' : 'rgba(255,150,110,0.6)'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(xe, q.y0); c.lineTo(xe, q.y0 + q.h); c.stroke(); c.setLineDash([]); }
   // phase of every proton against the wave
   txt(T('Timing: a steady stream becomes bunches'), lx, sb.y0 - 10); panel(c, sb, x0, x1);
@@ -2510,8 +2510,8 @@ function drawStaticRfq() {
     c.strokeStyle = s.status[i] ? `rgba(${CV.heat},0.16)` : `rgba(${CV.beam},0.16)`; c.lineWidth = 1; c.stroke();
   }
   // push curve with handles, energy on top
-  txt(T('Push: drag to shape the RFQ'), lx, sc.y0 - 10); txt(T('orange = energy'), x1, sc.y0 - 10, 'right', 'rgba(255,190,100,0.95)', '600 11px'); panel(c, sc, x0, x1);
-  txt(T('hard'), x0 - 15, geo.yS(1), 'right', CV.label, '600 11px'); txt(T('gentle'), x0 - 15, geo.yS(0), 'right', CV.label, '600 11px');
+  txt(T('Depth of the vane waves'), lx, sc.y0 - 10); txt(T('orange = energy'), x1, sc.y0 - 10, 'right', 'rgba(255,190,100,0.95)', '600 11px'); panel(c, sc, x0, x1);
+  txt(T('deep'), x0 - 15, geo.yS(1), 'right', CV.label, '600 11px'); txt(T('flat'), x0 - 15, geo.yS(0), 'right', CV.label, '600 11px');
   const P = PHYS.monotone(RFQ.zH, shims);
   c.beginPath(); c.moveTo(xr(0), geo.yS(0)); for (let z = 0; z < 4.001; z += 0.04) c.lineTo(xr(z), geo.yS(P(z)[0])); c.lineTo(xr(4), geo.yS(0)); c.closePath(); c.fillStyle = 'rgba(214,222,255,0.10)'; c.fill();
   c.beginPath(); for (let z = 0; z < 4.001; z += 0.04) z ? c.lineTo(xr(z), geo.yS(P(z)[0])) : c.moveTo(xr(0), geo.yS(P(0)[0])); c.strokeStyle = 'rgba(214,222,255,0.65)'; c.lineWidth = 1.6; c.stroke();
@@ -2532,6 +2532,8 @@ function frameRfq(dt, now) {
   for (const j of hintSlots) haloS(j, '#ffd27a', 0.35 + 0.45 * pulse, 2.5);
   if (hover >= 0 && dragJ < 0) haloS(hover, '#ffffff', 0.4, 1.5);
   const act = dragJ >= 0 ? dragJ : cursor >= 0 && document.activeElement === cvT ? cursor : -1;
+  const gd = act >= 0 ? act : hover;
+  if (gd >= 0 && RFQ.zH[gd] <= s.len + 0.3) { const X = xr(Math.min(s.len, RFQ.zH[gd])), sa = geo.strips[0], a = Math.max(xr(0), X - 24), b = Math.min(xr(s.len), X + 24); bctx.save(); bctx.strokeStyle = 'rgba(230,236,255,0.75)'; bctx.lineWidth = 1.4; bctx.setLineDash([3, 4]); bctx.beginPath(); bctx.moveTo(X, geo.yS(shims[gd]) - 12); bctx.lineTo(X, sa.y0 + sa.h); bctx.stroke(); bctx.setLineDash([]); bctx.lineWidth = 2; rr(bctx, a, sa.y0 + 1, b - a, sa.h - 2, 5); bctx.stroke(); bctx.restore(); }
   if (act >= 0) { haloS(act, '#9fb0ff', 0.95, 2);
     const X = xr(RFQ.zH[act]), Y = geo.yS(shims[act]), up = Y - 18 > geo.strips[1].y0 + 4; bctx.font = '700 12px "Atkinson Hyperlegible", system-ui, sans-serif'; bctx.textAlign = act === 5 ? 'right' : 'center'; bctx.textBaseline = up ? 'bottom' : 'top'; bctx.fillStyle = '#eef1ff'; bctx.fillText(pc(shims[act]), act === 5 ? X + 10 : X, up ? Y - 17 : Y + 17); }
   tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.globalCompositeOperation = 'destination-out'; tctx.fillStyle = `rgba(0,0,0,${1 - Math.pow(0.62, dt * 60)})`; tctx.fillRect(0, 0, cvT.width, cvT.height); tctx.globalCompositeOperation = 'lighter';
