@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Beamline</title>
+<meta name="claude:search" content="Beamline is a browser game about building particle accelerators. The player places magnets and accelerating cavities on a beam pipe, tunes dials and watches glowing protons reach the target or hit the walls. Levels cover a single focusing magnet, a linear accelerator, a bend and a cyclotron. Educational physics puzzle game in English and German.">
+<meta name="description" content="Steer real beam physics in your browser: focus, bend and accelerate protons, then tune a cyclotron.">
+<meta name="author" content="Daniel Winklehner">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Beamline: build a particle accelerator">
+<meta property="og:description" content="Steer real beam physics in your browser: focus, bend and accelerate protons, then tune a cyclotron. Free, no install.">
+<meta property="og:url" content="https://danielwinklehner.github.io/beamline-game/">
+<meta property="og:image" content="https://danielwinklehner.github.io/beamline-game/preview.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap" rel="stylesheet">
@@ -13,8 +23,8 @@
   padding-top:env(safe-area-inset-top,0px);
   padding-bottom:env(safe-area-inset-bottom,0px);
   --page:#eceffb; --panel:#ffffff; --line:#d4d9f3; --text:#151b3f; --muted:#59628f;
-  --f:#0688c9; --d:#cf2f78; --rf:#b86f00; --dip:#6b4fd8; --beam:#077f8f; --heat:#cf4316; --chip:#e1e5f8;
-  --focus:#4b5cff;
+  --f:#0688c9; --d:#cf2f78; --rf:#b86f00; --dip:#6b4fd8; --sol:#4a7a10; --beam:#077f8f; --heat:#cf4316; --chip:#e1e5f8;
+  --focus:#4b5cff; --lg1:#19a9d8; --lg2:#2447c9; --lg3:#e0287f; --lg4:#c3ccf0;
   --display:'Bricolage Grotesque','Avenir Next','Segoe UI',system-ui,sans-serif;
   --body:'Atkinson Hyperlegible','Segoe UI',system-ui,-apple-system,sans-serif;
   color-scheme:light;
@@ -22,14 +32,14 @@
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
     --page:#0c1233; --panel:#151d4a; --line:#2a3672; --text:#eef1ff; --muted:#9ea8da;
-    --f:#39c5ff; --d:#ff5aa5; --rf:#ffb340; --dip:#b8a2ff; --beam:#8ff5ff; --heat:#ff7a4d; --chip:#1b2457;
-    --focus:#9fb0ff; color-scheme:dark;
+    --f:#39c5ff; --d:#ff5aa5; --rf:#ffb340; --dip:#b8a2ff; --sol:#a6e35c; --beam:#8ff5ff; --heat:#ff7a4d; --chip:#1b2457;
+    --focus:#9fb0ff; --lg1:#8ff5ff; --lg2:#2f7bff; --lg3:#ff4fa3; --lg4:#1b2a72; color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --page:#0c1233; --panel:#151d4a; --line:#2a3672; --text:#eef1ff; --muted:#9ea8da;
-  --f:#39c5ff; --d:#ff5aa5; --rf:#ffb340; --dip:#b8a2ff; --beam:#8ff5ff; --heat:#ff7a4d; --chip:#1b2457;
-  --focus:#9fb0ff; color-scheme:dark;
+  --f:#39c5ff; --d:#ff5aa5; --rf:#ffb340; --dip:#b8a2ff; --sol:#a6e35c; --beam:#8ff5ff; --heat:#ff7a4d; --chip:#1b2457;
+  --focus:#9fb0ff; --lg1:#8ff5ff; --lg2:#2f7bff; --lg3:#ff4fa3; --lg4:#1b2a72; color-scheme:dark;
 }
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *,*::before,*::after{box-sizing:inherit}
@@ -126,101 +136,186 @@ h1 span{display:block;font-family:var(--body);font-weight:400;font-size:15px;let
 .seg button[aria-pressed="true"]{background:var(--text);color:var(--page)}
 .pole p{flex-basis:100%;margin:0;font-size:14px;color:var(--muted)}
 [hidden]{display:none!important}
+.wrap{max-width:1212px;padding:12px 16px 40px}
+.top{margin-bottom:10px;align-items:center}
+h1{font-size:clamp(26px,4vw,36px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.logo{display:block;height:68px;width:auto;margin-left:-2px}
+.logo .glow{display:none}
+@media (min-width:641px){h1{display:flex;align-items:center;gap:18px}h1 span{margin:0}}
+.aud{display:flex;gap:6px;margin-left:auto}
+.aud .btn{display:flex;align-items:center;gap:6px;min-height:44px;padding:6px 12px}
+.aud svg{width:22px;height:22px;flex:none}
+.aud .btn[aria-pressed="true"]{background:var(--text);color:var(--page);border-color:var(--text)}
+.aud [aria-pressed="true"] .x,.aud [aria-pressed="false"] .w{display:none}
+.lang{min-height:44px;white-space:nowrap}
+.mission h2{font-size:21px}
+.mission p{margin-bottom:10px;line-height:1.4}
+.play{display:grid;grid-template-columns:minmax(0,1fr);gap:0 20px}
+.stage{align-self:start}
+.dock{position:sticky;bottom:0;z-index:2;background:var(--page);padding:8px 0;display:grid;gap:8px}
+.dock>*{margin:0!important}
+.next,.next>span{font-size:14px;line-height:1.25;display:flex;gap:6px;align-items:center}
+.next>span{flex:1;min-width:0}
+#task,#start{display:none}
+.next svg{width:16px;height:16px;flex:none}
+.readout{gap:4px;grid-template-columns:1.2fr 1fr 1fr}
+.stat{padding:0 2px;min-width:0}
+.stat b{white-space:nowrap}
+.stat b{font-size:clamp(21px,5.6vw,28px)}
+.tools{grid-template-columns:repeat(auto-fit,minmax(74px,1fr))}
+.tool{flex-direction:row;justify-content:center;min-height:46px;padding:4px 6px;gap:6px}
+.tool svg{width:28px;height:22px;display:block}
+.dial{padding:6px 12px}
+.dial-row{margin-top:0}
+.pole{padding:6px 12px}
+.actions{display:flex;gap:8px}
+.actions .btn{flex:1;min-height:44px;padding:6px 10px}
+.hint{max-width:none;font-size:15px;line-height:1.4;padding:10px 12px}
+.banner{position:fixed;z-index:5;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));margin:0 auto;max-width:480px;border:2px solid var(--beam);box-shadow:0 12px 40px rgba(5,8,30,.45)}
+.goals{margin-top:16px}
+.extras{margin-top:14px}
+.about{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;font-size:14px;color:var(--muted)}
+.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:22px 0 0;font-size:16px}.fb a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.about p+p{margin-top:8px}
+.about p{max-width:76ch;margin:0}
+html[lang=en] div[lang=de],html[lang=de] div[lang=en]{display:none}
+@media (max-width:999px){.tooldesc,.dial p,.pole p{display:none}}
+@media (max-height:860px){.tooldesc,.dial p,.pole p{display:none}}
+@media (min-width:1140px){.levels{gap:4px;flex-wrap:nowrap}.levels button{font-size:12.5px;gap:5px;padding:5px 7px 5px 5px;white-space:nowrap}.levels .mini svg{width:10px;height:10px}}
+@media (min-width:1000px){
+  .play{grid-template-columns:minmax(0,1fr) 316px;grid-template-rows:auto 1fr}
+  .stage{grid-row:1/3}
+  .dock{position:static;padding:0;gap:10px}
+  .next{display:none}
+  .stat b{font-size:22px}
+  .tools{grid-template-columns:1fr 1fr}
+  .goals{margin-top:14px}
+  .banner{right:auto;left:50%;transform:translateX(-50%);margin:0;animation:none!important}
+}
+@media (max-width:640px){
+  .tag{display:none!important}
+  .logo{height:46px}
+  .wrap{padding-top:6px}
+  .top{gap:6px;margin-bottom:6px}
+  .aud .btn{padding:6px 10px}
+  .aud span{display:none}
+  .lang{padding:8px 10px}
+  .mission{display:none}
+  .mission.open{display:block;position:fixed;z-index:4;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:14px 16px;border-radius:14px;background:var(--panel);border:2px solid var(--text);box-shadow:0 12px 40px rgba(5,8,30,.45)}
+  #start{display:block;width:100%;min-height:44px}
+  #task{display:block;padding:2px 12px;min-height:32px;font-size:14px}
+  .dock{gap:6px;padding:6px 0}
+  .dock .hint{position:absolute;z-index:3;left:0;right:0;bottom:56px;background:var(--panel);border:2px solid var(--rf);box-shadow:0 -8px 30px rgba(5,8,30,.35)}
+  .dial,.pole{padding:4px 10px}
+  .dial-top label{font-size:15px}.dial-top output{font-size:18px}
+  .dial-row input{min-width:0}
+  .pole{flex-wrap:nowrap}
+  .levels{order:3;width:100%;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .levels button{flex-direction:column;gap:2px;padding:4px 0;border-radius:12px;min-height:44px}
+  .levels .nm{display:none}
+  .stat small{font-size:12px;line-height:1.2}
+  .pole-l{font-size:15px}
+  .seg button{padding:6px 10px;font-size:14px}
+  .tools{gap:6px}
+  .tool{font-size:12.5px;gap:3px;padding:4px 2px}
+  .tool svg{width:20px;height:16px}
+}
 details.real{margin-top:22px;border-top:1px solid var(--line);padding-top:12px}
 details.real summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:17px}
 details.real p,details.real li{max-width:68ch;font-size:15px}
 details.real ul{padding-left:20px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:420px){
-  .wrap{padding:12px 12px 32px}
-  .readout{grid-template-columns:1.2fr 1fr 1fr;gap:4px}
-  .tool{min-height:62px;font-size:13px}
-}
 @media (prefers-reduced-motion: reduce){.banner.show{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>Beamline<span>Build a particle accelerator, one magnet at a time.</span></h1>
-    <nav class="levels" id="levels" aria-label="Levels"></nav>
+    <h1><b class="vh">Beamline</b><svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 612 254" aria-hidden="true" class="logo"><defs><linearGradient id="lgb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="140"><stop offset="0" style="stop-color:var(--lg1)"/><stop offset="1" style="stop-color:var(--lg2)"/></linearGradient><filter id="lgg" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="7"/></filter></defs><g style="fill:var(--lg4)"><rect x="5" y="6" width="18" height="18" rx="2.5"/><rect x="25" y="6" width="18" height="18" rx="2.5"/><rect x="45" y="6" width="18" height="18" rx="2.5"/><rect x="65" y="6" width="18" height="18" rx="2.5"/><rect x="5" y="26" width="18" height="18" rx="2.5"/><rect x="85" y="26" width="18" height="18" rx="2.5"/><rect x="5" y="46" width="18" height="18" rx="2.5"/><rect x="85" y="46" width="18" height="18" rx="2.5"/><rect x="5" y="66" width="18" height="18" rx="2.5"/><rect x="25" y="66" width="18" height="18" rx="2.5"/><rect x="45" y="66" width="18" height="18" rx="2.5"/><rect x="65" y="66" width="18" height="18" rx="2.5"/><rect x="5" y="86" width="18" height="18" rx="2.5"/><rect x="85" y="86" width="18" height="18" rx="2.5"/><rect x="5" y="106" width="18" height="18" rx="2.5"/><rect x="85" y="106" width="18" height="18" rx="2.5"/><rect x="5" y="126" width="18" height="18" rx="2.5"/><rect x="25" y="126" width="18" height="18" rx="2.5"/><rect x="45" y="126" width="18" height="18" rx="2.5"/><rect x="65" y="126" width="18" height="18" rx="2.5"/><rect x="145" y="46" width="18" height="18" rx="2.5"/><rect x="165" y="46" width="18" height="18" rx="2.5"/><rect x="185" y="46" width="18" height="18" rx="2.5"/><rect x="125" y="66" width="18" height="18" rx="2.5"/><rect x="205" y="66" width="18" height="18" rx="2.5"/><rect x="125" y="86" width="18" height="18" rx="2.5"/><rect x="145" y="86" width="18" height="18" rx="2.5"/><rect x="165" y="86" width="18" height="18" rx="2.5"/><rect x="185" y="86" width="18" height="18" rx="2.5"/><rect x="205" y="86" width="18" height="18" rx="2.5"/><rect x="125" y="106" width="18" height="18" rx="2.5"/><rect x="145" y="126" width="18" height="18" rx="2.5"/><rect x="165" y="126" width="18" height="18" rx="2.5"/><rect x="185" y="126" width="18" height="18" rx="2.5"/><rect x="205" y="126" width="18" height="18" rx="2.5"/><rect x="265" y="46" width="18" height="18" rx="2.5"/><rect x="285" y="46" width="18" height="18" rx="2.5"/><rect x="305" y="46" width="18" height="18" rx="2.5"/><rect x="325" y="66" width="18" height="18" rx="2.5"/><rect x="265" y="86" width="18" height="18" rx="2.5"/><rect x="285" y="86" width="18" height="18" rx="2.5"/><rect x="305" y="86" width="18" height="18" rx="2.5"/><rect x="325" y="86" width="18" height="18" rx="2.5"/><rect x="245" y="106" width="18" height="18" rx="2.5"/><rect x="325" y="106" width="18" height="18" rx="2.5"/><rect x="265" y="126" width="18" height="18" rx="2.5"/><rect x="285" y="126" width="18" height="18" rx="2.5"/><rect x="305" y="126" width="18" height="18" rx="2.5"/><rect x="325" y="126" width="18" height="18" rx="2.5"/><rect x="365" y="46" width="18" height="18" rx="2.5"/><rect x="385" y="46" width="18" height="18" rx="2.5"/><rect x="405" y="46" width="18" height="18" rx="2.5"/><rect x="445" y="46" width="18" height="18" rx="2.5"/><rect x="465" y="46" width="18" height="18" rx="2.5"/><rect x="365" y="66" width="18" height="18" rx="2.5"/><rect x="425" y="66" width="18" height="18" rx="2.5"/><rect x="485" y="66" width="18" height="18" rx="2.5"/><rect x="365" y="86" width="18" height="18" rx="2.5"/><rect x="425" y="86" width="18" height="18" rx="2.5"/><rect x="485" y="86" width="18" height="18" rx="2.5"/><rect x="365" y="106" width="18" height="18" rx="2.5"/><rect x="425" y="106" width="18" height="18" rx="2.5"/><rect x="485" y="106" width="18" height="18" rx="2.5"/><rect x="365" y="126" width="18" height="18" rx="2.5"/><rect x="425" y="126" width="18" height="18" rx="2.5"/><rect x="485" y="126" width="18" height="18" rx="2.5"/></g><g fill="url(#lgb)"><rect x="1" y="1" width="18" height="18" rx="2.5"/><rect x="21" y="1" width="18" height="18" rx="2.5"/><rect x="41" y="1" width="18" height="18" rx="2.5"/><rect x="61" y="1" width="18" height="18" rx="2.5"/><rect x="1" y="21" width="18" height="18" rx="2.5"/><rect x="81" y="21" width="18" height="18" rx="2.5"/><rect x="1" y="41" width="18" height="18" rx="2.5"/><rect x="81" y="41" width="18" height="18" rx="2.5"/><rect x="1" y="61" width="18" height="18" rx="2.5"/><rect x="21" y="61" width="18" height="18" rx="2.5"/><rect x="41" y="61" width="18" height="18" rx="2.5"/><rect x="61" y="61" width="18" height="18" rx="2.5"/><rect x="1" y="81" width="18" height="18" rx="2.5"/><rect x="81" y="81" width="18" height="18" rx="2.5"/><rect x="1" y="101" width="18" height="18" rx="2.5"/><rect x="81" y="101" width="18" height="18" rx="2.5"/><rect x="1" y="121" width="18" height="18" rx="2.5"/><rect x="21" y="121" width="18" height="18" rx="2.5"/><rect x="41" y="121" width="18" height="18" rx="2.5"/><rect x="61" y="121" width="18" height="18" rx="2.5"/><rect x="141" y="41" width="18" height="18" rx="2.5"/><rect x="161" y="41" width="18" height="18" rx="2.5"/><rect x="181" y="41" width="18" height="18" rx="2.5"/><rect x="121" y="61" width="18" height="18" rx="2.5"/><rect x="201" y="61" width="18" height="18" rx="2.5"/><rect x="121" y="81" width="18" height="18" rx="2.5"/><rect x="141" y="81" width="18" height="18" rx="2.5"/><rect x="161" y="81" width="18" height="18" rx="2.5"/><rect x="181" y="81" width="18" height="18" rx="2.5"/><rect x="201" y="81" width="18" height="18" rx="2.5"/><rect x="121" y="101" width="18" height="18" rx="2.5"/><rect x="141" y="121" width="18" height="18" rx="2.5"/><rect x="161" y="121" width="18" height="18" rx="2.5"/><rect x="181" y="121" width="18" height="18" rx="2.5"/><rect x="201" y="121" width="18" height="18" rx="2.5"/><rect x="261" y="41" width="18" height="18" rx="2.5"/><rect x="281" y="41" width="18" height="18" rx="2.5"/><rect x="301" y="41" width="18" height="18" rx="2.5"/><rect x="321" y="61" width="18" height="18" rx="2.5"/><rect x="261" y="81" width="18" height="18" rx="2.5"/><rect x="281" y="81" width="18" height="18" rx="2.5"/><rect x="301" y="81" width="18" height="18" rx="2.5"/><rect x="321" y="81" width="18" height="18" rx="2.5"/><rect x="241" y="101" width="18" height="18" rx="2.5"/><rect x="321" y="101" width="18" height="18" rx="2.5"/><rect x="261" y="121" width="18" height="18" rx="2.5"/><rect x="281" y="121" width="18" height="18" rx="2.5"/><rect x="301" y="121" width="18" height="18" rx="2.5"/><rect x="321" y="121" width="18" height="18" rx="2.5"/><rect x="361" y="41" width="18" height="18" rx="2.5"/><rect x="381" y="41" width="18" height="18" rx="2.5"/><rect x="401" y="41" width="18" height="18" rx="2.5"/><rect x="441" y="41" width="18" height="18" rx="2.5"/><rect x="461" y="41" width="18" height="18" rx="2.5"/><rect x="361" y="61" width="18" height="18" rx="2.5"/><rect x="421" y="61" width="18" height="18" rx="2.5"/><rect x="481" y="61" width="18" height="18" rx="2.5"/><rect x="361" y="81" width="18" height="18" rx="2.5"/><rect x="421" y="81" width="18" height="18" rx="2.5"/><rect x="481" y="81" width="18" height="18" rx="2.5"/><rect x="361" y="101" width="18" height="18" rx="2.5"/><rect x="421" y="101" width="18" height="18" rx="2.5"/><rect x="481" y="101" width="18" height="18" rx="2.5"/><rect x="361" y="121" width="18" height="18" rx="2.5"/><rect x="421" y="121" width="18" height="18" rx="2.5"/><rect x="481" y="121" width="18" height="18" rx="2.5"/></g><g fill="#fff" opacity=".38"><rect x="3" y="3" width="14" height="3.5" rx="1.5"/><rect x="23" y="3" width="14" height="3.5" rx="1.5"/><rect x="43" y="3" width="14" height="3.5" rx="1.5"/><rect x="63" y="3" width="14" height="3.5" rx="1.5"/><rect x="3" y="23" width="14" height="3.5" rx="1.5"/><rect x="83" y="23" width="14" height="3.5" rx="1.5"/><rect x="3" y="43" width="14" height="3.5" rx="1.5"/><rect x="83" y="43" width="14" height="3.5" rx="1.5"/><rect x="3" y="63" width="14" height="3.5" rx="1.5"/><rect x="23" y="63" width="14" height="3.5" rx="1.5"/><rect x="43" y="63" width="14" height="3.5" rx="1.5"/><rect x="63" y="63" width="14" height="3.5" rx="1.5"/><rect x="3" y="83" width="14" height="3.5" rx="1.5"/><rect x="83" y="83" width="14" height="3.5" rx="1.5"/><rect x="3" y="103" width="14" height="3.5" rx="1.5"/><rect x="83" y="103" width="14" height="3.5" rx="1.5"/><rect x="3" y="123" width="14" height="3.5" rx="1.5"/><rect x="23" y="123" width="14" height="3.5" rx="1.5"/><rect x="43" y="123" width="14" height="3.5" rx="1.5"/><rect x="63" y="123" width="14" height="3.5" rx="1.5"/><rect x="143" y="43" width="14" height="3.5" rx="1.5"/><rect x="163" y="43" width="14" height="3.5" rx="1.5"/><rect x="183" y="43" width="14" height="3.5" rx="1.5"/><rect x="123" y="63" width="14" height="3.5" rx="1.5"/><rect x="203" y="63" width="14" height="3.5" rx="1.5"/><rect x="123" y="83" width="14" height="3.5" rx="1.5"/><rect x="143" y="83" width="14" height="3.5" rx="1.5"/><rect x="163" y="83" width="14" height="3.5" rx="1.5"/><rect x="183" y="83" width="14" height="3.5" rx="1.5"/><rect x="203" y="83" width="14" height="3.5" rx="1.5"/><rect x="123" y="103" width="14" height="3.5" rx="1.5"/><rect x="143" y="123" width="14" height="3.5" rx="1.5"/><rect x="163" y="123" width="14" height="3.5" rx="1.5"/><rect x="183" y="123" width="14" height="3.5" rx="1.5"/><rect x="203" y="123" width="14" height="3.5" rx="1.5"/><rect x="263" y="43" width="14" height="3.5" rx="1.5"/><rect x="283" y="43" width="14" height="3.5" rx="1.5"/><rect x="303" y="43" width="14" height="3.5" rx="1.5"/><rect x="323" y="63" width="14" height="3.5" rx="1.5"/><rect x="263" y="83" width="14" height="3.5" rx="1.5"/><rect x="283" y="83" width="14" height="3.5" rx="1.5"/><rect x="303" y="83" width="14" height="3.5" rx="1.5"/><rect x="323" y="83" width="14" height="3.5" rx="1.5"/><rect x="243" y="103" width="14" height="3.5" rx="1.5"/><rect x="323" y="103" width="14" height="3.5" rx="1.5"/><rect x="263" y="123" width="14" height="3.5" rx="1.5"/><rect x="283" y="123" width="14" height="3.5" rx="1.5"/><rect x="303" y="123" width="14" height="3.5" rx="1.5"/><rect x="323" y="123" width="14" height="3.5" rx="1.5"/><rect x="363" y="43" width="14" height="3.5" rx="1.5"/><rect x="383" y="43" width="14" height="3.5" rx="1.5"/><rect x="403" y="43" width="14" height="3.5" rx="1.5"/><rect x="443" y="43" width="14" height="3.5" rx="1.5"/><rect x="463" y="43" width="14" height="3.5" rx="1.5"/><rect x="363" y="63" width="14" height="3.5" rx="1.5"/><rect x="423" y="63" width="14" height="3.5" rx="1.5"/><rect x="483" y="63" width="14" height="3.5" rx="1.5"/><rect x="363" y="83" width="14" height="3.5" rx="1.5"/><rect x="423" y="83" width="14" height="3.5" rx="1.5"/><rect x="483" y="83" width="14" height="3.5" rx="1.5"/><rect x="363" y="103" width="14" height="3.5" rx="1.5"/><rect x="423" y="103" width="14" height="3.5" rx="1.5"/><rect x="483" y="103" width="14" height="3.5" rx="1.5"/><rect x="363" y="123" width="14" height="3.5" rx="1.5"/><rect x="423" y="123" width="14" height="3.5" rx="1.5"/><rect x="483" y="123" width="14" height="3.5" rx="1.5"/></g><g filter="url(#lgg)" class="glow" opacity=".75" style="fill:var(--lg3)"><g transform="translate(292 214) rotate(-9) scale(0.16 -0.16) skewX(0)"><path transform="translate(0 0)" d="M189 100Q261 182 375.0 320.0Q489 458 543.0 516.0Q597 574 636 604Q727 672 821 672Q842 672 868.5 655.0Q895 638 895 602Q895 567 828 494Q795 458 732.5 420.5Q670 383 593 360Q564 355 550.5 355.0Q537 355 537.0 358.0Q537 361 544 365Q628 411 732.5 504.0Q837 597 837 626Q837 630 831.5 630.0Q826 630 819.5 628.0Q813 626 805.0 624.0Q797 622 771.0 607.5Q745 593 716.5 571.5Q688 550 645.5 505.5Q603 461 560 403Q395 172 346 119Q338 110 326 97Q351 94 401.0 90.0Q451 86 468.5 83.5Q486 81 520.0 73.0Q554 65 574 53Q626 21 674 -34Q685 -46 685.0 -50.0Q685 -54 682 -54Q677 -54 669 -50Q654 -46 625.5 -39.0Q597 -32 503.0 -21.0Q409 -10 330.5 -10.0Q252 -10 216 -11Q163 -61 67.0 -104.0Q-29 -147 -77.5 -147.0Q-126 -147 -169.0 -121.5Q-212 -96 -212 -53Q-212 -22 -165 15Q-57 100 189 100ZM-157 -82Q-157 -92 -133 -95Q-102 -95 -80.0 -91.5Q-58 -88 -15.5 -69.0Q27 -50 74 -13Q10 -13 -73.5 -36.0Q-157 -59 -157 -82Z"/><path transform="translate(595 0)" d="M351 495Q361 495 364 491Q378 474 378.0 463.5Q378 453 372.0 445.5Q366 438 357.5 428.5Q349 419 323.5 402.5Q298 386 274 386Q256 389 256 408Q256 438 292.0 466.5Q328 495 351 495ZM111 101Q103 87 103.0 76.0Q103 65 115 65Q122 65 139 71Q326 169 505 302Q514 295 514.0 285.0Q514 275 504.0 266.0Q494 257 475.5 240.0Q457 223 405.0 179.0Q353 135 308 99Q190 4 134 -13Q116 -18 95 -18Q18 -18 18 64Q18 96 53.0 155.5Q88 215 125.0 260.5Q162 306 174 311Q192 322 213.0 322.0Q234 322 253 314Q259 311 259.0 306.0Q259 301 249.5 291.0Q240 281 220.5 260.0Q201 239 162.5 187.5Q124 136 111 101Z"/><path transform="translate(895 0)" d="M219 331Q227 331 245.5 323.0Q264 315 264 305Q264 298 259 291L184 187Q171 171 171.0 169.0Q171 167 172 167L177 170Q293 251 368 312Q382 322 391.5 322.0Q401 322 404 320L432 312Q442 307 442.0 299.0Q442 291 438 286Q419 265 394.5 238.5Q370 212 358.0 198.5Q346 185 331.0 168.0Q316 151 309.5 142.0Q303 133 295.0 121.5Q287 110 284 102Q278 79 278 62Q278 53 289.5 53.0Q301 53 331.5 67.0Q362 81 404.5 110.0Q447 139 517.5 192.5Q588 246 641 283Q650 276 650.0 266.0Q650 256 641 248Q609 217 560.0 170.5Q511 124 410.5 46.0Q310 -32 270 -32Q193 -32 193 50Q193 81 217 115L260 174Q266 183 266.0 184.5Q266 186 260 181Q86 36 38 11Q30 6 18 6Q-15 6 -15 36Q-15 46 -10 54Q64 122 94 165Q118 189 144.5 232.0Q171 275 189.5 303.0Q208 331 219 331Z"/><path transform="translate(1355 0)" d="M310 302Q284 302 222.0 248.5Q160 195 160 183Q160 181 163 181Q185 181 250.5 230.0Q316 279 316 297Q316 302 310 302ZM97 -18Q20 -18 20 76Q20 135 71.5 201.5Q123 268 193.0 310.5Q263 353 317 353Q341 353 361.5 334.0Q382 315 382 297Q382 264 335.0 222.5Q288 181 236.5 155.5Q185 130 168.5 130.0Q152 130 144 145Q140 148 133.0 148.0Q126 148 110.0 121.5Q94 95 94.0 78.5Q94 62 106 58Q182 58 271.0 102.5Q360 147 517 259Q528 267 550.5 283.0Q573 299 577 302Q586 295 586.0 285.0Q586 275 577 267Q527 217 447.5 155.0Q368 93 265.0 37.5Q162 -18 97 -18Z"/></g></g><g style="stroke:var(--page);fill:var(--page)" stroke-linejoin="round"><g transform="translate(292 214) rotate(-9) scale(0.16 -0.16) skewX(0)" stroke-width="77.38"><path transform="translate(0 0)" d="M189 100Q261 182 375.0 320.0Q489 458 543.0 516.0Q597 574 636 604Q727 672 821 672Q842 672 868.5 655.0Q895 638 895 602Q895 567 828 494Q795 458 732.5 420.5Q670 383 593 360Q564 355 550.5 355.0Q537 355 537.0 358.0Q537 361 544 365Q628 411 732.5 504.0Q837 597 837 626Q837 630 831.5 630.0Q826 630 819.5 628.0Q813 626 805.0 624.0Q797 622 771.0 607.5Q745 593 716.5 571.5Q688 550 645.5 505.5Q603 461 560 403Q395 172 346 119Q338 110 326 97Q351 94 401.0 90.0Q451 86 468.5 83.5Q486 81 520.0 73.0Q554 65 574 53Q626 21 674 -34Q685 -46 685.0 -50.0Q685 -54 682 -54Q677 -54 669 -50Q654 -46 625.5 -39.0Q597 -32 503.0 -21.0Q409 -10 330.5 -10.0Q252 -10 216 -11Q163 -61 67.0 -104.0Q-29 -147 -77.5 -147.0Q-126 -147 -169.0 -121.5Q-212 -96 -212 -53Q-212 -22 -165 15Q-57 100 189 100ZM-157 -82Q-157 -92 -133 -95Q-102 -95 -80.0 -91.5Q-58 -88 -15.5 -69.0Q27 -50 74 -13Q10 -13 -73.5 -36.0Q-157 -59 -157 -82Z"/><path transform="translate(595 0)" d="M351 495Q361 495 364 491Q378 474 378.0 463.5Q378 453 372.0 445.5Q366 438 357.5 428.5Q349 419 323.5 402.5Q298 386 274 386Q256 389 256 408Q256 438 292.0 466.5Q328 495 351 495ZM111 101Q103 87 103.0 76.0Q103 65 115 65Q122 65 139 71Q326 169 505 302Q514 295 514.0 285.0Q514 275 504.0 266.0Q494 257 475.5 240.0Q457 223 405.0 179.0Q353 135 308 99Q190 4 134 -13Q116 -18 95 -18Q18 -18 18 64Q18 96 53.0 155.5Q88 215 125.0 260.5Q162 306 174 311Q192 322 213.0 322.0Q234 322 253 314Q259 311 259.0 306.0Q259 301 249.5 291.0Q240 281 220.5 260.0Q201 239 162.5 187.5Q124 136 111 101Z"/><path transform="translate(895 0)" d="M219 331Q227 331 245.5 323.0Q264 315 264 305Q264 298 259 291L184 187Q171 171 171.0 169.0Q171 167 172 167L177 170Q293 251 368 312Q382 322 391.5 322.0Q401 322 404 320L432 312Q442 307 442.0 299.0Q442 291 438 286Q419 265 394.5 238.5Q370 212 358.0 198.5Q346 185 331.0 168.0Q316 151 309.5 142.0Q303 133 295.0 121.5Q287 110 284 102Q278 79 278 62Q278 53 289.5 53.0Q301 53 331.5 67.0Q362 81 404.5 110.0Q447 139 517.5 192.5Q588 246 641 283Q650 276 650.0 266.0Q650 256 641 248Q609 217 560.0 170.5Q511 124 410.5 46.0Q310 -32 270 -32Q193 -32 193 50Q193 81 217 115L260 174Q266 183 266.0 184.5Q266 186 260 181Q86 36 38 11Q30 6 18 6Q-15 6 -15 36Q-15 46 -10 54Q64 122 94 165Q118 189 144.5 232.0Q171 275 189.5 303.0Q208 331 219 331Z"/><path transform="translate(1355 0)" d="M310 302Q284 302 222.0 248.5Q160 195 160 183Q160 181 163 181Q185 181 250.5 230.0Q316 279 316 297Q316 302 310 302ZM97 -18Q20 -18 20 76Q20 135 71.5 201.5Q123 268 193.0 310.5Q263 353 317 353Q341 353 361.5 334.0Q382 315 382 297Q382 264 335.0 222.5Q288 181 236.5 155.5Q185 130 168.5 130.0Q152 130 144 145Q140 148 133.0 148.0Q126 148 110.0 121.5Q94 95 94.0 78.5Q94 62 106 58Q182 58 271.0 102.5Q360 147 517 259Q528 267 550.5 283.0Q573 299 577 302Q586 295 586.0 285.0Q586 275 577 267Q527 217 447.5 155.0Q368 93 265.0 37.5Q162 -18 97 -18Z"/></g></g><g style="fill:var(--lg3)" transform="translate(292 214) rotate(-9) scale(0.16 -0.16) skewX(0)"><path transform="translate(0 0)" d="M189 100Q261 182 375.0 320.0Q489 458 543.0 516.0Q597 574 636 604Q727 672 821 672Q842 672 868.5 655.0Q895 638 895 602Q895 567 828 494Q795 458 732.5 420.5Q670 383 593 360Q564 355 550.5 355.0Q537 355 537.0 358.0Q537 361 544 365Q628 411 732.5 504.0Q837 597 837 626Q837 630 831.5 630.0Q826 630 819.5 628.0Q813 626 805.0 624.0Q797 622 771.0 607.5Q745 593 716.5 571.5Q688 550 645.5 505.5Q603 461 560 403Q395 172 346 119Q338 110 326 97Q351 94 401.0 90.0Q451 86 468.5 83.5Q486 81 520.0 73.0Q554 65 574 53Q626 21 674 -34Q685 -46 685.0 -50.0Q685 -54 682 -54Q677 -54 669 -50Q654 -46 625.5 -39.0Q597 -32 503.0 -21.0Q409 -10 330.5 -10.0Q252 -10 216 -11Q163 -61 67.0 -104.0Q-29 -147 -77.5 -147.0Q-126 -147 -169.0 -121.5Q-212 -96 -212 -53Q-212 -22 -165 15Q-57 100 189 100ZM-157 -82Q-157 -92 -133 -95Q-102 -95 -80.0 -91.5Q-58 -88 -15.5 -69.0Q27 -50 74 -13Q10 -13 -73.5 -36.0Q-157 -59 -157 -82Z"/><path transform="translate(595 0)" d="M351 495Q361 495 364 491Q378 474 378.0 463.5Q378 453 372.0 445.5Q366 438 357.5 428.5Q349 419 323.5 402.5Q298 386 274 386Q256 389 256 408Q256 438 292.0 466.5Q328 495 351 495ZM111 101Q103 87 103.0 76.0Q103 65 115 65Q122 65 139 71Q326 169 505 302Q514 295 514.0 285.0Q514 275 504.0 266.0Q494 257 475.5 240.0Q457 223 405.0 179.0Q353 135 308 99Q190 4 134 -13Q116 -18 95 -18Q18 -18 18 64Q18 96 53.0 155.5Q88 215 125.0 260.5Q162 306 174 311Q192 322 213.0 322.0Q234 322 253 314Q259 311 259.0 306.0Q259 301 249.5 291.0Q240 281 220.5 260.0Q201 239 162.5 187.5Q124 136 111 101Z"/><path transform="translate(895 0)" d="M219 331Q227 331 245.5 323.0Q264 315 264 305Q264 298 259 291L184 187Q171 171 171.0 169.0Q171 167 172 167L177 170Q293 251 368 312Q382 322 391.5 322.0Q401 322 404 320L432 312Q442 307 442.0 299.0Q442 291 438 286Q419 265 394.5 238.5Q370 212 358.0 198.5Q346 185 331.0 168.0Q316 151 309.5 142.0Q303 133 295.0 121.5Q287 110 284 102Q278 79 278 62Q278 53 289.5 53.0Q301 53 331.5 67.0Q362 81 404.5 110.0Q447 139 517.5 192.5Q588 246 641 283Q650 276 650.0 266.0Q650 256 641 248Q609 217 560.0 170.5Q511 124 410.5 46.0Q310 -32 270 -32Q193 -32 193 50Q193 81 217 115L260 174Q266 183 266.0 184.5Q266 186 260 181Q86 36 38 11Q30 6 18 6Q-15 6 -15 36Q-15 46 -10 54Q64 122 94 165Q118 189 144.5 232.0Q171 275 189.5 303.0Q208 331 219 331Z"/><path transform="translate(1355 0)" d="M310 302Q284 302 222.0 248.5Q160 195 160 183Q160 181 163 181Q185 181 250.5 230.0Q316 279 316 297Q316 302 310 302ZM97 -18Q20 -18 20 76Q20 135 71.5 201.5Q123 268 193.0 310.5Q263 353 317 353Q341 353 361.5 334.0Q382 315 382 297Q382 264 335.0 222.5Q288 181 236.5 155.5Q185 130 168.5 130.0Q152 130 144 145Q140 148 133.0 148.0Q126 148 110.0 121.5Q94 95 94.0 78.5Q94 62 106 58Q182 58 271.0 102.5Q360 147 517 259Q528 267 550.5 283.0Q573 299 577 302Q586 295 586.0 285.0Q586 275 577 267Q527 217 447.5 155.0Q368 93 265.0 37.5Q162 -18 97 -18Z"/></g></svg><span class="tag" data-i="Build a particle accelerator, one magnet at a time."></span></h1>
+    <div class="aud">
+      <button class="btn" id="sndBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path class="w" d="M15.2 9a4.2 4.2 0 0 1 0 6M17.8 6.6a7.6 7.6 0 0 1 0 10.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i="Sound"></span></button>
+      <button class="btn" id="musBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l10-2v11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><ellipse cx="6.6" cy="17.2" rx="2.7" ry="2.2" fill="currentColor"/><ellipse cx="16.6" cy="15.2" rx="2.7" ry="2.2" fill="currentColor"/><path class="x" d="M3.5 3.5l17 17" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><span data-i="Music"></span></button>
+    </div>
+    <button class="btn lang" id="lang" type="button"></button>
+    <nav class="levels" id="levels" data-al="Levels"></nav>
   </header>
 
-  <section class="mission" aria-live="polite">
+  <section class="mission">
     <h2 id="lvTitle"></h2>
     <p id="lvBrief"></p>
+    <button class="btn primary" id="start" type="button" data-i="Start"></button>
   </section>
 
-  <div class="stage" id="stage">
-    <canvas id="cvBase" aria-hidden="true"></canvas>
-    <canvas id="cvTop" tabindex="0" role="application"
-      aria-label="Beamline. Use left and right arrows to choose a slot, Enter to place the selected part, Delete to empty it."></canvas>
-  </div>
-
-  <div class="readout" aria-live="polite">
-    <div class="stat"><b id="rDel">0%</b><small id="rDelL">of the beam reaches the target</small></div>
-    <div class="stat"><b id="rE">10 MeV</b><small id="rEL">proton energy</small></div>
-    <div class="stat"><b id="rV">14%</b><small id="rVl">of light speed</small></div>
-  </div>
-
-  <div class="dial" id="dial">
-    <div class="dial-top"><label for="bField" id="dialLbl">Dipole field</label><output id="bVal">0.000 T</output></div>
-    <div class="dial-row">
-      <button class="btn sq" id="bMinus" aria-label="Lower the field a little">&minus;</button>
-      <input type="range" id="bField" min="0" max="1" step="0.002" value="0">
-      <button class="btn sq" id="bPlus" aria-label="Raise the field a little">+</button>
+  <div class="play">
+    <div class="stage" id="stage">
+      <canvas id="cvBase" aria-hidden="true"></canvas>
+      <canvas id="cvTop" tabindex="0" role="application"></canvas>
     </div>
-    <p id="bNote"></p>
-  </div>
 
-  <div class="pole" id="poleBox" hidden>
-    <span class="pole-l" id="poleLbl">Pole shape</span>
-    <div class="seg" role="group" aria-labelledby="poleLbl">
-      <button type="button" id="poleFlat" aria-pressed="true">Flat</button>
-      <button type="button" id="poleHills" aria-pressed="false">Hills and valleys</button>
+    <div class="dock" id="dock">
+      <div class="next"><span id="next"></span><button class="btn" id="task" type="button" data-i="Task"></button></div>
+      <div class="readout">
+        <div class="stat"><b id="rDel"></b><small id="rDelL"></small></div>
+        <div class="stat"><b id="rE"></b><small id="rEL"></small></div>
+        <div class="stat"><b id="rV"></b><small id="rVl"></small></div>
+      </div>
+      <div class="hint" id="hint" aria-live="polite" hidden></div>
+      <div class="dial" id="dial">
+        <div class="dial-top"><label for="bField" id="dialLbl"></label><output id="bVal"></output></div>
+        <div class="dial-row">
+          <button class="btn sq" id="bMinus" type="button">&minus;</button>
+          <input type="range" id="bField" min="0" max="1" step="0.002" value="0">
+          <button class="btn sq" id="bPlus" type="button">+</button>
+        </div>
+        <p id="bNote"></p>
+      </div>
+      <div class="pole" id="poleBox" hidden>
+        <span class="pole-l" id="poleLbl" data-i="Pole shape"></span>
+        <div class="seg" role="group" aria-labelledby="poleLbl">
+          <button type="button" id="poleFlat" aria-pressed="true" data-i="Flat"></button>
+          <button type="button" id="poleHills" aria-pressed="false" data-i="Hills and valleys"></button>
+        </div>
+        <p data-i="Hills and valleys make the field stronger and weaker around each lap, which squeezes the beam back toward the middle of the gap."></p>
+      </div>
+      <div class="current" id="currentBox">
+        <label for="current"><b data-i="Beam current"></b> <span id="curLbl"></span></label>
+        <input type="range" id="current" min="0" max="100" step="1" value="0">
+      </div>
+      <div class="tools" id="tools" role="toolbar" data-al="Parts"></div>
+      <p class="tooldesc" id="toolDesc"></p>
+      <div class="actions">
+        <button class="btn" id="hintBtn" type="button" aria-expanded="false" aria-controls="hint"></button>
+        <button class="btn" id="clear" type="button"></button>
+      </div>
     </div>
-    <p>Hills and valleys make the field stronger and weaker around each lap, which squeezes the beam back toward the middle of the gap.</p>
+
+    <section class="goals">
+      <h3 data-i="Stars"></h3>
+      <ul id="goals"></ul>
+    </section>
   </div>
 
   <div class="banner" id="banner" role="status">
     <strong id="bTitle"></strong>
     <p id="bText"></p>
     <div class="row">
-      <button class="btn primary" id="bNext">Next level</button>
-      <button class="btn" id="bClose">Keep building</button>
+      <button class="btn primary" id="bNext" type="button"></button>
+      <button class="btn" id="bClose" type="button" data-i="Keep building"></button>
     </div>
   </div>
 
-  <div class="tools" id="tools" role="toolbar" aria-label="Parts"></div>
-  <p class="tooldesc" id="toolDesc"></p>
-
-  <p class="hint" id="hint"></p>
-
-  <div class="panel">
-    <section class="goals">
-      <h3>Stars</h3>
-      <ul id="goals"></ul>
-    </section>
-    <section class="controls">
-      <h3>Controls</h3>
-      <div class="current" id="currentBox">
-        <label for="current">Beam current <span id="curLbl">Low</span></label>
-        <input type="range" id="current" min="0" max="100" step="1" value="0">
-        <p>More protons per second. They repel each other, so an intense beam swells. This is called space charge.</p>
-      </div>
-      <label class="switch"><input type="checkbox" id="envT" checked> <span id="envL">Show beam outline</span></label>
-      <div class="row">
-        <button class="btn" id="clear">Clear the line</button>
-      </div>
-    </section>
-  </div>
+  <label class="switch extras"><input type="checkbox" id="envT" checked> <span id="envL"></span></label>
 
   <details class="real">
-    <summary>What's real in this game</summary>
-    <p>Every dot is one of 2,000 simulated protons, each with its own small offset and angle. The game tracks all of them through your line and counts how many survive.</p>
+    <summary data-i="What's real in this game"></summary>
+    <div lang="en"><p>Every dot is one of 2,000 simulated protons, each with its own small offset and angle. The game tracks all of them through your line and counts how many survive.</p>
     <ul>
+      <li>Level 1 starts at 100 keV, a typical ion source energy. The later beamline levels start at 10 MeV, which no ion source reaches alone. That takes an injector: the source plus, for example, a Cockcroft-Walton generator, or an RFQ and a drift tube linac. Space charge matters most at low energy, but level 1 leaves it out.</li>
+      <li>The solenoid in level 1 is a coil around the pipe. It focuses in both planes at once, with a strength that grows with the square of the field and falls with the square of the momentum. That is why it suits the beam energies near an ion source. A real solenoid also twists the beam around its axis, which the game leaves out.</li>
       <li>Quadrupoles are thin lenses. Each focuses in one plane and defocuses in the other, which is why the top and side views differ. Alternating them gives net focusing in both planes, the principle behind every large accelerator since the 1950s.</li>
-      <li>Magnet strength is fixed, so a magnet's focal length grows with the protons' momentum. Faster beams are stiffer and harder to bend.</li>
+      <li>The RFQ is tracked cell by cell at 352 MHz, with 400 protons and up to 640 cells. The push curve sets both the acceleration and the timing of the wave: gentle sections mostly bunch, hard ones mostly accelerate. Focusing uses a smooth average and is weakened by the accelerating field, as in a real RFQ. Ripples and bunches are drawn much further apart than they are, the spark limit is a simple cutoff at 100 kV, and space charge is left out.</li>
+      <li>From level 3 on, quad strength is fixed, so a magnet's focal length grows with the protons' momentum. Faster beams are stiffer and harder to bend.</li>
       <li>Each RF cavity adds 5 MeV. Angles shrink in proportion to the momentum gain (adiabatic damping), so the beam tightens as it accelerates.</li>
       <li>The pipe wall is a hard aperture. A proton that touches it is lost, and the glow on the wall shows where losses pile up.</li>
       <li>The bending magnet is a 90&deg; sector dipole. The field it needs is set by the beam's momentum (its magnetic rigidity, B&rho; = p/e), shown in real tesla for a 1.27 m bending radius. A sector dipole also focuses gently in the bend plane.</li>
@@ -232,7 +327,33 @@ details.real ul{padding-left:20px}
       <li>The cyclotron uses the orbit-averaged field. The central region, radial betatron motion, resonances and the extraction system are left out, and the scalloped orbits are drawn for looks.</li>
       <li>Left out for now: RF bunching in the linac, energy spread (and the dispersion it causes in a bend), and nonlinear fields.</li>
     </ul>
+  </div>
+    <div lang="de"><p>Jeder Punkt ist eines von 2.000 simulierten Protonen, jedes mit einem eigenen kleinen Versatz und Winkel. Das Spiel verfolgt alle durch deine Strahlführung und zählt, wie viele durchkommen.</p>
+<ul>
+<li>Level 1 startet bei 100 keV, einer typischen Energie für Ionenquellen. Die späteren Strahlführungen starten bei 10 MeV, das schafft keine Ionenquelle allein. Dafür braucht es einen Injektor: die Quelle und dazu zum Beispiel einen Cockcroft-Walton-Generator oder einen RFQ und einen Driftröhren-Linac. Raumladung wirkt bei niedriger Energie am stärksten, Level 1 lässt sie aber weg.</li>
+<li>Der Solenoid in Level 1 ist eine Spule um das Strahlrohr. Er fokussiert in beiden Ebenen zugleich. Seine Stärke wächst mit dem Quadrat des Feldes und sinkt mit dem Quadrat des Impulses. Deshalb passt er gut zu den Strahlenergien nahe der Ionenquelle. Ein echter Solenoid dreht den Strahl außerdem um seine Achse, das lässt das Spiel weg.</li>
+<li>Quadrupole sind dünne Linsen. Jeder fokussiert in einer Ebene und defokussiert in der anderen, deshalb sehen Draufsicht und Seitenansicht verschieden aus. Abwechselnd angeordnet fokussieren sie insgesamt in beiden Ebenen. Nach diesem Prinzip arbeiten große Beschleuniger seit den 1950er-Jahren.</li>
+<li>Der RFQ wird bei 352 MHz Zelle für Zelle berechnet, mit 400 Protonen und bis zu 640 Zellen. Die Schubkurve bestimmt die Beschleunigung und die Lage zur Welle: Sanfte Abschnitte bündeln vor allem, harte beschleunigen vor allem. Die Fokussierung ist gemittelt und wird wie im echten RFQ durch das beschleunigende Feld geschwächt. Wellen und Pakete sind viel weiter auseinander gezeichnet als in Wirklichkeit, die Grenze für Überschläge liegt vereinfacht fest bei 100 kV, und Raumladung fehlt.</li>
+<li>Ab Level 3 ist die Stärke der Quads fest, daher wächst die Brennweite mit dem Impuls der Protonen. Schnellere Strahlen sind steifer und schwerer abzulenken.</li>
+<li>Jede HF-Kavität liefert 5 MeV. Die Winkel schrumpfen im selben Maß, wie der Impuls wächst (adiabatische Dämpfung), der Strahl wird beim Beschleunigen also schmaler.</li>
+<li>Die Rohrwand ist eine harte Grenze. Ein Proton, das sie berührt, ist verloren. Das Glühen zeigt, wo sich die Verluste häufen.</li>
+<li>Der Ablenkmagnet ist ein 90°-Sektordipol. Das nötige Feld folgt aus dem Impuls des Strahls (magnetische Steifigkeit, B&rho; = p/e) und wird in echten Tesla für einen Radius von 1,27 m angezeigt. Ein Sektordipol fokussiert auch leicht in der Ablenkebene.</li>
+<li>Das Spiel verzeiht Feldfehler viel eher als eine echte Maschine. Echte Dipole sind auf wenige Zehntausendstel genau auf den Strahl abgestimmt.</li>
+<li>Im Zyklotron werden 360 Protonen Runde für Runde verfolgt. Pro Runde überqueren sie zwei Spalte und gewinnen bis zu 1 MeV, multipliziert mit dem Kosinus ihrer Phase. Das ist für eine echte Maschine großzügig, hält die Spirale aber übersichtlich.</li>
+<li>Ein Proton kreist mit f = qB/(2&pi;&gamma;m). Diese Frequenz bleibt nur konstant, wenn das mittlere Feld im Takt mit &gamma; steigt. Die Shims müssen das Feld also zum Rand hin anheben (isochrones Zyklotron). Bei jeder Abweichung verschiebt sich die Phase in jeder Runde ein wenig. Alle Pakete werden im selben Moment angeschoben, in einem gut geformten Feld stehen sie daher in einer Linie wie ein Uhrzeiger. Stimmt der Takt nicht, krümmt sich die Linie zu einem Spiralarm. Die Animation zeigt nur wenige Pakete, ein echtes Zyklotron trägt in jeder HF-Periode eines.</li>
+<li>Ein nach außen steigendes Feld drückt Protonen aus der Mittelebene. Berge und Täler erzeugen eine Feldschwankung, und die vertikale Schwingung folgt dem Ergebnis von Thomas, &nu;<sub>z</sub>&sup2; &asymp; &minus;k + F&sup2;, für gerade Sektoren. Beim flachen Pol fällt das Feld zum Rand leicht ab, was schwach fokussiert, bis du mit Shims dagegenarbeitest.</li>
+<li>Das Zyklotron rechnet mit dem über die Bahn gemittelten Feld. Zentralbereich, radiale Betatronschwingung, Resonanzen und das Extraktionssystem fehlen, und die gewellten Bahnen sind nur gezeichnet.</li>
+<li>In der Werkstatt wirkt mit dem Strahlstrom eine lineare Raumladung, die mit steigender Geschwindigkeit nachlässt (sie skaliert mit 1/(&beta;&gamma;)&sup3;).</li>
+<li>Noch nicht enthalten: Bündelung durch die HF im Linearbeschleuniger, Energiebreite (und die Dispersion, die sie in Kurven verursacht) und nichtlineare Felder.</li>
+</ul></div>
   </details>
+
+  <p class="fb"><a class="btn" id="feedback" href="#" target="_blank" rel="noopener" data-i="Comments and suggestions"></a><span data-i="Ideas for a new level? A bug? Something unclear?"></span></p>
+
+  <footer class="about">
+    <div lang="en"><p>A game by Daniel Winklehner.</p><p><b>Made with AI.</b> The code, text, graphics, sound, music and translations in this game were generated with Claude, an AI model by Anthropic. The physics is simplified and may contain mistakes, so please don't use it to design or run a real accelerator.</p></div>
+    <div lang="de"><p>Ein Spiel von Daniel Winklehner.</p><p><b>Mit KI erstellt.</b> Code, Texte, Grafik, Ton, Musik und Übersetzungen dieses Spiels wurden mit Claude, einem KI-Modell von Anthropic, erzeugt. Die Physik ist vereinfacht und kann Fehler enthalten. Bitte nicht verwenden, um einen echten Beschleuniger zu entwerfen oder zu betreiben.</p></div>
+  </footer>
 </div>
 <script>
 // ---- Beam physics engine (shared by game + tests) ----
@@ -307,10 +428,13 @@ const PHYS = (() => {
       // thin element at this grid point
       if (kickIdx.has(j)) {
         const c = cfg[kickIdx.get(j)];
-        const f = P.f0 * pOf(T) / p0;
+        const f = P.f0 * pOf(T) / p0 / (P.qB ? Math.max(1e-6, (P.B || 0) / P.qB) : 1); // P.qB: field in tesla at which a quad has focal length f0
         if (c === 'F' || c === 'D') {
           const sgn = c === 'F' ? 1 : -1;
           for (let i = 0; i < nPart; i++) { xp[i] -= sgn * x[i] / f; yp[i] += sgn * y[i] / f; }
+        } else if (c === 'S') { // thin solenoid: focuses both planes, 1/f = B^2 L / (4 (B rho)^2), L = 0.5 m
+          const br = pOf(T) / 299.792458, q = (P.B || 0) * (P.B || 0) * 0.5 / (4 * br * br);
+          for (let i = 0; i < nPart; i++) { xp[i] -= x[i] * q; yp[i] -= y[i] * q; }
         } else if (c === 'R') {
           const pr = pOf(T) / pOf(T + P.dT);
           for (let i = 0; i < nPart; i++) { xp[i] *= pr; yp[i] *= pr; }
@@ -451,20 +575,165 @@ const PHYS = (() => {
       return (f / FMHZ) * g / base - 1;
     });
   }
-  return { M, pOf, betaOf, bgOf, simulate, SUB, cyclotron, cycField, cycTarget, FMHZ };
+  // ---------- RFQ: cell-by-cell tracking, protons 0.1 -> 3 MeV at 352 MHz ----------
+  // One curve, push p(z) in 0..1, sets both the acceleration efficiency A = Amax p and the synchronous
+  // phase phi_s = -90 + 60 p (deg): a low push mostly bunches, a high push mostly accelerates.
+  function rfq(C, nPart = 400, seed = 5) {
+    const P = monotone(C.zH, C.push), lam = 299.792458 / C.fMHz, V = C.kV / 1000, D2 = Math.PI / 180;
+    const cz = [0], cW = [C.W0], cp = [], cphi = [], ca = [], cB = [];
+    let z = 0, W = C.W0;
+    while (z < C.L && W < C.Wend && cz.length < 1200) {
+      const p = Math.max(0, Math.min(1, P(z)[0])), ph = (-90 + 60 * p) * D2;
+      cp.push(p); cphi.push(ph); ca.push(2 / (2 + p)); // the aperture shrinks as the vane tips get wavier
+      W = Math.min(C.Wend, W + C.Amax * p * V * Math.PI / 4 * Math.cos(ph)); z += betaOf(W) * lam / 2; cz.push(z); cW.push(W);
+    }
+    const n = cp.length, Q = n + 1, X = new Float32Array(nPart * Q), Y = new Float32Array(nPart * Q), PH = new Float32Array(nPart * Q), WW = new Float32Array(nPart * Q);
+    const end = new Int16Array(nPart).fill(n), status = new Int8Array(nPart), side = new Int8Array(nPart), plane = new Int8Array(nPart);
+    const rnd = rng(seed), B = C.B80 * C.kV / 80, s0 = B * B / (8 * Math.PI * Math.PI);
+    for (let i = 0; i < nPart; i++) {
+      const [g1, g2] = gaussPair(rnd), [g3, g4] = gaussPair(rnd), cl = v => Math.max(-2.4, Math.min(2.4, v));
+      let x = cl(g1) * C.sig, xp = cl(g2) * C.sigp, y = cl(g3) * C.sig, yp = cl(g4) * C.sigp, w = C.W0, ph = ((i + rnd()) / nPart * 2 - 1) * Math.PI;
+      for (let k = 0; k <= n; k++) {
+        const o = i * Q + k; X[o] = x; Y[o] = y; PH[o] = ph / D2; WW[o] = w;
+        if (k === n) break;
+        if (Math.abs(x) > ca[k] || Math.abs(y) > ca[k]) { status[i] = 2; end[i] = k; plane[i] = Math.abs(x) > ca[k] ? 0 : 1; side[i] = Math.sign(plane[i] ? y : x); break; }
+        const A = C.Amax * cp[k], b = betaOf(w), kk = (s0 + Math.PI * Math.PI * V * A * Math.sin(ph) / (2 * b * b * M)) / 4;
+        xp -= kk * x; yp -= kk * y; x += xp; y += yp; // smooth focusing minus RF defocusing, per half RF period
+        w = Math.max(0.02, w + A * V * Math.PI / 4 * Math.cos(ph));
+        ph += Math.PI * (betaOf(cW[k + 1]) / betaOf(w) - 1) + (k + 1 < n ? cphi[k + 1] - cphi[k] : 0);
+      }
+      if (status[i] !== 2) status[i] = Math.abs(w / cW[n] - 1) < 0.1 && cW[n] > 2 * C.W0 ? 0 : 1; // 0 good, 1 left behind, 2 hit a vane
+    }
+    const c = [0, 0, 0]; status.forEach(v => c[v]++);
+    const spark = C.kV > C.kVmax;
+    return { C, nPart, n, Q, X, Y, PH, WW, end, status, side, plane, cz, cW, cp, cphi, ca, s0, frac: c.map(v => v / nPart), good: spark ? 0 : c[0] / nPart, Wout: cW[n], len: cz[n], spark };
+  }
+  return { M, pOf, betaOf, bgOf, simulate, SUB, cyclotron, cycField, cycTarget, FMHZ, rfq, monotone };
 })();
 if (typeof module !== 'undefined') module.exports = PHYS;
 (() => {
 'use strict';
+// ---------- settings you may want to change ----------
+const FEEDBACK_URL = 'https://github.com/DanielWinklehner/beamline-game/issues/new'; // or a form, or 'mailto:you@example.org'
+// ---------- languages: English text is the key. To add one, add a table like DE and list it in LANGS ----------
+const DE = {
+'Build a particle accelerator, one magnet at a time.':'Baue einen Teilchenbeschleuniger, Magnet für Magnet.','Levels':'Level','The first push':'Der erste Schub','Vane voltage':'Elektrodenspannung','Start over':'Neu beginnen','of the beam is accelerated':'des Strahls werden beschleunigt','energy at the end':'Energie am Ende','RFQ length':'Länge des RFQ',
+'An RFQ takes the beam straight from the ion source. Its wavy metal vanes bunch, focus and accelerate the protons all at once. Shape the push along its length: too hard at the start and you lose the beam, too gentle and it never reaches 3 MeV.':'Ein RFQ übernimmt den Strahl direkt von der Ionenquelle. Seine gewellten Metallelektroden bündeln, fokussieren und beschleunigen die Protonen gleichzeitig. Forme den Schub entlang der Strecke: Am Anfang zu hart, und du verlierst den Strahl. Zu sanft, und er erreicht nie 3 MeV.',
+'Reach 3 MeV with 60% of the beam':'Erreiche 3 MeV mit 60 % des Strahls','Reach 3 MeV with 90% of the beam':'Erreiche 3 MeV mit 90 % des Strahls','Reach 3 MeV within 3 m, keeping 80%':'Erreiche 3 MeV auf höchstens 3 m und behalte 80 %',
+'Short and strong. Every meter of a real RFQ is precisely machined copper, so length costs money. Designers trade it against lost beam, just as you did.':'Kurz und kräftig. Jeder Meter eines echten RFQ besteht aus präzise gefertigtem Kupfer, Länge kostet also Geld. Beim Entwurf wägt man sie gegen Strahlverluste ab, genau wie du gerade.',
+'First gather, then push. The RFQ was proposed by Kapchinsky and Teplyakov in the Soviet Union around 1970. A few meters of copper could replace a high-voltage machine the size of a house, and today RFQs start the beam at many of the world’s big accelerators.':'Erst sammeln, dann schieben. Kapchinsky und Teplyakov schlugen den RFQ um 1970 in der Sowjetunion vor. Ein paar Meter Kupfer konnten eine Hochspannungsanlage von der Größe eines Hauses ersetzen, und heute steht ein RFQ am Anfang vieler großer Beschleuniger.',
+'Between the vanes':'Zwischen den Elektroden','Timing: a steady stream becomes bunches':'Takt: Aus einem Strom werden Pakete','Push: drag to shape the RFQ':'Schub: ziehen und formen','orange = energy':'orange = Energie','hard':'hart','gentle':'sanft',
+'Drag the round handles to set how hard each part of the RFQ pushes.':'Ziehe die runden Griffe, um den Schub in jedem Abschnitt des RFQ einzustellen.','More voltage focuses and pushes harder. Above {n} kV the vanes spark.':'Mehr Spannung fokussiert und schiebt stärker. Über {n} kV gibt es Überschläge.',
+'RFQ. Use left and right arrows to choose a handle, and up and down arrows to raise or lower it.':'RFQ. Mit den Pfeiltasten links und rechts einen Griff wählen, mit oben und unten erhöhen oder verringern.',
+'<b>All three stars.</b> Your design does what every real RFQ does: a gentle start, then a hard push. Try full push from the start again and watch where the beam goes.':'<b>Alle drei Sterne.</b> Dein Entwurf macht, was jeder echte RFQ macht: sanft beginnen, dann kräftig schieben. Probiere noch einmal vollen Schub von Anfang an und schau, wo der Strahl bleibt.',
+'<b>Sparks!</b> Above {n} kV the vanes arc over and the beam is gone. Turn the voltage down.':'<b>Überschlag!</b> Über {n} kV funkt es zwischen den Elektroden, und der Strahl ist weg. Verringere die Spannung.',
+'<b>Too hard, too early.</b> Near the entrance the beam is still a steady stream, and a hard push throws most of it into the vanes. Lower handle {n} (highlighted) so the protons can gather into bunches first.':'<b>Zu hart, zu früh.</b> Am Eingang ist der Strahl noch ein gleichmäßiger Strom, und ein harter Schub wirft den Großteil in die Elektroden. Senke Griff {n} (markiert), damit sich die Protonen erst zu Paketen sammeln.',
+'<b>Still a bit rough.</b> Lower handle {n} (highlighted) a little to keep more of the beam.':'<b>Noch etwas grob.</b> Senke Griff {n} (markiert) ein wenig, um mehr Strahl zu behalten.',
+'<b>Go for a stronger push.</b> More voltage accelerates faster. Stay below {n} kV, or the vanes spark.':'<b>Schieb stärker.</b> Mehr Spannung beschleunigt schneller. Bleib unter {n} kV, sonst gibt es Überschläge.',
+'<b>The beam gets too wide.</b> The voltage also does the focusing. Turn it up, but stay below {n} kV.':'<b>Der Strahl wird zu breit.</b> Die Spannung sorgt auch für die Fokussierung. Erhöhe sie, aber bleib unter {n} kV.',
+'<b>Now push harder.</b> The bunches have formed, so they can take a strong push. Raise handle {n} (highlighted).':'<b>Jetzt kräftiger schieben.</b> Die Pakete haben sich gebildet und vertragen einen starken Schub. Hebe Griff {n} (markiert) an.',
+'<b>A little more, a little earlier.</b> Raise handle {n} (highlighted) slightly. You lose some beam but save length.':'<b>Etwas mehr, etwas früher.</b> Hebe Griff {n} (markiert) leicht an. Du verlierst etwas Strahl, sparst aber Länge.',
+'<b>Almost there.</b> Fine-tune the handles and watch the percentage.':'<b>Fast geschafft.</b> Verfeinere die Griffe und beobachte die Prozentzahl.','Sound':'Ton','Music':'Musik','Start':'Los','Task':'Aufgabe','Parts':'Bauteile','Stars':'Sterne','Keep building':'Weiterbauen','Beam current':'Strahlstrom','Pole shape':'Polform','Flat':'Flach','Hills and valleys':'Berge und Täler',
+'Hills and valleys make the field stronger and weaker around each lap, which squeezes the beam back toward the middle of the gap.':'Berge und Täler machen das Feld in jeder Runde abwechselnd stärker und schwächer. Das drückt den Strahl zurück zur Mitte des Spalts.',
+"What's real in this game":'Was an diesem Spiel echt ist','Comments and suggestions':'Kommentare und Vorschläge','Ideas for a new level? A bug? Something unclear?':'Ideen für ein neues Level? Ein Fehler? Etwas unklar?',
+'Show hint':'Tipp zeigen','Hide hint':'Tipp ausblenden','Clear the line':'Alles entfernen','Remove all shims':'Shims entfernen','Show beam outline':'Strahlumriss zeigen','Show orbit history':'Bahnverlauf zeigen','{n} of 3 stars':'{n} von 3 Sternen','Next star':'Nächster Stern','All three stars earned':'Alle drei Sterne verdient','Done':'Geschafft',
+'Lower':'Verringern','Raise':'Erhöhen','Dipole field':'Dipolfeld','RF frequency':'HF-Frequenz','Level complete':'Level geschafft','New stars':'Neue Sterne','New star':'Neuer Stern','Next level':'Nächstes Level','Open the workshop':'Werkstatt öffnen','Off':'Aus','Low':'Niedrig','Medium':'Mittel','High':'Hoch','Full':'Voll',
+'Cyclotron. Use left and right arrows to choose a shim, and up and down arrows to raise or lower it.':'Zyklotron. Mit den Pfeiltasten links und rechts einen Shim wählen, mit oben und unten erhöhen oder verringern.',
+'Beamline. Use left and right arrows to choose a slot, Enter to place the selected part, Delete to empty it.':'Strahlführung. Mit den Pfeiltasten links und rechts einen Platz wählen, mit Enter das Bauteil setzen, mit Entf den Platz leeren.',
+'Solenoid':'Solenoid','F quad':'F-Quad','D quad':'D-Quad','RF cavity':'HF-Kavität','Remove':'Löschen',
+'Solenoid: a coil that squeezes the beam from all sides at once. Tap a slot to place or move it.':'Solenoid: eine Spule, die den Strahl von allen Seiten zugleich drückt. Tippe auf einen Platz, um sie zu setzen oder zu verschieben.',
+'F quadrupole: squeezes the beam sideways and stretches it up and down.':'F-Quadrupol: drückt den Strahl seitlich zusammen und zieht ihn nach oben und unten auseinander.','D quadrupole: squeezes the beam up and down and stretches it sideways.':'D-Quadrupol: drückt den Strahl von oben und unten zusammen und zieht ihn seitlich auseinander.','RF cavity: gives every proton a 5 MeV push. It does not focus.':'HF-Kavität: gibt jedem Proton einen Schub von 5 MeV. Sie fokussiert nicht.','Remove: tap a slot to empty it.':'Löschen: Tippe auf einen Platz, um ihn zu leeren.','Drag the round handles on the shim plot to make the magnetic field stronger at that radius.':'Ziehe die runden Griffe im Shim-Diagramm, um das Magnetfeld bei diesem Radius zu verstärken.',
+'of the beam reaches the target':'des Strahls erreichen das Ziel','proton energy':'Protonen\u00adenergie','of light speed':'der Licht\u00adgeschwindigkeit','in the bullseye':'im Volltreffer','reached by 90% of the beam':'erreichen 90 % des Strahls','of the beam out at the edge':'des Strahls am Rand draußen','turn at the corner':'Ablenkung in der Kurve',
+'The dees flip {a} million times a second. Protons near the center go around {b} million times a second.':'Die Duanten wechseln {a} Millionen Mal pro Sekunde. Protonen nahe der Mitte kreisen {b} Millionen Mal pro Sekunde.','Your beam reaches the corner at {n} MeV. Aim for a 90° turn.':'Dein Strahl erreicht die Kurve mit {n} MeV. Ziel ist eine Ablenkung von 90°.','Aim for a 90° turn. Slide to set the field, then fine-tune with the buttons.':'Ziel ist eine Ablenkung von 90°. Stelle das Feld mit dem Regler ein und verfeinere mit den Tasten.','More field squeezes harder. Too much makes the beam cross over and spread again.':'Mehr Feld drückt stärker. Zu viel davon, und der Strahl überkreuzt sich und läuft wieder auseinander.',
+'{n} magnets':'{n} Magnete','{n} MeV at the corner':'{n} MeV in der Kurve','{p} out':'{p} draußen','{p} on the crest':'{p} auf dem Kamm','current {p}':'Strom {p}',
+// levels
+'First light':'Erstes Licht',
+'Get 85% of the beam to the target':'Bring 85 % des Strahls ins Ziel','Magnet field':'Magnetfeld','Target view':'Blick aufs Ziel','Ion source':'Ionenquelle','Injector':'Injektor','needs a quad':'braucht einen Quad','Swap in a quad and fit 85% of the beam between the dashed lines':'Setze einen Quad ein und bring 85 % des Strahls zwischen die gestrichelten Linien','between the lines':'zwischen den Linien','Pick F or D and tap a slot. The dashed lines are in the target view.':'Wähle F oder D und tippe auf einen Platz. Die gestrichelten Linien siehst du im Blick aufs Ziel.',
+'Your ion source produces a beam of protons at 100 keV. Left alone, it spreads out and hits the pipe. You get one magnet. Pick a type, tap the pipe to place it, then set its field. Try both types and compare the two views.':'Deine Ionenquelle produziert einen Protonenstrahl mit 100 keV. Ohne Hilfe läuft er auseinander und trifft das Rohr. Du bekommst einen Magneten. Wähle einen Typ, tippe auf das Rohr, um ihn zu setzen, und stelle sein Feld ein. Probiere beide Typen und vergleiche die beiden Ansichten.',
+'That is what one quad does: it squeezes the beam in one direction and stretches it in the other. A single quad can never focus both. Remember this for the next level.':'Genau das macht ein Quad: Er drückt den Strahl in einer Richtung zusammen und zieht ihn in der anderen auseinander. Ein einzelner Quad kann nie beide fokussieren. Merk dir das fürs nächste Level.',
+'You built a lens for protons. Solenoids often sit right behind a real ion source. At higher energies they get weak, and quads take over. If you have not tried a quad yet, place one here and compare the two views before you move on.':'Du hast eine Linse für Protonen gebaut. Solenoide stehen oft direkt hinter einer echten Ionenquelle. Bei höheren Energien werden sie zu schwach, dann übernehmen Quads. Falls du noch keinen Quad probiert hast, setze hier einen ein und vergleiche die beiden Ansichten, bevor du weiterspielst.',
+'Behind the RFQ, a drift tube linac brings the protons to 10 MeV. Ion source, RFQ and linac together are your injector. At this energy, quads beat solenoids. Combine F and D quads to focus in both directions.':'Hinter dem RFQ bringt ein Driftröhren-Linac die Protonen auf 10 MeV. Ionenquelle, RFQ und Linac bilden zusammen deinen Injektor. Bei dieser Energie sind Quads besser als Solenoide. Kombiniere F- und D-Quads, um in beiden Richtungen zu fokussieren.',
+'<b>One F quad.</b> It squeezes the beam sideways (seen from above) but stretches it up and down (seen from the side). It can focus only one of them.':'<b>Ein F-Quad.</b> Er drückt den Strahl seitlich zusammen (von oben gesehen), zieht ihn aber nach oben und unten auseinander (von der Seite gesehen). Er kann nur eine Richtung fokussieren.',
+'<b>One D quad.</b> It squeezes the beam up and down (seen from the side) but stretches it sideways (seen from above). It can focus only one of them.':'<b>Ein D-Quad.</b> Er drückt den Strahl von oben und unten zusammen (von der Seite gesehen), zieht ihn aber seitlich auseinander (von oben gesehen). Er kann nur eine Richtung fokussieren.',
+'For the other stars, use the solenoid.':'Für die anderen Sterne nimm den Solenoid.','For a thinner line, move the quad one slot toward the target.':'Für eine dünnere Linie rücke den Quad einen Platz Richtung Ziel.','For a thinner line, turn the field down.':'Für eine dünnere Linie verringere das Feld.','For a thinner line, turn the field up.':'Für eine dünnere Linie erhöhe das Feld.',
+'<b>Almost there.</b> Fine-tune the field with the + and − buttons.':'<b>Fast geschafft.</b> Verfeinere das Feld mit den Tasten + und −.',
+'Get 97% to the target':'Bring 97 % ins Ziel','Put 75% in the bullseye':'Triff mit 75 % ins Schwarze','Catch the beam early, before it gets wide.':'Fang den Strahl früh ein, bevor er breit wird.','A small spot needs the magnet a little closer to the target.':'Für einen kleinen Fleck muss der Magnet etwas näher ans Ziel.',
+
+'Bullseye. You imaged the source onto the target, just as a glass lens images a candle onto a wall.':'Volltreffer. Du hast die Quelle auf das Ziel abgebildet, so wie eine Glaslinse eine Kerze auf eine Wand abbildet.',
+'Push and pull':'Drücken und ziehen',
+'Get 90% of the beam to the target':'Bring 90 % des Strahls ins Ziel','Get 90% using 6 magnets or fewer':'Bring 90 % mit höchstens 6 Magneten ins Ziel',
+'That alternating pattern has a name: a FODO lattice (focus, gap, defocus, gap). Alternating-gradient focusing was worked out in 1952, and it holds the beam together in nearly every large accelerator built since, including the LHC.':'Dieses Wechselmuster hat einen Namen: FODO-Gitter (fokussieren, Lücke, defokussieren, Lücke). Die Fokussierung mit wechselnden Gradienten wurde 1952 ausgearbeitet und hält seither den Strahl in fast jedem großen Beschleuniger zusammen, auch im LHC.',
+'Faster':'Schneller','Now speed it up. RF cavities push the protons to higher energy, but every slot a cavity takes is one less magnet.':'Jetzt wird beschleunigt. HF-Kavitäten bringen die Protonen auf höhere Energie, aber jede Kavität kostet einen Platz für einen Magneten.',
+'Reach 25 MeV with 90% delivered':'Erreiche 25 MeV mit 90 % im Ziel','Reach 25 MeV with 97% delivered':'Erreiche 25 MeV mit 97 % im Ziel','Reach 30 MeV with 90% delivered':'Erreiche 30 MeV mit 90 % im Ziel',
+'As the protons speed up they get stiffer, so each magnet bends them a little less. At the same time every push shrinks the beam slightly. Accelerator designers juggle both effects in every machine.':'Schnellere Protonen sind steifer, jeder Magnet lenkt sie also etwas weniger ab. Gleichzeitig macht jeder Schub den Strahl ein wenig schmaler. Beides müssen Fachleute bei jedem Beschleuniger abwägen.',
+'Around the corner':'Um die Ecke','The target is around a corner. The purple dipole magnet can turn the beam, but only with the right field. Set the dial, then keep the beam focused through the turn.':'Das Ziel liegt um die Ecke. Der violette Dipolmagnet kann den Strahl ablenken, aber nur mit dem richtigen Feld. Stelle den Regler ein und halte den Strahl in der Kurve gebündelt.',
+'Turn the beam 90° with 90% delivered':'Lenke den Strahl um 90° ab, mit 90 % im Ziel','Get 97% around the corner':'Bring 97 % um die Ecke','Turn a 20 MeV beam with 90% delivered':'Lenke einen 20-MeV-Strahl ab, mit 90 % im Ziel','An accelerated beam is a smaller beam.':'Ein beschleunigter Strahl ist ein schmalerer Strahl.','Faster protons are stiffer, so the dipole will need more field.':'Schnellere Protonen sind steifer, der Dipol braucht also mehr Feld.',
+'The field you needed depends on the beam’s momentum, its magnetic rigidity. Faster protons are stiffer and take more field to turn, which is why the LHC needs superconducting dipoles of about 8 tesla to steer its 6.8 TeV protons.':'Das nötige Feld hängt vom Impuls des Strahls ab, seiner magnetischen Steifigkeit. Schnellere Protonen sind steifer und brauchen mehr Feld. Deshalb lenkt der LHC seine 6,8-TeV-Protonen mit supraleitenden Dipolen von rund 8 Tesla.',
+'Spin cycle':'Schleudergang','A cyclotron bends protons into circles and pushes them each time they cross the gap between two D-shaped electrodes, so they spiral out. Match the radio frequency to their laps, then shape the magnet to keep them in step to the edge.':'Ein Zyklotron zwingt Protonen auf Kreisbahnen und schiebt sie jedes Mal an, wenn sie den Spalt zwischen zwei D-förmigen Elektroden queren. So laufen sie in einer Spirale nach außen. Stimme die Hochfrequenz auf ihre Runden ab und forme dann den Magneten, damit sie bis zum Rand im Takt bleiben.',
+'Get 90% of the beam to 10 MeV':'Bring 90 % des Strahls auf 10 MeV','Get 90% of the beam out at the edge':'Bring 90 % des Strahls bis zum Rand','Get 90% out, all within 20° of the crest':'Bring 90 % heraus, alle höchstens 20° neben dem Kamm','The green band on the timing plot is the crest of the wave.':'Das grüne Band im Taktdiagramm ist der Kamm der Welle.',
+'Out at the edge, past the limit that stopped the first cyclotrons. Raising the field toward the edge keeps every lap taking the same time even as the protons get heavier, and the hills and valleys, an idea Llewellyn Thomas published in 1938, keep the beam from drifting into the poles. Cyclotrons built this way make medical isotopes and treat cancer with proton beams.':'Am Rand angekommen, jenseits der Grenze der ersten Zyklotrone. Das zum Rand steigende Feld hält jede Runde gleich lang, obwohl die Protonen schwerer werden. Die Berge und Täler, eine Idee, die Llewellyn Thomas 1938 veröffentlichte, halten den Strahl von den Polen fern. Solche Zyklotrone erzeugen medizinische Isotope und behandeln Krebs mit Protonenstrahlen.',
+'Riding the crest. With the field shaped just right, every proton gets nearly the full push on every lap. Real cyclotrons are shimmed to a few parts in ten thousand to get there.':'Auf dem Wellenkamm. Mit dem richtig geformten Feld bekommt jedes Proton in jeder Runde fast den vollen Schub. Echte Zyklotrone werden dafür auf wenige Zehntausendstel genau geshimmt.',
+'That is resonance. A slow proton takes the same time for every lap, big or small, so one steady radio frequency can push it every time it crosses the gap. Ernest Lawrence built the first cyclotron on this idea in 1931, and it was small enough to hold in one hand.':'Das ist Resonanz. Ein langsames Proton braucht für jede Runde gleich lang, ob groß oder klein. Deshalb kann eine feste Hochfrequenz es bei jeder Spaltquerung anschieben. Nach dieser Idee baute Ernest Lawrence 1931 das erste Zyklotron. Es passte in eine Hand.',
+'Workshop':'Werkstatt','Twelve slots, every beamline part, and a beam current dial. More current means more protons, and they repel each other. Build whatever you like, then chase the stars.':'Zwölf Plätze, alle Bauteile und ein Regler für den Strahlstrom. Mehr Strom heißt mehr Protonen, und die stoßen sich gegenseitig ab. Baue, was du willst, und hol dir dann die Sterne.',
+'Reach 40 MeV with 90% delivered':'Erreiche 40 MeV mit 90 % im Ziel','At full current, reach 25 MeV with 78% delivered':'Erreiche bei vollem Strom 25 MeV mit 78 % im Ziel','Reach 50 MeV with 90% delivered':'Erreiche 50 MeV mit 90 % im Ziel',
+// canvas
+'Seen from above':'Von oben gesehen','Seen from the side':'Von der Seite gesehen','Target':'Ziel','Seen from the side, straightened out':'Von der Seite gesehen, gerade gestreckt','Side view, straightened out':'Seitenansicht, gestreckt','Timing at the gap':'Takt am Spalt','green = on the crest':'grün = auf dem Kamm','late':'spät','early':'früh','on time':'im Takt','out of step':'außer Takt','Shims: drag up for a stronger field':'Shims: hochziehen für mehr Feld','Seen from the side, unrolled':'Seitenansicht, abgerollt','pole':'Pol','center':'Mitte','0.5 m':'0,5 m','edge':'Rand','ring {n}':'Ring {n}',
+// hints
+'slot {a}':'Platz {a}','slots {a} to {b}':'Platz {a} bis {b}',
+'<b>One tap to start.</b> Tap a dashed slot on the pipe to place your magnet there.':'<b>Ein Tipp genügt.</b> Tippe auf einen gestrichelten Platz am Rohr, um den Magneten dort zu setzen.',
+'<b>Too close to the source.</b> The beam is still so narrow here that the magnet barely acts on it. Move it one slot toward the target.':'<b>Zu nah an der Quelle.</b> Hier ist der Strahl noch so schmal, dass der Magnet kaum wirkt. Rücke ihn einen Platz Richtung Ziel.',
+'<b>Too late.</b> Much of the beam has already hit the wall before it gets to the magnet. Move the magnet toward the source.':'<b>Zu spät.</b> Ein großer Teil des Strahls trifft schon vor dem Magneten die Wand. Rücke den Magneten Richtung Quelle.',
+'<b>Squeezed too hard.</b> The beam crosses over and spreads out again before the target. Turn the field down.':'<b>Zu stark gedrückt.</b> Der Strahl überkreuzt sich und läuft vor dem Ziel wieder auseinander. Verringere das Feld.',
+'<b>Not squeezed enough.</b> The beam is still spreading after the magnet. Turn the field up.':'<b>Zu schwach gedrückt.</b> Der Strahl läuft nach dem Magneten weiter auseinander. Erhöhe das Feld.',
+'<b>The beam flies straight into the wall at the corner.</b> Turn up the dipole field until the beam turns 90°.':'<b>Der Strahl fliegt in der Kurve geradeaus in die Wand.</b> Erhöhe das Dipolfeld, bis er um 90° abbiegt.',
+'<b>Not turning enough.</b> You sped the protons up before the corner, so they are stiffer now. Give the dipole more field.':'<b>Zu wenig Ablenkung.</b> Du hast die Protonen vor der Kurve beschleunigt, jetzt sind sie steifer. Gib dem Dipol mehr Feld.',
+'<b>Not turning enough.</b> The beam only turns {t}° and hits the outer wall. Turn the field up.':'<b>Zu wenig Ablenkung.</b> Der Strahl biegt nur um {t}° ab und trifft die Außenwand. Erhöhe das Feld.',
+'<b>Too much field.</b> The beam turns {t}° and curls into the inner wall. Turn the field down a little.':'<b>Zu viel Feld.</b> Der Strahl biegt um {t}° ab und trifft die Innenwand. Verringere das Feld ein wenig.',
+'<b>Good steering.</b> Now the beam needs focusing. Place quads before and after the corner.':'<b>Gut gelenkt.</b> Jetzt muss der Strahl gebündelt werden. Setze Quads vor und nach der Kurve.',
+'<b>Watch the sparks.</b> Without magnets the beam spreads out like a flashlight and hits the walls. Pick a part, then tap a slot on the beamline to place it.':'<b>Achte auf die Funken.</b> Ohne Magnete läuft der Strahl auseinander wie das Licht einer Taschenlampe und trifft die Wände. Wähle ein Bauteil und tippe dann auf einen Platz.',
+'<b>All stars earned.</b> Try the extremes: how much energy can you reach, and what happens at full current?':'<b>Alle Sterne verdient.</b> Teste die Extreme: Wie viel Energie schaffst du, und was passiert bei vollem Strom?',
+'<b>All three stars.</b> Try the next level, or see if you can find a different pattern that also works.':'<b>Alle drei Sterne.</b> Spiele das nächste Level oder suche eine andere Lösung, die auch funktioniert.',
+'<b>Goal reached.</b> Next star: {g}.':'<b>Ziel erreicht.</b> Nächster Stern: {g}.','<b>Close.</b> Next star: {g}.':'<b>Knapp.</b> Nächster Stern: {g}.',
+'<b>Close.</b> The beam turns {t}°. Fine-tune the field with the + and − buttons.':'<b>Knapp.</b> Der Strahl biegt um {t}° ab. Verfeinere das Feld mit den Tasten + und −.',
+'<b>Heavy traffic.</b> At high current the protons push each other apart, so the beam swells between magnets. Faster protons push each other less, which is one more reason to accelerate.':'<b>Dichter Verkehr.</b> Bei hohem Strom stoßen sich die Protonen gegenseitig ab, und der Strahl schwillt zwischen den Magneten an. Schnellere Protonen stoßen sich weniger ab, noch ein Grund zu beschleunigen.',
+'<b>Beam is clean, now add energy.</b> You are at {a} MeV. Each RF cavity adds {b} MeV, so you need {k} more.':'<b>Der Strahl ist sauber, jetzt fehlt Energie.</b> Du bist bei {a} MeV. Jede HF-Kavität bringt {b} MeV, du brauchst also noch {k}.',
+'<b>Look at the side view.</b> F quads squeeze the beam sideways (top view) but stretch it up and down. Add some D quads, which do the opposite.':'<b>Schau auf die Seitenansicht.</b> F-Quads drücken den Strahl seitlich zusammen (Draufsicht), ziehen ihn aber nach oben und unten auseinander. Ergänze D-Quads, sie machen das Gegenteil.',
+'<b>Look at the top view.</b> D quads squeeze the beam up and down but stretch it sideways. Add some F quads, which do the opposite.':'<b>Schau auf die Draufsicht.</b> D-Quads drücken den Strahl von oben und unten zusammen, ziehen ihn aber seitlich auseinander. Ergänze F-Quads, sie machen das Gegenteil.',
+'<b>Bending magnets focus too.</b> The dipole squeezes the beam sideways, much like an F quad, so the F quad in {s} doubles up. Try a D quad next to the corner.':'<b>Auch Ablenkmagnete fokussieren.</b> Der Dipol drückt den Strahl seitlich zusammen, ähnlich wie ein F-Quad. Der F-Quad auf {s} ist also doppelt. Probiere einen D-Quad neben der Kurve.',
+'<b>Two F quads in a row</b> (highlighted) both stretch the beam up and down. Try alternating F and D.':'<b>Zwei F-Quads hintereinander</b> (markiert) ziehen den Strahl beide nach oben und unten auseinander. Wechsle F und D ab.',
+'<b>Two D quads in a row</b> (highlighted) both stretch the beam sideways. Try alternating F and D.':'<b>Zwei D-Quads hintereinander</b> (markiert) ziehen den Strahl beide seitlich auseinander. Wechsle F und D ab.',
+'<b>No focusing in {s}</b> (highlighted), so the beam spreads out there.':'<b>Keine Fokussierung auf {s}</b> (markiert), dort läuft der Strahl auseinander.',' RF cavities speed the beam up but do not focus it.':' HF-Kavitäten beschleunigen den Strahl, fokussieren ihn aber nicht.',
+'<b>Most losses happen near {s}</b> (highlighted). Look where the wall glows, then try changing a magnet nearby.':'<b>Die meisten Verluste gibt es bei {s}</b> (markiert). Schau, wo die Wand glüht, und ändere einen Magneten in der Nähe.',
+'<b>Almost there.</b> Small changes matter. Try swapping a magnet for its opposite and watch the delivered number.':'<b>Fast geschafft.</b> Kleine Änderungen zählen. Tausche einen Magneten gegen sein Gegenstück und beobachte die Prozentzahl.',
+'<b>All three stars.</b> Real cyclotrons are shimmed until the average field is right to a few parts in ten thousand. See how flat you can make the timing line, or switch back to a flat pole and watch what happens.':'<b>Alle drei Sterne.</b> Echte Zyklotrone werden geshimmt, bis das mittlere Feld auf wenige Zehntausendstel stimmt. Wie flach bekommst du die Taktlinie? Oder schalte zurück auf den flachen Pol und schau, was passiert.',
+'<b>The pushes come too often.</b> The dees flip faster than the protons go around, so the protons reach the gap late and fall out of step (the timing line shoots up). Lower the frequency toward {f} MHz.':'<b>Die Schübe kommen zu oft.</b> Die Duanten wechseln schneller, als die Protonen kreisen. Die Protonen kommen zu spät am Spalt an und geraten außer Takt (die Taktlinie schießt nach oben). Verringere die Frequenz Richtung {f} MHz.',
+'<b>The pushes come too slowly.</b> The protons reach the gap early and fall out of step (the timing line dives). Raise the frequency toward {f} MHz.':'<b>Die Schübe kommen zu selten.</b> Die Protonen kommen zu früh am Spalt an und geraten außer Takt (die Taktlinie stürzt ab). Erhöhe die Frequenz Richtung {f} MHz.',
+'<b>Protons are hitting the poles</b> (side view). A field that gets stronger toward the edge pushes protons up and down, out of the gap. Real cyclotrons fix this with hills and valleys on the magnet pole. Switch the pole shape.':'<b>Protonen treffen die Pole</b> (Seitenansicht). Ein Feld, das zum Rand stärker wird, drückt die Protonen nach oben und unten aus dem Spalt. Echte Zyklotrone lösen das mit Bergen und Tälern auf dem Magnetpol. Ändere die Polform.',
+'<b>Too steep near {r}</b> (highlighted). The field rises so fast there that even the hills cannot keep the beam in the gap. Lower that handle a little.':'<b>Zu steil bei {r}</b> (markiert). Das Feld steigt dort so schnell, dass selbst die Berge den Strahl nicht im Spalt halten. Senke den Griff ein wenig.',
+'<b>Almost in tune.</b> The protons start on time but drift late as they spiral out. Try a slightly lower frequency, so they start a little early and stay near the crest for longer.':'<b>Fast im Takt.</b> Die Protonen starten pünktlich, kommen auf dem Weg nach außen aber immer später. Probiere eine etwas niedrigere Frequenz, dann starten sie etwas zu früh und bleiben länger nahe am Kamm.',
+'<b>Stuck below 30 MeV?</b> This is the limit the first cyclotrons ran into. Fast protons get heavier (relativity), so each lap takes a little longer and they fall behind the pushes. Drag the shim handles up toward the edge to make the field stronger there.':'<b>Unter 30 MeV ist Schluss?</b> An diese Grenze stießen schon die ersten Zyklotrone. Schnelle Protonen werden schwerer (Relativitätstheorie), jede Runde dauert etwas länger, und sie hinken den Schüben hinterher. Ziehe die Shim-Griffe zum Rand hin hoch, um das Feld dort zu verstärken.',
+'<b>Running late from the start.</b> Lower the frequency a little.':'<b>Von Anfang an zu spät.</b> Verringere die Frequenz ein wenig.','<b>Running early from the start.</b> Raise the frequency a little.':'<b>Von Anfang an zu früh.</b> Erhöhe die Frequenz ein wenig.',
+'<b>The protons fall behind around {r}</b> (highlighted), so the timing line climbs there. Raise that handle a little.':'<b>Die Protonen fallen bei {r} zurück</b> (markiert), dort steigt die Taktlinie. Hebe den Griff ein wenig an.','<b>The protons run ahead around {r}</b> (highlighted), so the timing line drops there. Lower that handle a little.':'<b>Die Protonen eilen bei {r} voraus</b> (markiert), dort sinkt die Taktlinie. Senke den Griff ein wenig.',
+'<b>Nice and flat.</b> Keep the timing line inside the green band all the way to the edge.':'<b>Schön flach.</b> Halte die Taktlinie bis zum Rand im grünen Band.'
+};
+const LANGS = { en:{ name:'English', table:{} }, de:{ name:'Deutsch', table:DE } };
+let lang = 'en';
+const T = (en, v) => { let t = LANGS[lang].table[en]; if (t === undefined) { if (lang !== 'en' && window.__missing) window.__missing.add(en); t = en; }
+  return v ? t.replace(/\{(\w+)\}/g, (_, k) => v[k]) : t; };
+const nf = (x, d) => { const t = x.toFixed(d); return lang === 'de' ? t.replace('.', ',') : t; };
+const pc = (v, d = 0) => (d ? nf(v * 100, d) : String(Math.round(v * 100))) + (lang === 'de' ? '\u00a0%' : '%');
+
 // ---------- constants ----------
 const CV = { bg0:'#090e2a', bg1:'#141c4d', dot:'rgba(140,160,255,0.10)', pipe:'#4152a3', pipeFill:'rgba(90,110,220,0.07)',
-  f:'#39c5ff', d:'#ff5aa5', rf:'#ffb340', dip:'#a98bff', heat:'255,107,61', beam:'143,245,255', label:'rgba(205,214,255,0.62)',
+  f:'#39c5ff', d:'#ff5aa5', rf:'#ffb340', dip:'#a98bff', sol:'#a6e35c', heat:'255,107,61', beam:'143,245,255', label:'rgba(205,214,255,0.62)',
   src:'#5ff2d2', target:'#e4d9ff', ghost:'rgba(160,175,255,0.16)' };
 const BEAM = { sig0:0.08, sigp:0.15, T0:10, f0:0.8, dT:5, a:1, steer:5, bendDeg:90 };
+const LINE = 0.3; // half-gap of the dashed lines in the level 1 target view
 const K0MAX = 0.06, NPART = 2000;
 const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const TOOLS = {
+  S:{ name:'Solenoid', desc:'Solenoid: a coil that squeezes the beam from all sides at once. Tap a slot to place or move it.', color:'sol' },
   F:{ name:'F quad', desc:'F quadrupole: squeezes the beam sideways and stretches it up and down.', color:'f' },
   D:{ name:'D quad', desc:'D quadrupole: squeezes the beam up and down and stretches it sideways.', color:'d' },
   R:{ name:'RF cavity', desc:'RF cavity: gives every proton a 5 MeV push. It does not focus.', color:'rf' },
@@ -472,72 +741,182 @@ const TOOLS = {
 };
 const pct = v => Math.round(v * 100);
 const LEVELS = [
-  { id:1, name:'First light', N:8, tools:['F','D'],
-    brief:'Your ion source fires a beam of protons. Left alone, the beam spreads out and crashes into the pipe. Place magnets so most of it reaches the target.',
+  { id:6, name:'First light', N:6, tools:['S','F','D'], single:true, qB:0.1, beam:{ sig0:0.06, sigp:0.2, T0:0.1 }, bull:0.25,
+    dial:{ label:'Magnet field', min:0, max:0.2, step:0.001, unit:'T', digits:3, def:0.06 },
+    brief:'Your ion source produces a beam of protons at 100 keV. Left alone, it spreads out and hits the pipe. You get one magnet. Pick a type, tap the pipe to place it, then set its field. Try both types and compare the two views.',
     goals:[
-      { text:'Get 90% of the beam to the target', test:r => r.tr >= 0.90, live:r => pct(r.tr) + '%' },
-      { text:'Get 97% to the target', test:r => r.tr >= 0.97, live:r => pct(r.tr) + '%' },
-      { text:'Get 90% using 6 magnets or fewer', test:r => r.tr >= 0.90 && r.mags <= 6, live:r => r.mags + ' magnets' } ],
+      { text:'Get 85% of the beam to the target', test:r => r.tr >= 0.85, live:r => pc(r.tr) },
+      { text:'Swap in a quad and fit 85% of the beam between the dashed lines', test:r => r.quad && r.band >= 0.85, live:r => r.quad ? pc(r.band) : T('needs a quad'), tip:'Pick F or D and tap a slot. The dashed lines are in the target view.',
+        note:'That is what one quad does: it squeezes the beam in one direction and stretches it in the other. A single quad can never focus both. Remember this for the next level.' },
+      { text:'Put 75% in the bullseye', test:r => r.bull >= 0.75, live:r => pc(r.bull), tip:'A small spot needs the magnet a little closer to the target.',
+        note:'Bullseye. You imaged the source onto the target, just as a glass lens images a candle onto a wall.' } ],
+    win:'You built a lens for protons. Solenoids often sit right behind a real ion source. At higher energies they get weak, and quads take over. If you have not tried a quad yet, place one here and compare the two views before you move on.' },
+  { id:7, name:'The first push', kind:'rfq', N:6, tools:[],
+    dial:{ label:'Vane voltage', min:40, max:120, step:1, unit:'kV', digits:0, def:80 },
+    brief:'An RFQ takes the beam straight from the ion source. Its wavy metal vanes bunch, focus and accelerate the protons all at once. Shape the push along its length: too hard at the start and you lose the beam, too gentle and it never reaches 3 MeV.',
+    goals:[
+      { text:'Reach 3 MeV with 60% of the beam', test:r => r.W > 2.99 && r.good >= 0.6, live:r => nf(r.W, 1) + ' MeV, ' + pc(r.good) },
+      { text:'Reach 3 MeV with 90% of the beam', test:r => r.W > 2.99 && r.good >= 0.9, live:r => pc(r.good) },
+      { text:'Reach 3 MeV within 3 m, keeping 80%', test:r => r.W > 2.99 && r.good >= 0.8 && r.len <= 3, live:r => nf(r.len, 2) + ' m, ' + pc(r.good),
+        note:'Short and strong. Every meter of a real RFQ is precisely machined copper, so length costs money. Designers trade it against lost beam, just as you did.' } ],
+    win:'First gather, then push. The RFQ was proposed by Kapchinsky and Teplyakov in the Soviet Union around 1970. A few meters of copper could replace a high-voltage machine the size of a house, and today RFQs start the beam at many of the world\u2019s big accelerators.' },
+  { id:1, name:'Push and pull', N:8, tools:['F','D'],
+    brief:'Behind the RFQ, a drift tube linac brings the protons to 10 MeV. Ion source, RFQ and linac together are your injector. At this energy, quads beat solenoids. Combine F and D quads to focus in both directions.',
+    goals:[
+      { text:'Get 90% of the beam to the target', test:r => r.tr >= 0.90, live:r => pc(r.tr) },
+      { text:'Get 97% to the target', test:r => r.tr >= 0.97, live:r => pc(r.tr) },
+      { text:'Get 90% using 6 magnets or fewer', test:r => r.tr >= 0.90 && r.mags <= 6, live:r => T('{n} magnets', { n:r.mags }) } ],
     win:'That alternating pattern has a name: a FODO lattice (focus, gap, defocus, gap). Alternating-gradient focusing was worked out in 1952, and it holds the beam together in nearly every large accelerator built since, including the LHC.' },
   { id:2, name:'Faster', N:10, tools:['F','D','R'],
     brief:'Now speed it up. RF cavities push the protons to higher energy, but every slot a cavity takes is one less magnet.',
     goals:[
-      { text:'Reach 25 MeV with 90% delivered', test:r => r.T >= 25 && r.tr >= 0.90, live:r => r.T + ' MeV, ' + pct(r.tr) + '%' },
-      { text:'Reach 25 MeV with 97% delivered', test:r => r.T >= 25 && r.tr >= 0.97, live:r => pct(r.tr) + '%' },
+      { text:'Reach 25 MeV with 90% delivered', test:r => r.T >= 25 && r.tr >= 0.90, live:r => r.T + ' MeV, ' + pc(r.tr) },
+      { text:'Reach 25 MeV with 97% delivered', test:r => r.T >= 25 && r.tr >= 0.97, live:r => pc(r.tr) },
       { text:'Reach 30 MeV with 90% delivered', test:r => r.T >= 30 && r.tr >= 0.90, live:r => r.T + ' MeV' } ],
     win:'As the protons speed up they get stiffer, so each magnet bends them a little less. At the same time every push shrinks the beam slightly. Accelerator designers juggle both effects in every machine.' },
   { id:4, name:'Around the corner', N:10, tools:['F','D','R'], fixed:{ 4:'B', 5:'B' }, bend:true,
     dial:{ label:'Dipole field', min:0, max:1, step:0.002, unit:'T', digits:3, def:0 },
     brief:'The target is around a corner. The purple dipole magnet can turn the beam, but only with the right field. Set the dial, then keep the beam focused through the turn.',
     goals:[
-      { text:'Turn the beam 90° with 90% delivered', test:r => r.tr >= 0.90, live:r => r.turn.toFixed(1) + '°, ' + pct(r.tr) + '%' },
-      { text:'Get 97% around the corner', test:r => r.tr >= 0.97, live:r => pct(r.tr) + '%',
+      { text:'Turn the beam 90° with 90% delivered', test:r => r.tr >= 0.90, live:r => nf(r.turn, 1) + '°, ' + pc(r.tr) },
+      { text:'Get 97% around the corner', test:r => r.tr >= 0.97, live:r => pc(r.tr),
         tip:'An accelerated beam is a smaller beam.' },
-      { text:'Turn a 20 MeV beam with 90% delivered', test:r => r.Tb >= 20 && r.tr >= 0.90, live:r => r.Tb + ' MeV at the corner',
+      { text:'Turn a 20 MeV beam with 90% delivered', test:r => r.Tb >= 20 && r.tr >= 0.90, live:r => T('{n} MeV at the corner', { n:r.Tb }),
         tip:'Faster protons are stiffer, so the dipole will need more field.' } ],
     win:'The field you needed depends on the beam\u2019s momentum, its magnetic rigidity. Faster protons are stiffer and take more field to turn, which is why the LHC needs superconducting dipoles of about 8 tesla to steer its 6.8 TeV protons.' },
   { id:5, name:'Spin cycle', kind:'cyclo', N:6, tools:[],
     dial:{ label:'RF frequency', min:14, max:16.5, step:0.001, unit:'MHz', digits:3, def:15.9 },
-    brief:'A cyclotron bends protons into circles and pushes them each time they cross the gap between two D-shaped electrodes. Every push sends them a little wider, so they spiral out. Tune the radio frequency to match their laps, then shape the magnet to keep them in step all the way to the edge.',
+    brief:'A cyclotron bends protons into circles and pushes them each time they cross the gap between two D-shaped electrodes, so they spiral out. Match the radio frequency to their laps, then shape the magnet to keep them in step to the edge.',
     goals:[
       { text:'Get 90% of the beam to 10 MeV', test:r => r.E90 >= 10, live:r => Math.floor(r.E90) + ' MeV' },
-      { text:'Get 90% of the beam out at the edge', test:r => r.ext >= 0.9, live:r => pct(r.ext) + '% out',
+      { text:'Get 90% of the beam out at the edge', test:r => r.ext >= 0.9, live:r => T('{p} out', { p:pc(r.ext) }),
         note:'Out at the edge, past the limit that stopped the first cyclotrons. Raising the field toward the edge keeps every lap taking the same time even as the protons get heavier, and the hills and valleys, an idea Llewellyn Thomas published in 1938, keep the beam from drifting into the poles. Cyclotrons built this way make medical isotopes and treat cancer with proton beams.' },
-      { text:'Get 90% out, all within 20\u00b0 of the crest', test:r => r.crest >= 0.9, live:r => pct(r.crest) + '% on the crest',
+      { text:'Get 90% out, all within 20\u00b0 of the crest', test:r => r.crest >= 0.9, live:r => T('{p} on the crest', { p:pc(r.crest) }),
         tip:'The green band on the timing plot is the crest of the wave.',
         note:'Riding the crest. With the field shaped just right, every proton gets nearly the full push on every lap. Real cyclotrons are shimmed to a few parts in ten thousand to get there.' } ],
     win:'That is resonance. A slow proton takes the same time for every lap, big or small, so one steady radio frequency can push it every time it crosses the gap. Ernest Lawrence built the first cyclotron on this idea in 1931, and it was small enough to hold in one hand.' },
   { id:3, name:'Workshop', N:12, tools:['F','D','R'], current:true, sandbox:true,
-    brief:'Twelve slots, every part, and a beam current dial. Build whatever you like, then chase the stars.',
+    brief:'Twelve slots, every beamline part, and a beam current dial. More current means more protons, and they repel each other. Build whatever you like, then chase the stars.',
     goals:[
-      { text:'Reach 40 MeV with 90% delivered', test:r => r.T >= 40 && r.tr >= 0.90, live:r => r.T + ' MeV, ' + pct(r.tr) + '%' },
-      { text:'At full current, reach 25 MeV with 78% delivered', test:r => r.cur >= 0.995 && r.T >= 25 && r.tr >= 0.78, live:r => r.cur >= 0.995 ? r.T + ' MeV, ' + pct(r.tr) + '%' : 'current ' + pct(r.cur) + '%' },
-      { text:'Reach 50 MeV with 90% delivered', test:r => r.T >= 50 && r.tr >= 0.90, live:r => r.T + ' MeV, ' + pct(r.tr) + '%' } ],
+      { text:'Reach 40 MeV with 90% delivered', test:r => r.T >= 40 && r.tr >= 0.90, live:r => r.T + ' MeV, ' + pc(r.tr) },
+      { text:'At full current, reach 25 MeV with 78% delivered', test:r => r.cur >= 0.995 && r.T >= 25 && r.tr >= 0.78, live:r => r.cur >= 0.995 ? r.T + ' MeV, ' + pc(r.tr) : T('current {p}', { p:pc(r.cur) }) },
+      { text:'Reach 50 MeV with 90% delivered', test:r => r.T >= 50 && r.tr >= 0.90, live:r => r.T + ' MeV, ' + pc(r.tr) } ],
     win:'' }
 ];
 const STAR = (on, color) => `<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1.6l2.5 5.4 5.9.7-4.4 4 1.2 5.8L10 14.6l-5.2 2.9 1.2-5.8-4.4-4 5.9-.7z" fill="${on ? color : 'none'}" stroke="${color}" stroke-width="1.4" stroke-linejoin="round"/></svg>`;
 const ICON = {
+  S:`<svg viewBox="0 0 34 26"><path d="M2 13h30" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M8 3v20M13 3v20M18 3v20M23 3v20M28 3v20" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>`,
   F:`<svg viewBox="0 0 34 26"><rect x="10" y="1" width="14" height="7" rx="2" fill="currentColor"/><rect x="10" y="18" width="14" height="7" rx="2" fill="currentColor"/><path d="M17 10.5l-3 -2.2h6zM17 15.5l-3 2.2h6z" fill="currentColor" opacity=".7"/><path d="M2 13h30" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg>`,
   D:`<svg viewBox="0 0 34 26"><rect x="10" y="1" width="14" height="7" rx="2" fill="currentColor"/><rect x="10" y="18" width="14" height="7" rx="2" fill="currentColor"/><path d="M17 8.8l-3 2.2h6zM17 17.2l-3 -2.2h6z" fill="currentColor" opacity=".7"/><path d="M2 13h30" stroke="currentColor" stroke-width="1.2" opacity=".5"/></svg>`,
   R:`<svg viewBox="0 0 34 26"><rect x="8" y="2" width="18" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2 13h30" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M14 13h6M18 10.5l2.5 2.5-2.5 2.5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
   X:`<svg viewBox="0 0 34 26"><path d="M11 6l12 14M23 6L11 20" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`
 };
 
+// ---------- sound: everything is synthesized, no audio files ----------
+const SND = (() => {
+  let ac = null, on = false, music = false, bus = {}, hum = null, noise = null, nextNote = 0, step = 0, timer = 0;
+  let lastInput = 0, lastLoss = 0, lastDial = 0, beamState = { e:10, tr:0 };
+  const hz = m => 440 * Math.pow(2, (m - 69) / 12), now = () => ac.currentTime;
+  const SCALE = [0, 2, 4, 7, 9]; // D major pentatonic: hum, clicks and melody share one key
+  const deg = i => { i = Math.max(0, Math.min(14, i)); return 38 + 12 * Math.floor(i / 5) + SCALE[i % 5]; };
+  function init() {
+    if (ac) return;
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ac = new AC();
+    const lim = ac.createDynamicsCompressor(); lim.threshold.value = -14; lim.ratio.value = 6; lim.connect(ac.destination);
+    bus.out = lim;
+    const g = (v, to) => { const n = ac.createGain(); n.gain.value = v; n.connect(to); return n; };
+    bus.fx = g(0, lim); bus.beam = g(1, bus.fx); bus.music = g(0, lim);
+    // soft echo for the melody and the chimes
+    const d = ac.createDelay(1), fb = g(0.32, d), lp = ac.createBiquadFilter(); d.delayTime.value = 0.42; lp.type = 'lowpass'; lp.frequency.value = 1800;
+    d.connect(lp); lp.connect(fb); bus.echoM = g(0.3, d); lp.connect(bus.music);
+    noise = ac.createBuffer(1, ac.sampleRate * 0.05, ac.sampleRate);
+    const a = noise.getChannelData(0); for (let i = 0; i < a.length; i++) a[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ac.sampleRate * 0.0035));
+    // beam hum: root, fifth and octave through a low-pass filter
+    const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 500; const hg = g(0, bus.beam); f.connect(hg);
+    hum = { f, g: hg, o: [[1, 0.5, 'triangle'], [1.003, 0.35, 'triangle'], [1.5, 0.22, 'sine'], [2, 0.28, 'triangle']].map(([m, v, type]) => {
+      const o = ac.createOscillator(); o.type = type; o.connect(g(v, f)); o.start(); return { o, m }; }) };
+    setBeam(true);
+  }
+  function setBeam(jump) {
+    if (!ac) return;
+    const { e, tr } = beamState, i = e < 1 ? 0 : 1 + Math.round(e / 5), f0 = hz(deg(i)), t = now(), tc = jump ? 0.01 : 0.18; // one scale step per 5 MeV
+    for (const { o, m } of hum.o) o.frequency.setTargetAtTime(f0 * m, t, tc);
+    hum.f.frequency.setTargetAtTime(300 + 900 * tr, t, 0.2);
+    hum.g.gain.setTargetAtTime((0.016 + 0.064 * tr) * (music ? 0.55 : 1), t, 0.2);
+  }
+  function tone(m, t, len, vol, to, type = 'sine', att = 0.004) {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = hz(m);
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + att); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+    o.connect(g); g.connect(to); o.start(t); o.stop(t + len + 0.02); return g;
+  }
+  function click(vol, freq, to) {
+    const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; b.type = 'bandpass'; b.frequency.value = freq; b.Q.value = 1.1; g.gain.value = vol;
+    s.connect(b); b.connect(g); g.connect(to); s.start();
+  }
+  const live = () => on && ac && ac.state === 'running';
+  // ----- background melody, 16 bars in eighth notes; 0 is a rest -----
+  const CH = [[50, 57, 62, 66], [47, 54, 59, 62], [43, 50, 59, 62], [45, 52, 57, 61], [50, 57, 62, 66], [42, 49, 57, 61], [43, 50, 59, 62], [45, 52, 57, 64]];
+  const A = [[74,0,0,78,0,81,0,0],[78,0,0,74,0,73,71,0],[71,0,74,0,79,0,78,0],[76,0,0,0,73,0,69,0],[74,0,0,78,0,81,0,0],[85,0,81,0,78,0,0,0],[83,0,79,0,74,0,76,0],[74,0,0,0,0,0,0,0]];
+  const B = [[0,0,66,0,69,0,74,0],[73,0,0,0,71,0,0,0],[0,0,67,0,71,0,74,0],[76,0,0,0,0,0,0,0],[78,0,76,0,74,0,69,0],[73,0,0,0,69,0,0,0],[71,0,74,0,71,0,67,0],[69,0,0,0,0,0,0,0]];
+  const EIGHTH = 0.36;
+  function schedule() {
+    if (!music || !ac || ac.state !== 'running') return;
+    if (nextNote <= now() + 0.02) nextNote = now() + 0.1;
+    while (nextNote < now() + 1.3) { // looks ahead far enough for throttled timers
+      const bar = Math.floor(step / 8) % 32, k = step % 8, c = CH[bar % 8], part = Math.floor(bar / 8), t = Math.max(now(), nextNote + (Math.random() - 0.5) * 0.012);
+      if (k === 0) { tone(c[0], t, 2.6, 0.13, bus.music, 'triangle', 0.03); for (const m of c.slice(1)) tone(m, t, 2.9, 0.028, bus.music, 'sine', 0.7); }
+      if (k % 2 === 1) tone(c[1 + ((k >> 1) + bar) % 3] + 12, t, 0.7, 0.026, bus.music);
+      const n = part === 3 ? (k === 0 && bar % 2 === 0 ? A[bar % 8][0] : 0) : (part === 1 ? B : A)[bar % 8][k]; // fourth part breathes
+      if (n) { const v = 0.085 + Math.random() * 0.02, g = tone(n, t, 1.5, v, bus.music); g.connect(bus.echoM); tone(n + 12, t, 0.5, v * 0.22, bus.music); }
+      nextNote += EIGHTH; step++;
+    }
+  }
+  function apply() {
+    if (!ac) return; const t = now();
+    bus.fx.gain.setTargetAtTime(on ? 0.9 : 0, t, 0.05); bus.music.gain.setTargetAtTime(music ? 1.05 : 0, t, music ? 0.3 : 0.12);
+    clearInterval(timer); timer = 0; if (music) { nextNote = 0; schedule(); timer = setInterval(schedule, 200); }
+    setBeam(false);
+  }
+  function wake() { // must run inside a tap or key press the first time
+    lastInput = performance.now(); if (!on && !music) return;
+    const first = !ac; init(); if (!ac) return;
+    bus.beam.gain.setTargetAtTime(1, now(), 0.25);
+    if (ac.state !== 'running' && !document.hidden) ac.resume().then(apply, () => {}); else if (first) apply();
+  }
+  setInterval(() => { if (live() && performance.now() - lastInput > 20000) bus.beam.gain.setTargetAtTime(0, now(), 1.5); }, 1000);
+  document.addEventListener('visibilitychange', () => { if (!ac) return; if (document.hidden) ac.suspend(); else if (on || music) ac.resume().then(apply, () => {}); });
+  return {
+    wake,
+    restore(s, m) { on = s; music = m; },
+    get on() { return on; }, get music() { return music; }, get ctx() { return ac; }, get out() { return bus.out; },
+    setOn(v) { on = v; wake(); apply(); if (v && ac) setTimeout(() => { if (live()) { tone(74, now(), 0.4, 0.12, bus.fx); tone(81, now() + 0.09, 0.6, 0.1, bus.fx); } }, 60); },
+    setMusic(v) { music = v; step = 0; wake(); apply(); },
+    beam(e, tr) { beamState = { e, tr }; setBeam(false); },
+    loss() { if (!live()) return; const t = performance.now(); if (t - lastLoss < 28) return; lastLoss = t; click(0.16 + Math.random() * 0.16, 1700 + Math.random() * 1900, bus.beam); },
+    pulse(str, ph) { if (live()) tone(62 - Math.min(7, Math.abs(ph) / 12), now(), 0.09, 0.05 * str, bus.beam, 'triangle', 0.002); },
+    place(t) { if (!live()) return; click(0.3, 900, bus.fx); tone({ S:69, F:74, D:71, R:78 }[t] || 57, now(), t === '-' ? 0.12 : 0.24, 0.13, bus.fx, 'triangle'); },
+    dial(x) { if (!live()) return; const t = performance.now(); if (t - lastDial < 45) return; lastDial = t; click(0.1, 1200 + 1800 * x, bus.fx); },
+    star(big) { if (!live()) return; const t = now() + 0.05; [74, 78, 81].forEach((m, i) => { tone(m, t + i * 0.11, 0.9, 0.15, bus.fx); tone(m + 12, t + i * 0.11, 0.4, 0.05, bus.fx); });
+      if (big) [62, 69, 74, 78, 86].forEach((m, i) => tone(m, t + 0.36 + i * 0.02, 2.2, 0.085, bus.fx, 'triangle', 0.02)); }
+  };
+})();
+
 // ---------- state ----------
 const STORE = 'beamline-v1';
-let save = { stars:{}, builds:{}, level:1, current:0, field:{}, shims:{}, hills:{} };
+let save = { stars:{}, builds:{}, level:6, current:0, field:{}, shims:{}, hills:{} };
 try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && s.stars) save = Object.assign(save, s); } catch (e) {}
 for (const k of ['field', 'shims', 'hills']) if (!save[k] || typeof save[k] !== 'object') save[k] = {};
 const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(save)); } catch (e) {} };
 
 let level, cfg, sim, res, tool = 'F', current = 0, field = 0, showEnv = true;
-let hintSlots = [], cursor = -1, hover = -1, pulses = [];
+let hintOpen = false, hintSlots = [], cursor = -1, hover = -1, pulses = [];
 const live = [], sparks = [];
 const $ = id => document.getElementById(id);
 const stage = $('stage'), cvB = $('cvBase'), cvT = $('cvTop');
 const bctx = cvB.getContext('2d'), tctx = cvT.getContext('2d');
 const cache = document.createElement('canvas'), cctx = cache.getContext('2d');
-let W = 0, H = 0, dpr = 1, geo = null, sprites = [];
+let availH = 430, snugH = 430, W = 0, H = 0, dpr = 1, geo = null, sprites = [];
 const levelNum = l => LEVELS.indexOf(l) + 1;
 const isFixed = k => !!(level.fixed && level.fixed[k]);
 
@@ -546,39 +925,69 @@ function css(name) { return getComputedStyle(document.documentElement).getProper
 function stars(id) { return save.stars[id] || [false, false, false]; }
 function renderNav() {
   $('levels').innerHTML = LEVELS.map(l => {
-    const st = stars(l.id);
-    return `<button data-l="${l.id}" aria-current="${level && level.id === l.id}"><span class="n">${levelNum(l)}</span>${l.name}<span class="mini" aria-label="${st.filter(Boolean).length} of 3 stars">${st.map(s => STAR(s, css('rf'))).join('')}</span></button>`;
+    const st = stars(l.id), n = st.filter(Boolean).length;
+    return `<button data-l="${l.id}" aria-label="${levelNum(l)}: ${T(l.name)}, ${T('{n} of 3 stars', { n })}" aria-current="${level && level.id === l.id}"><span class="n">${levelNum(l)}</span><span class="nm">${T(l.name)}</span><span class="mini">${st.map(s => STAR(s, css('rf'))).join('')}</span></button>`;
   }).join('');
   $('levels').querySelectorAll('button').forEach(b => b.onclick = () => setLevel(+b.dataset.l));
 }
 function renderTools() {
-  $('tools').innerHTML = ['F', 'D', 'R', 'X'].map(k => {
-    const ok = k === 'X' || level.tools.includes(k);
+  $('tools').innerHTML = [...level.tools, 'X'].map(k => {
     const col = k === 'X' ? 'var(--muted)' : `var(--${TOOLS[k].color})`;
-    return `<button class="tool" data-t="${k}" style="--tc:${col}" aria-pressed="${tool === k}" ${ok ? '' : 'disabled'}>
-      <span style="color:${col}">${ICON[k]}</span>${TOOLS[k].name}${ok ? '' : '<span class="lock">Unlocks in level 2</span>'}</button>`;
+    return `<button class="tool" data-t="${k}" style="--tc:${col}" aria-pressed="${tool === k}"><span style="color:${col}">${ICON[k]}</span>${T(TOOLS[k].name)}</button>`;
   }).join('');
-  $('tools').querySelectorAll('.tool').forEach(b => b.onclick = () => { tool = b.dataset.t; renderTools(); });
-  $('toolDesc').textContent = TOOLS[tool].desc;
+  $('tools').querySelectorAll('.tool').forEach(b => b.onclick = () => { tool = b.dataset.t; renderTools(); drawStatic(); });
+  $('toolDesc').textContent = isRfq() ? T('Drag the round handles to set how hard each part of the RFQ pushes.') : isCyc() ? T('Drag the round handles on the shim plot to make the magnetic field stronger at that radius.') : T(TOOLS[tool].desc);
+}
+function renderHint() {
+  const h = makeHint(); if (!hintOpen) hintSlots = [];
+  $('hint').innerHTML = h; $('hint').hidden = !hintOpen;
+  $('hintBtn').textContent = T(hintOpen ? 'Hide hint' : 'Show hint'); $('hintBtn').setAttribute('aria-expanded', String(hintOpen));
+}
+// every label that depends on the level or the language, but not on the beam
+function renderTexts() {
+  const cyc = isCyc(), dl = level.dial;
+  if (dl) {
+    $('dialLbl').textContent = T(dl.label);
+    $('bMinus').setAttribute('aria-label', T('Lower') + ': ' + T(dl.label)); $('bPlus').setAttribute('aria-label', T('Raise') + ': ' + T(dl.label));
+  }
+  $('clear').textContent = T(isRfq() ? 'Start over' : cyc ? 'Remove all shims' : 'Clear the line');
+  $('envL').textContent = T(cyc ? 'Show orbit history' : 'Show beam outline');
+  cvT.setAttribute('aria-label', isRfq() ? T('RFQ. Use left and right arrows to choose a handle, and up and down arrows to raise or lower it.') : cyc ? T('Cyclotron. Use left and right arrows to choose a shim, and up and down arrows to raise or lower it.')
+    : T('Beamline. Use left and right arrows to choose a slot, Enter to place the selected part, Delete to empty it.'));
+  $('lvTitle').textContent = `Level ${levelNum(level)}: ${T(level.name)}`;
+  $('lvBrief').textContent = T(level.brief);
+  curLabel(); renderNav(); renderTools();
+}
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i]').forEach(e => { e.textContent = T(e.dataset.i); });
+  document.querySelectorAll('[data-al]').forEach(e => e.setAttribute('aria-label', T(e.dataset.al)));
+  const ks = Object.keys(LANGS), nx = ks[(ks.indexOf(lang) + 1) % ks.length], b = $('lang');
+  b.textContent = LANGS[nx].name; b.lang = nx;
+  $('feedback').href = FEEDBACK_URL;
+  renderAudio();
 }
 function renderGoals() {
   const st = stars(level.id);
   $('goals').innerHTML = level.goals.map((g, i) => {
     const met = g.test(res);
-    return `<li class="${met ? 'met' : ''}">${STAR(st[i], css('rf'))}<span>${g.text}</span><span class="live">${met ? 'Done' : g.live(res)}</span></li>`;
+    return `<li class="${met ? 'met' : ''}">${STAR(st[i], css('rf'))}<span>${T(g.text)}</span><span class="live">${met ? T('Done') : g.live(res)}</span></li>`;
   }).join('');
+  const n = level.goals.findIndex((g, i) => !st[i]);
+  $('next').innerHTML = STAR(n < 0, css('rf')) + '<span>' + (n < 0 ? T('All three stars earned') : `${T('Next star')}: <b>${T(level.goals[n].text)}</b>`) + '</span>';
 }
 
 // ---------- level + sim ----------
-function setLevel(id) {
+const phone = () => matchMedia('(max-width:640px)').matches, stageTop = () => stage.getBoundingClientRect().top + scrollY;
+function setLevel(id, moved = true) {
   level = LEVELS.find(l => l.id === id) || LEVELS[0];
-  const cyc = isCyc(), b = save.builds[level.id];
-  if (cyc) cfg = [];
+  const cyc = isCyc(), rfq = isRfq(), b = save.builds[level.id];
+  if (cyc || rfq) cfg = [];
   else {
     cfg = (b && b.length === level.N) ? b.split('') : Array(level.N).fill('-');
     for (let k = 0; k < level.N; k++) { if (isFixed(k)) cfg[k] = level.fixed[k]; else if (cfg[k] === 'B') cfg[k] = '-'; }
   }
-  if (tool !== 'X' && !level.tools.includes(tool)) tool = 'F';
+  if (tool !== 'X' && !level.tools.includes(tool)) tool = level.tools[0] || 'F';
   current = level.current ? (save.current || 0) : 0;
   $('current').value = Math.round(current * 100); curLabel();
   $('currentBox').classList.toggle('show', !!level.current);
@@ -587,96 +996,125 @@ function setLevel(id) {
     const sv = save.field[level.id];
     field = typeof sv === 'number' && sv >= dl.min && sv <= dl.max ? sv : dl.def;
     const inp = $('bField'); inp.min = dl.min; inp.max = dl.max; inp.step = dl.step; inp.value = field;
-    $('dialLbl').textContent = dl.label;
-    $('bMinus').setAttribute('aria-label', `Lower the ${dl.label.toLowerCase()} a little`);
-    $('bPlus').setAttribute('aria-label', `Raise the ${dl.label.toLowerCase()} a little`);
   } else field = 0;
   $('dial').classList.toggle('show', !!dl);
-  if (cyc) {
+  if (cyc || rfq) {
     const sv = save.shims[level.id];
-    shims = Array.isArray(sv) && sv.length === CYC.rS.length ? sv.map(v => Math.max(0, Math.min(SHIM_MAX, +v || 0))) : CYC.rS.map(() => 0);
+    shims = Array.isArray(sv) && sv.length === knobX().length ? sv.map(v => Math.max(0, Math.min(knobMax(), +v || 0))) : knobX().map(knobDef);
     hills = !!save.hills[level.id]; renderPole(); dragJ = -1; rfClock = 0; nextSpawn = 0;
   }
-  $('poleBox').hidden = !cyc; $('tools').hidden = cyc;
-  $('clear').textContent = cyc ? 'Remove all shims' : 'Clear the line';
-  $('envL').textContent = cyc ? 'Show orbit history' : 'Show beam outline';
-  cvT.setAttribute('aria-label', cyc ? 'Cyclotron. Use left and right arrows to choose a shim, and up and down arrows to raise or lower it.'
-    : 'Beamline. Use left and right arrows to choose a slot, Enter to place the selected part, Delete to empty it.');
+  $('poleBox').hidden = !cyc; $('tools').hidden = cyc || rfq; $('envT').parentNode.hidden = rfq;
   save.level = level.id; persist();
-  $('lvTitle').textContent = `Level ${levelNum(level)}: ${level.name}`;
-  $('lvBrief').textContent = level.brief;
   $('banner').classList.remove('show');
   live.length = 0; sparks.length = 0; pulses.length = 0; cursor = -1; hover = -1;
-  renderNav(); renderTools();
-  if (cyc) $('toolDesc').textContent = 'Drag the round handles on the shim plot to make the magnetic field stronger at that radius.';
-  layout(); recompute(true);
-  if (cyc) prefillCyclo();
+  hintOpen = false; renderHintClosed(); renderTexts();
+  document.querySelector('.mission').classList.toggle('open', !stars(level.id).some(Boolean));
+  sim = null; // never draw the old level's beam in the new layout
+  layout(); recompute(true); layout(); // again, now that the readouts have their final height
+  if (moved && phone()) scrollTo(0, stageTop() + $('dock').offsetHeight + H > document.documentElement.clientHeight ? stageTop() - 4 : 0);
+  if (cyc) prefillCyclo(); if (rfq) prefillRfq();
   tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.clearRect(0, 0, cvT.width, cvT.height);
 }
 function recompute(silent) {
-  const dl = level.dial;
-  if (dl) $('bVal').textContent = field.toFixed(dl.digits) + ' ' + dl.unit;
+  const dl = level.dial, put = (id, t, c) => { $(id).textContent = t; $(id).className = c || ''; };
+  if (dl) $('bVal').textContent = nf(field, dl.digits) + ' ' + dl.unit;
   if (isCyc()) {
     sim = PHYS.cyclotron(cycConfig(), NCYC, 11);
     res = cycStats();
     for (const p of live) { p.n = 0; p.g = null; }
-    const d = $('rDel'); d.textContent = Math.floor(res.E90) + ' MeV'; d.className = res.E90 >= 10 ? 'ok' : (res.E90 < 5 ? 'bad' : '');
-    $('rDelL').textContent = 'reached by 90% of the beam';
-    const e = $('rE'); e.textContent = pct(res.ext) + '%'; e.className = res.ext >= 0.9 ? 'ok' : '';
-    $('rEL').textContent = 'of the beam out at the edge';
-    const v3 = $('rV'); v3.textContent = (PHYS.betaOf(res.E90) * 100).toFixed(1) + '%'; v3.className = ''; $('rVl').textContent = 'of light speed';
-    $('bNote').textContent = `The dees flip ${field.toFixed(2)} million times a second. Protons near the center go around ${(PHYS.FMHZ * CYC.Bc).toFixed(2)} million times a second.`;
+    put('rDel', Math.floor(res.E90) + ' MeV', res.E90 >= 10 ? 'ok' : res.E90 < 5 ? 'bad' : ''); $('rDelL').textContent = T('reached by 90% of the beam');
+    put('rE', pc(res.ext), res.ext >= 0.9 ? 'ok' : ''); $('rEL').textContent = T('of the beam out at the edge');
+    put('rV', pc(PHYS.betaOf(res.E90), 1)); $('rVl').textContent = T('of light speed');
+    $('bNote').textContent = T('The dees flip {a} million times a second. Protons near the center go around {b} million times a second.', { a:nf(field, 2), b:nf(PHYS.FMHZ * CYC.Bc, 2) });
     finishRecompute(silent); return;
   }
-  $('rDelL').textContent = 'of the beam reaches the target'; $('rEL').textContent = 'proton energy'; $('rE').className = '';
-  sim = PHYS.simulate(cfg.join(''), { ...BEAM, K0: level.current ? current * K0MAX : 0, B: field }, NPART, 7);
-  res = { tr: sim.transmission, T: Math.round(sim.T), mags: cfg.filter(c => c === 'F' || c === 'D').length,
-          rf: cfg.filter(c => c === 'R').length, cur: current,
-          turn: sim.bend ? sim.bend.turn : 0, Tb: sim.bend ? Math.round(sim.bend.Tbend) : 0 };
-  const d = $('rDel'); d.textContent = pct(res.tr) + '%'; d.className = res.tr >= 0.9 ? 'ok' : (res.tr < 0.5 ? 'bad' : '');
-  $('rE').textContent = res.T + ' MeV';
-  const v3 = $('rV');
-  if (level.bend) {
-    v3.textContent = res.turn.toFixed(1) + '\u00b0'; $('rVl').textContent = 'turn at the corner';
-    v3.className = Math.abs(res.turn - 90) <= 1 ? 'ok' : (Math.abs(res.turn - 90) > 4 ? 'bad' : '');
-    $('bNote').textContent = res.Tb > BEAM.T0
-      ? `Your beam reaches the corner at ${res.Tb} MeV. Aim for a 90\u00b0 turn.`
-      : 'Aim for a 90\u00b0 turn. Slide to set the field, then fine-tune with the buttons.';
-  } else {
-    v3.textContent = (PHYS.betaOf(sim.T) * 100).toFixed(1) + '%'; $('rVl').textContent = 'of light speed'; v3.className = '';
+  if (isRfq()) {
+    sim = PHYS.rfq({ ...RFQ, push:shims.slice(), kV:field }, NRFQ, 5); res = rfqStats();
+    for (const p of live) p.k = Math.min(p.k, sim.end[p.i]);
+    put('rDel', pc(res.good), res.good >= 0.6 ? 'ok' : res.good < 0.35 ? 'bad' : ''); $('rDelL').textContent = T('of the beam is accelerated');
+    put('rE', res.W < 1 ? Math.round(res.W * 1000) + ' keV' : nf(res.W, 1) + ' MeV', res.W > 2.99 ? 'ok' : 'bad'); $('rEL').textContent = T('energy at the end');
+    put('rV', nf(res.len, 2) + ' m'); $('rVl').textContent = T('RFQ length');
+    $('bNote').textContent = T('More voltage focuses and pushes harder. Above {n} kV the vanes spark.', { n:RFQ.kVmax });
+    finishRecompute(silent); return;
   }
+  sim = PHYS.simulate(cfg.join(''), { ...BEAM, ...(level.beam || {}), K0: level.current ? current * K0MAX : 0, B: field, qB: level.qB || 0 }, NPART, 7);
+  res = { tr: sim.transmission, T: Math.round(sim.T), mags: cfg.filter(c => c === 'F' || c === 'D').length,
+          rf: cfg.filter(c => c === 'R').length, cur: current, bull: 0,
+          turn: sim.bend ? sim.bend.turn : 0, Tb: sim.bend ? Math.round(sim.bend.Tbend) : 0 };
+  if (level.bull) { let n = 0; for (let i = 0; i < sim.nPart; i++) { const o = i * sim.nS + sim.nS - 1; if (sim.lossS[i] < 0 && Math.hypot(sim.X[o], sim.Y[o]) < level.bull) n++; } res.bull = n / sim.nPart;
+    res.quad = res.mags > 0; res.band = 0;
+    if (res.quad) { // share of the arriving beam that fits between the dashed lines
+      const A = cfg.includes('F') ? sim.X : sim.Y; let m = 0, a = 0;
+      for (let i = 0; i < sim.nPart; i++) if (sim.lossS[i] < 0) { a++; if (Math.abs(A[i * sim.nS + sim.nS - 1]) < LINE) m++; }
+      res.band = a ? m / a : 0;
+    } }
+  put('rDel', pc(res.tr), res.tr >= (level.bull ? 0.85 : 0.9) ? 'ok' : res.tr < 0.5 ? 'bad' : ''); $('rDelL').textContent = T('of the beam reaches the target');
+  put('rE', sim.T < 1 ? Math.round(sim.T * 1000) + ' keV' : res.T + ' MeV'); $('rEL').textContent = T('proton energy');
+  if (level.bend) {
+    const e = Math.abs(res.turn - 90); put('rV', nf(res.turn, 1) + '\u00b0', e <= 1 ? 'ok' : e > 4 ? 'bad' : ''); $('rVl').textContent = T('turn at the corner');
+    $('bNote').textContent = res.Tb > BEAM.T0 ? T('Your beam reaches the corner at {n} MeV. Aim for a 90\u00b0 turn.', { n:res.Tb })
+      : T('Aim for a 90\u00b0 turn. Slide to set the field, then fine-tune with the buttons.');
+  } else if (level.bull) {
+    if (res.quad) { put('rV', pc(res.band), res.band >= 0.85 ? 'ok' : ''); $('rVl').textContent = T('between the lines'); }
+    else { put('rV', pc(res.bull), res.bull >= 0.75 ? 'ok' : ''); $('rVl').textContent = T('in the bullseye'); }
+    $('bNote').textContent = T('More field squeezes harder. Too much makes the beam cross over and spread again.');
+  } else { put('rV', pc(PHYS.betaOf(sim.T), 1)); $('rVl').textContent = T('of light speed'); }
   finishRecompute(silent);
 }
+function renderHintClosed() { $('hint').hidden = true; }
 function finishRecompute(silent) {
   const st = stars(level.id).slice(), fresh = [];
   level.goals.forEach((g, i) => { if (!st[i] && g.test(res)) { st[i] = true; fresh.push(i); } });
   if (fresh.length) { save.stars[level.id] = st; persist(); renderNav(); }
+  if (isCyc()) SND.beam(res.E90, Math.min(1, 0.25 + 0.75 * res.ext)); else if (isRfq()) SND.beam(res.W * 5, res.good); else SND.beam(sim.T, res.tr);
   renderGoals();
-  $('hint').innerHTML = makeHint();
+  renderHint();
   drawStatic();
   if (fresh.length && !silent) celebrate(fresh);
 }
 function celebrate(fresh) {
   const passedNow = fresh.includes(0) && !level.sandbox;
   const st = stars(level.id);
-  $('bTitle').innerHTML = (passedNow ? 'Level complete ' : fresh.length > 1 ? 'New stars ' : 'New star ') +
+  SND.star(passedNow);
+  $('bTitle').innerHTML = T(passedNow ? 'Level complete' : fresh.length > 1 ? 'New stars' : 'New star') + ' ' +
     `<span class="mini" style="display:inline-flex;gap:2px">${st.map(s => STAR(s, css('rf'))).join('')}</span>`;
   const notes = fresh.map(i => level.goals[i].note).filter(Boolean);
-  $('bText').textContent = passedNow && level.win ? level.win : notes.length ? notes[notes.length - 1] : fresh.map(i => level.goals[i].text).join('. ') + '.';
+  $('bText').textContent = passedNow && level.win ? T(level.win) : notes.length ? T(notes[notes.length - 1]) : fresh.map(i => T(level.goals[i].text)).join('. ') + '.';
   const next = LEVELS[LEVELS.indexOf(level) + 1];
   $('bNext').style.display = next ? '' : 'none';
-  if (next) $('bNext').textContent = next.sandbox ? 'Open the workshop' : 'Next level';
+  if (next) $('bNext').textContent = T(next.sandbox ? 'Open the workshop' : 'Next level');
   const b = $('banner'); b.classList.remove('show'); void b.offsetWidth; b.classList.add('show');
   if (!reduceMotion) burst();
 }
 
 // ---------- hints ----------
-function slotList(a) { return a.length === 1 ? `slot ${a[0] + 1}` : `slots ${a[0] + 1} to ${a[a.length - 1] + 1}`; }
-const lc = t => t.charAt(0).toLowerCase() + t.slice(1);
+function lensHint(st) {
+  const k = cfg.findIndex(c => c !== '-'), g = level.goals, el = cfg[k], quad = el === 'F' || el === 'D';
+  if (k < 0) return T('<b>One tap to start.</b> Tap a dashed slot on the pipe to place your magnet there.');
+  if (g.every((_, i) => st[i])) return T('<b>All three stars.</b> Try the next level, or see if you can find a different pattern that also works.');
+  const n = g.findIndex((x, i) => !st[i] && !x.test(res));
+  const quadText = el === 'F' ? T('<b>One F quad.</b> It squeezes the beam sideways (seen from above) but stretches it up and down (seen from the side). It can focus only one of them.')
+    : T('<b>One D quad.</b> It squeezes the beam up and down (seen from the side) but stretches it sideways (seen from above). It can focus only one of them.');
+  // compare the lens with the strength that images the source onto the target: 1/f = 1/d1 + 1/d2
+  const br = PHYS.pOf(level.beam.T0) / 299.792458, q = quad ? field / level.qB / BEAM.f0 : field * field * 0.5 / (4 * br * br), ratio = q / (1 / (k + 0.5) + 1 / (level.N - k));
+  const done = quad ? quadText + '<br>' : n > 0 ? T('<b>Goal reached.</b> Next star: {g}.', { g:lc(T(g[n].text)) }) + ' ' + T(g[n].tip) + '<br>' : '';
+  if (quad && st[1]) return quadText + ' ' + T('For the other stars, use the solenoid.');
+  if (quad) return done + (k < 1 ? T('For a thinner line, move the quad one slot toward the target.') : ratio > 1 ? T('For a thinner line, turn the field down.') : T('For a thinner line, turn the field up.'));
+  if (n === 1) return T('<b>Goal reached.</b> Next star: {g}.', { g:lc(T(g[1].text)) }) + ' ' + T(g[1].tip);
+  if (k === 0) return done + T('<b>Too close to the source.</b> The beam is still so narrow here that the magnet barely acts on it. Move it one slot toward the target.');
+  if (k >= 3) return done + T('<b>Too late.</b> Much of the beam has already hit the wall before it gets to the magnet. Move the magnet toward the source.');
+  if (ratio > 1.15) return done + T('<b>Squeezed too hard.</b> The beam crosses over and spreads out again before the target. Turn the field down.');
+  if (ratio < 0.85) return done + T('<b>Not squeezed enough.</b> The beam is still spreading after the magnet. Turn the field up.');
+  return done || T('<b>Almost there.</b> Fine-tune the field with the + and \u2212 buttons.');
+}
+function slotList(a) { return a.length === 1 ? T('slot {a}', { a:a[0] + 1 }) : T('slots {a} to {b}', { a:a[0] + 1, b:a[a.length - 1] + 1 }); }
+const lc = t => lang === 'en' ? t.charAt(0).toLowerCase() + t.slice(1) : t;
 function makeHint() {
   if (isCyc()) return cycloHint();
+  if (isRfq()) return rfqHint();
   hintSlots = [];
   const st = stars(level.id);
+  if (level.single) return lensHint(st);
   const bend = sim.bend, b0 = bend ? bend.b0 : -1;
   // focusing elements in order; the dipole squeezes sideways, so it counts as an F
   const q = [];
@@ -686,42 +1124,42 @@ function makeHint() {
   if (bend) {
     const t = bend.turn, early = bend.Tbend > BEAM.T0;
     if (field < 0.01) { hintSlots = [bend.b0, bend.b1 - 1];
-      return '<b>The beam flies straight into the wall at the corner.</b> Turn up the dipole field until the beam turns 90\u00b0.'; }
+      return T('<b>The beam flies straight into the wall at the corner.</b> Turn up the dipole field until the beam turns 90\u00b0.'); }
     if (t < 87) { hintSlots = [bend.b0, bend.b1 - 1];
-      return early ? `<b>Not turning enough.</b> You sped the protons up before the corner, so they are stiffer now. Give the dipole more field.`
-                   : `<b>Not turning enough.</b> The beam only turns ${t.toFixed(0)}\u00b0 and hits the outer wall. Turn the field up.`; }
+      return early ? T('<b>Not turning enough.</b> You sped the protons up before the corner, so they are stiffer now. Give the dipole more field.')
+                   : T('<b>Not turning enough.</b> The beam only turns {t}\u00b0 and hits the outer wall. Turn the field up.', { t:t.toFixed(0) }); }
     if (t > 93) { hintSlots = [bend.b0, bend.b1 - 1];
-      return `<b>Too much field.</b> The beam turns ${t.toFixed(0)}\u00b0 and curls into the inner wall. Turn the field down a little.`; }
+      return T('<b>Too much field.</b> The beam turns {t}\u00b0 and curls into the inner wall. Turn the field down a little.', { t:t.toFixed(0) }); }
   }
   if (!q.filter(o => !o.dip).length && !res.rf) return bend
-    ? '<b>Good steering.</b> Now the beam needs focusing. Place quads before and after the corner.'
-    : '<b>Watch the sparks.</b> Without magnets the beam spreads out like a flashlight and hits the walls. Pick a part below, then tap a slot on the beamline to place it.';
+    ? T('<b>Good steering.</b> Now the beam needs focusing. Place quads before and after the corner.')
+    : T('<b>Watch the sparks.</b> Without magnets the beam spreads out like a flashlight and hits the walls. Pick a part, then tap a slot on the beamline to place it.');
   if (level.goals.every((g, i) => st[i])) return level.sandbox
-    ? '<b>All stars earned.</b> Try the extremes: how much energy can you reach, and what happens at full current?'
-    : '<b>All three stars.</b> Try the next level, or see if you can find a different pattern that also works.';
+    ? T('<b>All stars earned.</b> Try the extremes: how much energy can you reach, and what happens at full current?')
+    : T('<b>All three stars.</b> Try the next level, or see if you can find a different pattern that also works.');
   if (level.goals[0].test(res)) {
     const next = level.goals.findIndex((g, i) => !st[i] && !g.test(res));
-    if (next >= 0) { const g = level.goals[next]; return `<b>Goal reached.</b> Next star: ${lc(g.text)}.` + (g.tip ? ' ' + g.tip : ''); }
+    if (next >= 0) { const g = level.goals[next]; return T('<b>Goal reached.</b> Next star: {g}.', { g:lc(T(g.text)) }) + (g.tip ? ' ' + T(g.tip) : ''); }
   }
   if (bend && Math.abs(bend.turn - 90) > 1 && res.tr < 0.9)
-    return `<b>Close.</b> The beam turns ${bend.turn.toFixed(1)}\u00b0. Fine-tune the field with the + and \u2212 buttons.`;
+    return T('<b>Close.</b> The beam turns {t}\u00b0. Fine-tune the field with the + and \u2212 buttons.', { t:nf(bend.turn, 1) });
   if (level.current && current > 0.5 && res.tr < 0.8 && q.length >= 3)
-    return '<b>Heavy traffic.</b> At high current the protons push each other apart, so the beam swells between magnets. Faster protons push each other less, which is one more reason to accelerate.';
+    return T('<b>Heavy traffic.</b> At high current the protons push each other apart, so the beam swells between magnets. Faster protons push each other less, which is one more reason to accelerate.');
   if (needE && res.tr >= 0.9 && res.T < needE) {
     const k = Math.ceil((needE - res.T) / BEAM.dT);
-    return `<b>Beam is clean, now add energy.</b> You are at ${res.T} MeV. Each RF cavity adds ${BEAM.dT} MeV, so you need ${k} more.`;
+    return T('<b>Beam is clean, now add energy.</b> You are at {a} MeV. Each RF cavity adds {b} MeV, so you need {k} more.', { a:res.T, b:BEAM.dT, k });
   }
   const lx = sim.lostX, ly = sim.lostY;
-  if (!bend && hasF && !hasD && ly > lx) return '<b>Look at the side view.</b> F quads squeeze the beam sideways (top view) but stretch it up and down. Add some D quads, which do the opposite.';
-  if (hasD && !hasF && lx > ly && !bend) return '<b>Look at the top view.</b> D quads squeeze the beam up and down but stretch it sideways. Add some F quads, which do the opposite.';
+  if (!bend && hasF && !hasD && ly > lx) return T('<b>Look at the side view.</b> F quads squeeze the beam sideways (top view) but stretch it up and down. Add some D quads, which do the opposite.');
+  if (hasD && !hasF && lx > ly && !bend) return T('<b>Look at the top view.</b> D quads squeeze the beam up and down but stretch it sideways. Add some F quads, which do the opposite.');
   for (let k = 1; k < q.length; k++) if (q[k].c === q[k - 1].c) {
     const a = q[k - 1], b = q[k];
     if (a.dip || b.dip) {
       const other = a.dip ? b : a; hintSlots = [other.i];
-      return `<b>Bending magnets focus too.</b> The dipole squeezes the beam sideways, much like an F quad, so the F quad in ${slotList([other.i])} doubles up. Try a D quad next to the corner.`;
+      return T('<b>Bending magnets focus too.</b> The dipole squeezes the beam sideways, much like an F quad, so the F quad in {s} doubles up. Try a D quad next to the corner.', { s:slotList([other.i]) });
     }
     hintSlots = [a.i, b.i];
-    return `<b>Two ${b.c} quads in a row</b> (highlighted) both stretch the beam ${b.c === 'F' ? 'up and down' : 'sideways'}. Try alternating F and D.`;
+    return b.c === 'F' ? T('<b>Two F quads in a row</b> (highlighted) both stretch the beam up and down. Try alternating F and D.') : T('<b>Two D quads in a row</b> (highlighted) both stretch the beam sideways. Try alternating F and D.');
   }
   let best = [], run = [];
   for (let i = 0; i < cfg.length; i++) {
@@ -730,14 +1168,14 @@ function makeHint() {
   if (run.length > best.length) best = run;
   if (best.length >= 2) {
     hintSlots = best;
-    return `<b>No focusing in ${slotList(best)}</b> (highlighted), so the beam spreads out there.` + (best.some(i => cfg[i] === 'R') ? ' RF cavities speed the beam up but do not focus it.' : '');
+    return T('<b>No focusing in {s}</b> (highlighted), so the beam spreads out there.', { s:slotList(best) }) + (best.some(i => cfg[i] === 'R') ? T(' RF cavities speed the beam up but do not focus it.') : '');
   }
   const h = sim.lossHist, k = h.indexOf(Math.max(...h));
   if (k >= 0 && k < cfg.length && h[k] > 0.01) {
     hintSlots = [k];
-    return `<b>Most losses happen near ${slotList([k])}</b> (highlighted). Look where the wall glows, then try changing a magnet nearby.`;
+    return T('<b>Most losses happen near {s}</b> (highlighted). Look where the wall glows, then try changing a magnet nearby.', { s:slotList([k]) });
   }
-  return '<b>Almost there.</b> Small changes matter. Try swapping a magnet for its opposite and watch the delivered number.';
+  return T('<b>Almost there.</b> Small changes matter. Try swapping a magnet for its opposite and watch the delivered number.');
 }
 
 // ---------- geometry ----------
@@ -760,22 +1198,29 @@ function layout() {
   const w = Math.round(stage.getBoundingClientRect().width);
   if (!w) return;
   W = w; dpr = Math.min(2, window.devicePixelRatio || 1);
+  const vh = document.documentElement.clientHeight, side = matchMedia('(min-width:1000px)').matches;
+  availH = Math.max(210, side ? vh - 24 : vh - $('dock').offsetHeight - 10);
+  const snug = phone() ? Math.max(228, vh - $('dock').offsetHeight - stageTop() - 2) : availH;
+  snugH = snug;
   if (isCyc()) { layoutCyclo(); sizeCanvases(); return; }
+  if (isRfq()) { layoutRfq(); sizeCanvases(); return; }
   const N = level.N, sMin = -0.95, sEnd = N + 0.5, sMax = sEnd + 0.6, padT = 26;
   geo = { N, sMin, sMax, sEnd, padT, labels:[], inset:null };
   if (!level.bend) {
-    H = Math.round(Math.max(272, Math.min(430, W * 0.48)));
+    H = Math.round(Math.min(Math.max(272, Math.min(430, W * 0.48)), availH, snug));
     const gap = 26, laneH = (H - padT - 12 - gap) / 2, hp = laneH * 0.3;
     const y0 = padT + laneH / 2, y1 = padT + laneH + gap + laneH / 2;
-    geo.views = [lineView(0, W, y0, hp, sMin, sMax), lineView(0, W, y1, hp, sMin, sMax)];
-    geo.labels = [['Seen from above', 12, padT / 2 + 2, 'left'], ['Seen from the side', 12, padT + laneH + 13, 'left'], ['Target', W - 10, padT / 2 + 2, 'right']];
+    const camW = level.single ? Math.round(Math.max(92, Math.min(190, W * 0.24))) : 0, xe = W - camW;
+    geo.views = [lineView(0, xe, y0, hp, sMin, sMax), lineView(0, xe, y1, hp, sMin, sMax)];
+    geo.labels = [['Seen from above', 12, padT / 2 + 2, 'left'], ['Seen from the side', 12, padT + laneH + 13, 'left'], ['Target', xe - 10, padT / 2 + 2, 'right']];
+    if (camW) { geo.cam = { x: xe + camW / 2 - 4, y: H / 2 + 6, r: camW / 2 - 8 }; geo.labels[2] = ['Target view', geo.cam.x, geo.cam.y - geo.cam.r - 13, 'center']; }
   } else {
     const b0 = cfg.indexOf('B'), b1 = cfg.lastIndexOf('B') + 1, rho = (b1 - b0) / (Math.PI / 2);
     const xMin = sMin, xMax = b0 + rho + 0.8, yMin = -0.8, yMax = rho + (sEnd - b1) + 0.45;
     const fw = xMax - xMin, fh = yMax - yMin, wide = W >= 720;
     let k, ox, oy, side;
     if (wide) {
-      k = Math.min((W * 0.5 - 20) / fw, 440 / fh);
+      k = Math.min((W * 0.5 - 20) / fw, Math.min(440, availH - 42) / fh);
       H = Math.round(padT + fh * k + 14);
       ox = 10 - xMin * k; oy = padT + yMax * k;
       const xL = 10 + fw * k + 30, laneH = Math.min(150, H * 0.42), yc = padT + (H - padT) / 2 + 6;
@@ -784,7 +1229,7 @@ function layout() {
       geo.labels = [['Seen from above', 12, padT / 2 + 2, 'left'], ['Seen from the side, straightened out', xL + 8, yc - laneH / 2 - 15, 'left']];
     } else {
       // the side view sits as an inset in the empty elbow of the floor plan
-      k = Math.min((W - 16) / fw, 420 / fh);
+      k = Math.min((W - 16) / fw, Math.min(420, Math.max(250, availH - 38)) / fh);
       H = Math.round(padT + fh * k + 10);
       ox = (W - fw * k) / 2 - xMin * k; oy = padT + yMax * k;
       const hpF = k * 0.36, xl = 8, xr = ox + k * (b0 + rho) - hpF * 1.5 - 12;
@@ -812,7 +1257,7 @@ function lerpColor(t) {
   return stops[i].map((v, k) => Math.round(v + (stops[i + 1][k] - v) * f));
 }
 function makeSprites() {
-  const hp = geo.cyc ? 33 : Math.min(...geo.views.map(v => v.hp));
+  const hp = geo.cyc || geo.rfq ? 33 : Math.min(...geo.views.map(v => v.hp));
   const out = [], R = Math.round(Math.max(4.5, Math.min(7, hp * 0.17)) * dpr);
   for (let n = 0; n < 10; n++) {
     const c = document.createElement('canvas'); c.width = c.height = R * 2;
@@ -850,6 +1295,7 @@ function wall(c, v, s0, s1, u) { c.beginPath(); for (let s = s0, f = true; s <= 
 function drawStatic() {
   if (!geo || !sim) return;
   if (geo.cyc) { if (sim.R) drawStaticCyclo(); return; }
+  if (geo.rfq) { if (sim.cz) drawStaticRfq(); return; }
   if (!sim.X) return;
   const c = cctx, sEnd = sim.sEnd;
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -859,8 +1305,22 @@ function drawStatic() {
   for (let x = 8; x < W; x += 16) for (let y = 8; y < H; y += 16) c.fillRect(x, y, 1, 1);
   if (geo.inset) { const [x, y, w, h] = geo.inset; rr(c, x, y, w, h, 12); c.fillStyle = 'rgba(150,165,255,0.05)'; c.fill(); c.strokeStyle = 'rgba(150,165,255,0.16)'; c.lineWidth = 1; c.stroke(); }
   c.font = '600 12px "Atkinson Hyperlegible", system-ui, sans-serif'; c.fillStyle = CV.label; c.textBaseline = 'middle';
-  for (const [t, x, y, al] of geo.labels) { c.textAlign = al; c.fillText(t, x, y); }
+  for (const [t, x, y, al] of geo.labels) { c.textAlign = al; c.fillText(T(t), x, y); }
   c.textAlign = 'left';
+  if (geo.cam) { // what a screen at the target would show
+    const { x, y, r } = geo.cam;
+    c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fillStyle = 'rgba(5,8,28,0.7)'; c.fill(); c.strokeStyle = CV.pipe; c.lineWidth = 1.5; c.stroke();
+    c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(${CV.beam},0.42)`;
+    for (let i = 0; i < sim.nPart; i++) if (sim.lossS[i] < 0) { const o = i * sim.nS + sim.nS - 1, X = sim.X[o], Y = sim.Y[o]; if (X * X + Y * Y < 1) c.fillRect(x + X * r - 0.9, y - Y * r - 0.9, 1.8, 1.8); }
+    c.globalCompositeOperation = 'source-over';
+    const q = cfg.find(e => e !== '-') || tool;
+    if (q === 'F' || q === 'D') { // quad: the goal is a line, vertical for F, horizontal for D
+      const g = r * LINE, l = r * Math.sqrt(1 - LINE * LINE);
+      c.setLineDash([5, 4]); c.strokeStyle = '#ffd27a'; c.lineWidth = 1.8; c.beginPath();
+      for (const k of [-g, g]) q === 'F' ? (c.moveTo(x + k, y - l), c.lineTo(x + k, y + l)) : (c.moveTo(x - l, y + k), c.lineTo(x + l, y + k));
+      c.stroke(); c.setLineDash([]);
+    } else { c.beginPath(); c.arc(x, y, r * level.bull, 0, 2 * Math.PI); c.strokeStyle = '#ff5a6e'; c.lineWidth = 1.8; c.stroke(); }
+  }
   geo.views.forEach((v, L) => {
     const { hp, k } = v;
     c.fillStyle = CV.pipeFill; strip(c, v, -0.15, sEnd, () => 1); c.fill();
@@ -880,6 +1340,7 @@ function drawStatic() {
       });
       else if (el === 'F' || el === 'D') drawQuad(c, v, s, el, L);
       else if (el === 'R') drawRF(c, v, s);
+      else if (el === 'S') drawSol(c, v, s);
     }
     // loss heat
     const nb = Math.ceil((sEnd + 0.2) * 5), bins = new Float32Array(nb * 2);
@@ -902,9 +1363,14 @@ function drawStatic() {
       const g = c.createRadialGradient(w / 2 - 3, 0, 0, w / 2 - 3, 0, hp * 0.8);
       g.addColorStop(0, 'rgba(200,255,240,0.9)'); g.addColorStop(1, 'rgba(95,242,210,0)');
       c.fillStyle = g; c.fillRect(w / 2 - 3 - hp, -hp, hp * 2, hp * 2);
+      const name = T(level.single ? 'Ion source' : 'Injector'), font = z => `700 ${z}px "Atkinson Hyperlegible", system-ui, sans-serif`;
+      let fs = Math.max(9.5, Math.min(13, w * 0.42)); c.font = font(fs); fs *= Math.min(1, hp * 1.8 / c.measureText(name).width);
+      c.font = font(fs);
+      if (fs >= 8.5) { c.save(); c.rotate(-Math.PI / 2); c.textAlign = 'center'; c.fillStyle = '#eafff9'; c.shadowColor = '#04201c'; c.shadowBlur = 4; c.fillText(name, 0, -w * 0.12); c.restore(); }
     });
     // target
-    at(c, v, sEnd, () => { c.shadowColor = CV.target; c.shadowBlur = 16; c.fillStyle = CV.target; rr(c, 0, -hp * 1.25, 5, hp * 2.5, 2.5); c.fill(); c.shadowBlur = 0; });
+    at(c, v, sEnd, () => { c.shadowColor = CV.target; c.shadowBlur = 16; c.fillStyle = CV.target; rr(c, 0, -hp * 1.25, 5, hp * 2.5, 2.5); c.fill(); c.shadowBlur = 0;
+      if (level.bull) { c.fillStyle = '#ff5a6e'; rr(c, -2, -hp * level.bull, 9, 2 * hp * level.bull, 3); c.fill(); } });
   });
   c.setTransform(1, 0, 0, 1, 0, 0);
 }
@@ -927,6 +1393,16 @@ function drawQuad(c, v, s, el, L) {
     c.fillStyle = '#0a0f2c'; c.font = '700 10px "Bricolage Grotesque", system-ui, sans-serif'; c.textAlign = 'center';
     c.fillText(el, X, Y + 1); c.textAlign = 'left';
   }
+}
+function drawSol(c, v, s) { // coil windings above and below the pipe, brighter with more field
+  const { hp, k } = v, w = k * 0.62, a = 0.45 + 0.5 * Math.min(1, field / 0.12);
+  at(c, v, s, () => {
+    c.shadowColor = CV.sol; c.shadowBlur = 6 + 14 * a; c.strokeStyle = CV.sol; c.lineCap = 'round'; c.lineWidth = Math.max(2.5, w * 0.1);
+    for (let i = 0; i < 5; i++) { const x = -w / 2 + w * (i + 0.5) / 5;
+      c.globalAlpha = a; c.beginPath(); c.moveTo(x, -hp * 1.5); c.lineTo(x, -hp * 1.12); c.moveTo(x, hp * 1.12); c.lineTo(x, hp * 1.5); c.stroke();
+      c.globalAlpha = a * 0.28; c.beginPath(); c.moveTo(x, -hp); c.lineTo(x, hp); c.stroke(); }
+    c.globalAlpha = 1; c.shadowBlur = 0; c.lineCap = 'butt';
+  });
 }
 function drawRF(c, v, s) {
   const { hp, k } = v, w = k * 0.78;
@@ -957,17 +1433,17 @@ function drawDipole(c, v, bd) {
     rr(c, x0, yc - hp * 1.5, x1 - x0, hp * 0.42, 4); c.fill(); c.stroke();
     rr(c, x0, yc + hp * 1.08, x1 - x0, hp * 0.42, 4); c.fill(); c.stroke();
     c.shadowBlur = 0; c.fillStyle = '#0a0f2c'; c.font = '700 10px "Bricolage Grotesque", system-ui, sans-serif'; c.textAlign = 'center';
-    c.fillText(field.toFixed(2) + ' T', (x0 + x1) / 2, yc - hp * 1.29 + 1);
+    c.fillText(nf(field, 2) + ' T', (x0 + x1) / 2, yc - hp * 1.29 + 1);
   }
   c.restore();
 }
 
 // ---------- animation ----------
 let acc = 0, last = performance.now(), flash = [0, 0];
-const beta0 = PHYS.betaOf(BEAM.T0);
+const beta0 = () => PHYS.betaOf((level.beam && level.beam.T0) || BEAM.T0);
 function addSpark(x, y, vx, vy, life, rgb, size) { sparks.push({ x, y, vx, vy, life, max: life, rgb, size }); }
 function burst() {
-  if (geo.cyc) { const [xt, yt] = geo.tgt;
+  if (geo.cyc || geo.rfq) { const [xt, yt] = geo.cyc ? geo.tgt : [geo.xr(sim.len), geo.yU(0)];
     for (let k = 0; k < 90; k++) { const a = Math.random() * 2 * Math.PI, sp = 60 + Math.random() * 220; addSpark(xt, yt, Math.cos(a) * sp, Math.sin(a) * sp, 0.8 + Math.random() * 0.7, CV.beam, 1.6); }
     return; }
   for (const v of geo.views) { const [xt, yt] = v.map(sim.sEnd, 0), a0 = v.ang(sim.sEnd);
@@ -982,6 +1458,7 @@ function slotBox(v, k, color, alpha, lw) {
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (geo && sim && geo.cyc) { if (sim.R) frameCyclo(dt, now); }
+  else if (geo && sim && geo.rfq) { if (sim.cz) frameRfq(dt, now); }
   else if (geo && sim && sim.X) {
     const views = geo.views, nS = sim.nS, ds = sim.ds;
     bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.drawImage(cache, 0, 0);
@@ -1002,6 +1479,7 @@ function frame(now) {
       bctx.fillStyle = g; bctx.fillRect(xt - r, yt - r, 2 * r, 2 * r);
     });
     bctx.globalCompositeOperation = 'source-over';
+    if (level.single && cfg.every(c => c === '-')) for (const v of views) for (let k = 0; k < cfg.length; k++) slotBox(v, k, CV.sol, 0.12 + 0.3 * pulse, 1.5);
     for (const v of views) {
       for (const k of hintSlots) slotBox(v, k, '#ffd27a', 0.25 + 0.35 * pulse, 1.5);
       if (hover >= 0) slotBox(v, hover, '#ffffff', 0.35, 1.5);
@@ -1024,10 +1502,11 @@ function frame(now) {
     for (let n = live.length - 1; n >= 0; n--) {
       const p = live[n], i = p.i;
       const jf = Math.min(nS - 1.001, p.s / ds), j = Math.floor(jf), f = jf - j, T = sim.Tat[j];
-      p.s += dt * 2.4 * Math.pow(PHYS.betaOf(T) / beta0, 0.75);
+      p.s += dt * 2.4 * Math.pow(PHYS.betaOf(T) / beta0(), 0.75);
       const ls = sim.lossS[i];
       if (ls >= 0 && p.s >= ls) {
         const v = views[sim.lossPlane[i]], [x, y] = v.map(ls, sim.lossSide[i]), a = v.ang(ls);
+        SND.loss();
         for (let k = 0; k < 4; k++) { const va = 30 + Math.random() * 90, vc = (Math.random() - 0.5) * 150;
           addSpark(x, y, va * Math.cos(a) - vc * Math.sin(a), va * Math.sin(a) + vc * Math.cos(a), 0.25 + Math.random() * 0.35, CV.heat, 1.4); }
         live.splice(n, 1); continue;
@@ -1069,9 +1548,10 @@ function cycStats() {
   return { E90: s.E90, ext: s.frac[0], crest: crest / s.nPart, lostPh: s.frac[1], lostV: s.frac[2] };
 }
 function setShim(j, v) {
-  v = Math.max(0, Math.min(SHIM_MAX, Math.round(v / SHIM_STEP) * SHIM_STEP));
+  v = Math.max(0, Math.min(knobMax(), Math.round(v / knobStep()) * knobStep()));
   v = +v.toFixed(5);
   if (v === shims[j]) return;
+  SND.dial(v / knobMax());
   shims[j] = v; save.shims[level.id] = shims.slice(); persist(); soon();
 }
 function renderPole() {
@@ -1111,50 +1591,53 @@ function steepKnot() {
 }
 function cycloHint() {
   hintSlots = [];
-  const st = stars(level.id), f0 = PHYS.FMHZ * CYC.Bc, e0 = field / f0 - 1, fr = sim.frac, ring = j => `ring ${j + 1}`;
-  if (level.goals.every((g, i) => st[i])) return '<b>All three stars.</b> Real cyclotrons are shimmed until the average field is right to a few parts in ten thousand. See how flat you can make the timing line, or switch back to a flat pole and watch what happens.';
+  const st = stars(level.id), f0 = PHYS.FMHZ * CYC.Bc, e0 = field / f0 - 1, fr = sim.frac, ring = j => T('ring {n}', { n:j + 1 });
+  if (level.goals.every((g, i) => st[i])) return T('<b>All three stars.</b> Real cyclotrons are shimmed until the average field is right to a few parts in ten thousand. See how flat you can make the timing line, or switch back to a flat pole and watch what happens.');
   if (res.E90 < 4 && Math.abs(e0) > 0.006) return e0 > 0
-    ? `<b>The pushes come too often.</b> The dees flip faster than the protons go around, so the protons reach the gap late and fall out of step (the timing line shoots up). Lower the frequency toward ${f0.toFixed(2)} MHz.`
-    : `<b>The pushes come too slowly.</b> The protons reach the gap early and fall out of step (the timing line dives). Raise the frequency toward ${f0.toFixed(2)} MHz.`;
+    ? T('<b>The pushes come too often.</b> The dees flip faster than the protons go around, so the protons reach the gap late and fall out of step (the timing line shoots up). Lower the frequency toward {f} MHz.', { f:nf(f0, 2) })
+    : T('<b>The pushes come too slowly.</b> The protons reach the gap early and fall out of step (the timing line dives). Raise the frequency toward {f} MHz.', { f:nf(f0, 2) });
   if (fr[2] > 0.1 && fr[2] >= fr[1]) {
-    if (!hills) return '<b>Protons are hitting the poles</b> (side view). A field that gets stronger toward the edge pushes protons up and down, out of the gap. Real cyclotrons fix this with hills and valleys on the magnet pole. Switch the pole shape below.';
+    if (!hills) return T('<b>Protons are hitting the poles</b> (side view). A field that gets stronger toward the edge pushes protons up and down, out of the gap. Real cyclotrons fix this with hills and valleys on the magnet pole. Switch the pole shape.');
     const j = steepKnot();
-    if (j >= 0) { hintSlots = [j]; return `<b>Too steep near ${ring(j)}</b> (highlighted). The field rises so fast there that even the hills cannot keep the beam in the gap. Lower that handle a little.`; }
+    if (j >= 0) { hintSlots = [j]; return T('<b>Too steep near {r}</b> (highlighted). The field rises so fast there that even the hills cannot keep the beam in the gap. Lower that handle a little.', { r:ring(j) }); }
   }
-  if (!st[0] && res.E90 < 10) return '<b>Almost in tune.</b> The protons start on time but drift late as they spiral out. Try a slightly lower frequency, so they start a little early and stay near the crest for longer.';
-  if (shims.every(v => v === 0)) return '<b>Stuck below 30 MeV?</b> This is the limit the first cyclotrons ran into. Fast protons get heavier (relativity), so each lap takes a little longer and they fall behind the pushes. Drag the shim handles up toward the edge to make the field stronger there.';
+  if (!st[0] && res.E90 < 10) return T('<b>Almost in tune.</b> The protons start on time but drift late as they spiral out. Try a slightly lower frequency, so they start a little early and stay near the crest for longer.');
+  if (shims.every(v => v === 0)) return T('<b>Stuck below 30 MeV?</b> This is the limit the first cyclotrons ran into. Fast protons get heavier (relativity), so each lap takes a little longer and they fall behind the pushes. Drag the shim handles up toward the edge to make the field stronger there.');
   const a = cycAdvice(res.ext >= 0.9 ? 10 : 45);
   if (a) {
-    if (a.j < 0) return a.late ? '<b>Running late from the start.</b> Lower the frequency a little.' : '<b>Running early from the start.</b> Raise the frequency a little.';
+    if (a.j < 0) return a.late ? T('<b>Running late from the start.</b> Lower the frequency a little.') : T('<b>Running early from the start.</b> Raise the frequency a little.');
     hintSlots = [a.j];
-    return a.late ? `<b>The protons fall behind around ${ring(a.j)}</b> (highlighted), so the timing line climbs there. Raise that handle a little.`
-                  : `<b>The protons run ahead around ${ring(a.j)}</b> (highlighted), so the timing line drops there. Lower that handle a little.`;
+    return a.late ? T('<b>The protons fall behind around {r}</b> (highlighted), so the timing line climbs there. Raise that handle a little.', { r:ring(a.j) })
+                  : T('<b>The protons run ahead around {r}</b> (highlighted), so the timing line drops there. Lower that handle a little.', { r:ring(a.j) });
   }
   const next = level.goals.findIndex((g, i) => !st[i] && !g.test(res));
-  if (next >= 0) { const g = level.goals[next]; return `<b>Close.</b> Next star: ${lc(g.text)}.` + (g.tip ? ' ' + g.tip : ''); }
-  return '<b>Nice and flat.</b> Keep the timing line inside the green band all the way to the edge.';
+  if (next >= 0) { const g = level.goals[next]; return T('<b>Close.</b> Next star: {g}.', { g:lc(T(g.text)) }) + (g.tip ? ' ' + T(g.tip) : ''); }
+  return T('<b>Nice and flat.</b> Keep the timing line inside the green band all the way to the edge.');
 }
 
 // ----- geometry -----
 function layoutCyclo() {
   const padT = 26, lab = 22, wide = W >= 720, strips = [];
-  let D, cx, cy, x0, x1, lx, y;
+  let D, cx, cy, x0, x1, lx, y, zx0, zx1, zlx;
   if (wide) {
-    D = Math.min(480, Math.round(W * 0.48));
-    cx = 12 + D / 2; cy = padT + D / 2; lx = 12 + D + 26; x0 = lx + 44; x1 = W - 16;
+    D = Math.round(Math.min(480, W * 0.48, Math.max(300, availH - 40)));
+    cx = 12 + D / 2; cy = padT + D / 2; lx = 12 + D + 26; x0 = lx + 50; x1 = W - 16;
     const hs = (D - 3 * lab - 2 * 8 - 16) / 3; y = padT;
     for (let k = 0; k < 3; k++) { strips.push({ y0: y + lab, h: hs }); y += lab + hs + 8; }
-    H = Math.round(Math.max(padT + D + 8, y + 16));
-  } else {
-    D = Math.min(W - 16, 370);
-    cx = W / 2; cy = padT + D / 2; lx = 12; x0 = 50; x1 = W - 14;
-    const hs = [92, 104, 76]; y = padT + D + 8;
-    for (let k = 0; k < 3; k++) { strips.push({ y0: y + lab, h: hs[k] }); y += lab + hs[k] + 8; }
-    H = Math.round(y + 12);
+    zx0 = x0; zx1 = x1; zlx = lx; H = Math.round(Math.max(padT + D + 8, y + 16));
+  } else { // phone: the side view sits beside the machine, so everything fits on one screen
+    const room = Math.min(availH, 640);
+    D = Math.round(Math.max(125, Math.min(W * 0.5, 320, room * 0.42)));
+    cx = 8 + D / 2; cy = padT + D / 2; lx = 12; x0 = 56; x1 = W - 14;
+    const rest = Math.max(104, room - padT - D - 2 * lab - 14 - 18), y1 = padT + D + 4 + lab, h1 = rest * 0.42, y2 = y1 + h1 + 8 + lab;
+    strips.push({ y0: y1, h: h1 }, { y0: y2, h: rest - h1 });
+    const zy = padT + Math.max(54, D * 0.4); strips.push({ y0: zy, h: padT + D - zy - 18 });
+    zlx = D + 20; zx0 = zlx + 34; zx1 = W - 14; H = Math.round(y2 + rest - h1 + 20);
   }
   const kp = (D / 2 - 4) / CYC.Ryoke;
   geo = { cyc: true, cx, cy, D, kp, x0, x1, lx, strips, padT, wide };
   geo.xr = r => x0 + r / CYC.Rpole * (x1 - x0);
+  Object.assign(geo, { zx0, zx1, zlx }); geo.xz = r => zx0 + r / CYC.Rpole * (zx1 - zx0);
   const sp = strips[0], ss = strips[1], sz = strips[2];
   geo.yPh = ph => sp.y0 + sp.h / 2 - Math.max(-100, Math.min(100, ph)) / 100 * (sp.h / 2 - 2);
   geo.yS = v => ss.y0 + ss.h - 10 - v / SHIM_MAX * (ss.h - 22);
@@ -1183,7 +1666,7 @@ function drawStaticCyclo() {
   const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, CV.bg1); bg.addColorStop(1, CV.bg0);
   c.fillStyle = bg; c.fillRect(0, 0, W, H);
   c.fillStyle = CV.dot; for (let x = 8; x < W; x += 16) for (let y = 8; y < H; y += 16) c.fillRect(x, y, 1, 1);
-  const txt = (t, x, y, al = 'left', col = CV.label, f = '600 12px') => { c.font = f + ' "Atkinson Hyperlegible", system-ui, sans-serif'; c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(t, x, y); };
+  const txt = (t, x, y, al = 'left', col = CV.label, f = '600 12px') => { c.font = f + ' "Atkinson Hyperlegible", system-ui, sans-serif'; c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(/^[+\d]+%?$|^1 m$/.test(t) ? t : T(t), x, y); };
   txt('Seen from above', 12, geo.padT / 2 + 2);
   // yoke and pole
   c.beginPath(); c.arc(cx, cy, kp * CYC.Ryoke, 0, 2 * Math.PI); c.fillStyle = 'rgba(60,75,150,0.22)'; c.fill();
@@ -1214,7 +1697,7 @@ function drawStaticCyclo() {
   const sg_ = c.createRadialGradient(cx, cy, 0, cx, cy, 10); sg_.addColorStop(0, 'rgba(200,255,240,0.95)'); sg_.addColorStop(1, 'rgba(95,242,210,0)');
   c.fillStyle = sg_; c.fillRect(cx - 10, cy - 10, 20, 20);
   // ---- strips ----
-  const [sp, ss, sz] = strips, sub = (i) => i % 9 === 0;
+  const { zx0, zx1, zlx, xz } = geo, [sp, ss, sz] = strips, sub = (i) => i % 9 === 0;
   // timing
   txt('Timing at the gap', lx, sp.y0 - 11, 'left', CV.label);
   txt('green = on the crest', x1, sp.y0 - 11, 'right', 'rgba(130,236,180,0.85)', '600 11px');
@@ -1227,7 +1710,7 @@ function drawStaticCyclo() {
   txt('on time', x0 - 8, geo.yPh(0), 'right', 'rgba(130,236,180,0.85)', '600 10px');
   txt('out of step', x1 - 4, geo.yPh(95), 'right', 'rgba(255,150,110,0.75)', '600 10px');
   const xe = xr(CYC.Rext);
-  for (const st_ of [sp, ss, sz]) { c.setLineDash([3, 3]); c.strokeStyle = 'rgba(228,217,255,0.30)'; c.beginPath(); c.moveTo(xe, st_.y0); c.lineTo(xe, st_.y0 + st_.h); c.stroke(); c.setLineDash([]); }
+  for (const st_ of [sp, ss, sz]) { c.setLineDash([3, 3]); c.strokeStyle = 'rgba(228,217,255,0.30)'; const xq = st_ === sz ? xz(CYC.Rext) : xe; c.beginPath(); c.moveTo(xq, st_.y0); c.lineTo(xq, st_.y0 + st_.h); c.stroke(); c.setLineDash([]); }
   if (showEnv) for (let i = 0; i < s.nPart; i++) if (sub(i)) {
     const nT = s.nTurn[i]; c.beginPath();
     for (let t = 0; t <= nT; t++) { const X = xr(s.R[i * Q + Math.min(4 * t, 4 * nT)]), Y = geo.yPh(s.PH[i * M1 + t]); t ? c.lineTo(X, Y) : c.moveTo(X, Y); }
@@ -1251,14 +1734,14 @@ function drawStaticCyclo() {
     txt(String(j + 1), X, Y + 0.5, 'center', '#0a0f2c', '700 11px');
   });
   // side view
-  txt('Seen from the side, unrolled', lx, sz.y0 - 11, 'left', CV.label);
-  panel(c, sz, x0, x1);
+  txt('Seen from the side, unrolled', zlx, sz.y0 - 11, 'left', CV.label);
+  panel(c, sz, zx0, zx1);
   c.strokeStyle = CV.pipe; c.lineWidth = 1.5;
-  for (const sg of [1, -1]) { c.beginPath(); c.moveTo(x0, geo.yZ(sg * CYC.gap)); c.lineTo(x1, geo.yZ(sg * CYC.gap)); c.stroke(); }
-  txt('pole', x0 - 8, geo.yZ(CYC.gap), 'right', CV.label, '600 11px'); txt('pole', x0 - 8, geo.yZ(-CYC.gap), 'right', CV.label, '600 11px');
+  for (const sg of [1, -1]) { c.beginPath(); c.moveTo(zx0, geo.yZ(sg * CYC.gap)); c.lineTo(zx1, geo.yZ(sg * CYC.gap)); c.stroke(); }
+  txt('pole', zx0 - 8, geo.yZ(CYC.gap), 'right', CV.label, '600 11px'); txt('pole', zx0 - 8, geo.yZ(-CYC.gap), 'right', CV.label, '600 11px');
   if (showEnv) for (let i = 0; i < s.nPart; i++) if (sub(i + 4)) {
     const end = s.status[i] === 2 ? Math.floor(s.lossQ[i]) : 4 * s.nTurn[i]; c.beginPath();
-    for (let q = 0; q <= end; q++) { const X = xr(s.R[i * Q + q]), Y = geo.yZ(s.Z[i * Q + q]); q ? c.lineTo(X, Y) : c.moveTo(X, Y); }
+    for (let q = 0; q <= end; q++) { const X = xz(s.R[i * Q + q]), Y = geo.yZ(s.Z[i * Q + q]); q ? c.lineTo(X, Y) : c.moveTo(X, Y); }
     c.strokeStyle = `rgba(${CV.beam},0.14)`; c.lineWidth = 1; c.stroke();
   }
   // where protons hit the poles
@@ -1267,12 +1750,12 @@ function drawStaticCyclo() {
   c.globalCompositeOperation = 'lighter';
   for (let b = 0; b < bins.length; b++) {
     const v = bins[b]; if (v < 0.002) continue;
-    const x = xr((Math.floor(b / 2) + 0.5) / nb * CYC.Rpole), y = geo.yZ((b % 2 ? -1 : 1) * CYC.gap), a = Math.min(0.95, 0.3 + v * 10), r = Math.min(26, 7 + v * 120);
+    const x = xz((Math.floor(b / 2) + 0.5) / nb * CYC.Rpole), y = geo.yZ((b % 2 ? -1 : 1) * CYC.gap), a = Math.min(0.95, 0.3 + v * 10), r = Math.min(26, 7 + v * 120);
     const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${CV.heat},${a})`); g.addColorStop(1, `rgba(${CV.heat},0)`);
     c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
   }
   c.globalCompositeOperation = 'source-over';
-  const yt = sz.y0 + sz.h + 11;
+  const ax = geo.wide ? sz : ss, yt = ax.y0 + ax.h + 11;
   txt('center', xr(0), yt, 'left', CV.label, '600 11px'); txt('0.5 m', xr(0.5), yt, 'center', CV.label, '600 11px');
   txt('1 m', xr(1.0), yt, 'center', CV.label, '600 11px'); txt('edge', xe + 4, yt, 'left', 'rgba(228,217,255,0.8)', '600 11px');
   c.setTransform(1, 0, 0, 1, 0, 0);
@@ -1280,13 +1763,14 @@ function drawStaticCyclo() {
 
 // ----- animation -----
 function haloS(j, color, alpha, lw) {
-  const X = geo.xr(CYC.rS[j]), Y = geo.yS(shims[j]);
+  const X = geo.xr(knobX()[j]), Y = geo.yS(shims[j]);
   bctx.strokeStyle = color; bctx.globalAlpha = alpha; bctx.lineWidth = lw;
   bctx.beginPath(); bctx.arc(X, Y, 15, 0, 2 * Math.PI); bctx.stroke();
+  if (geo.rfq) { bctx.globalAlpha = 1; return; }
   bctx.beginPath(); bctx.arc(geo.cx, geo.cy, geo.kp * CYC.rS[j], 0, 2 * Math.PI); bctx.stroke();
   const a = -0.72 * Math.PI, lx = geo.cx + geo.kp * CYC.rS[j] * Math.cos(a), ly = geo.cy - geo.kp * CYC.rS[j] * Math.sin(a);
   bctx.fillStyle = color; bctx.font = '700 11px "Atkinson Hyperlegible", system-ui, sans-serif'; bctx.textAlign = 'center'; bctx.textBaseline = 'middle';
-  bctx.fillText('ring ' + (j + 1), lx, ly);
+  bctx.fillText(T('ring {n}', { n:j + 1 }), lx, ly);
   bctx.globalAlpha = 1;
 }
 // a few bunches, so each one can be followed; a real cyclotron fills every RF period
@@ -1327,7 +1811,7 @@ function frameCyclo(dt, now) {
   if (act >= 0) {
     haloS(act, '#9fb0ff', 0.95, 2);
     const X = geo.xr(CYC.rS[act]), Y = geo.yS(shims[act]);
-    const t = `+${(shims[act] * 100).toFixed(2)}%`;
+    const t = '+' + pc(shims[act], 2);
     bctx.font = '700 12px "Atkinson Hyperlegible", system-ui, sans-serif'; bctx.textAlign = X > geo.x1 - 40 ? 'right' : 'center'; bctx.textBaseline = 'bottom';
     bctx.fillStyle = '#eef1ff'; bctx.fillText(t, X > geo.x1 - 40 ? X + 10 : X, Y - 17);
   }
@@ -1351,9 +1835,10 @@ function frameCyclo(dt, now) {
     const qf = Math.min(4 * u, 4 * nT), j = Math.min(4 * nT - 1, Math.floor(qf)), f = qf - j;
     const r = s.R[i * Q + j] + (s.R[i * Q + j + 1] - s.R[i * Q + j]) * f;
     if (st === 2 && 4 * u >= s.lossQ[i]) {
+      SND.loss();
       const th = Math.PI / 2 + Math.PI / 2 * s.lossQ[i], [X, Y] = topXY(r, th), side = s.lossSide[i];
       for (let k = 0; k < 4; k++) addSpark(X, Y, (Math.random() - 0.5) * 120, (Math.random() - 0.5) * 120, 0.25 + Math.random() * 0.3, CV.heat, 1.4);
-      const zx = xr(r), zy = geo.yZ(side * CYC.gap);
+      const zx = geo.xz(r), zy = geo.yZ(side * CYC.gap);
       for (let k = 0; k < 3; k++) addSpark(zx, zy, (Math.random() - 0.3) * 90, side * -Math.random() * 60, 0.25 + Math.random() * 0.3, CV.heat, 1.4);
       live.splice(n, 1); continue;
     }
@@ -1371,7 +1856,7 @@ function frameCyclo(dt, now) {
           const [ax, ay] = topXY(r, TH_EXT); X = ax + (geo.tgt[0] - ax) * d / CH_LEN; Y = ay + (geo.tgt[1] - ay) * d / CH_LEN;
         }
       } else {
-        alpha = 1 - extra / 1.2; if (alpha <= 0) { live.splice(n, 1); continue; }
+        alpha = 1 - extra / 1.2; if (!p.out) { p.out = true; SND.loss(); } if (alpha <= 0) { live.splice(n, 1); continue; }
         spr = sprites[10]; [X, Y] = topXY(r, Math.PI / 2 + 2 * Math.PI * u);
       }
       tctx.globalAlpha = alpha; put(spr, X, Y); tctx.globalAlpha = 1;
@@ -1380,12 +1865,12 @@ function frameCyclo(dt, now) {
     [X, Y] = topXY(r, Math.PI / 2 + 2 * Math.PI * u);
     if (p.lead) { // flash at the gap: bright when the bunch arrives on the crest, dim when it is late or early
       const g2 = Math.floor(2 * u);
-      if (p.g !== null && g2 > p.g) { const str = Math.max(0, Math.cos(ph * Math.PI / 180)); if (str > 0.05) glows.push({ x: X, y: Y, life: 0.35, max: 0.35, str }); }
+      if (p.g !== null && g2 > p.g) { const str = Math.max(0, Math.cos(ph * Math.PI / 180)); if (str > 0.05) SND.pulse(str, ph), glows.push({ x: X, y: Y, life: 0.35, max: 0.35, str }); }
       p.g = g2;
     }
     put(spr, X, Y);
     put(spr, xr(r), geo.yPh(ph), rs2, h2);
-    put(spr, xr(r), geo.yZ(z), rs2, h2);
+    put(spr, geo.xz(r), geo.yZ(z), rs2, h2);
   }
   for (let n = glows.length - 1; n >= 0; n--) {
     const gl = glows[n]; gl.life -= dt; if (gl.life <= 0) { glows.splice(n, 1); continue; }
@@ -1405,10 +1890,143 @@ function frameCyclo(dt, now) {
 function shimAt(X, Y) {
   const ss = geo.strips[1];
   if (Y < ss.y0 - 14 || Y > ss.y0 + ss.h + 8 || X < geo.x0 - 30 || X > geo.x1 + 12) return -1;
-  let j = 0; CYC.rS.forEach((r, k) => { if (Math.abs(geo.xr(r) - X) < Math.abs(geo.xr(CYC.rS[j]) - X)) j = k; });
+  const xs = knobX(); let j = 0; xs.forEach((r, k) => { if (Math.abs(geo.xr(r) - X) < Math.abs(geo.xr(xs[j]) - X)) j = k; });
   return j;
 }
 function localXY(e) { const r = cvT.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+
+// ---------- RFQ level: one "push" curve shapes the whole machine ----------
+const RFQ = { zH:[0, 0.8, 1.6, 2.4, 3.2, 4], L:4, fMHz:352, W0:0.1, Wend:3, Amax:0.5, B80:6, sig:0.22, sigp:0.075, kVmax:100 };
+const NRFQ = 400, CELL_T = 0.013, RF_T = 0.36, RFQ_PER = 20; // display clock: seconds per cell, seconds per drawn bunch, protons per bunch
+let rfqBase = 0, rfqClock = 0;
+function isRfq() { return !!(level && level.kind === 'rfq'); }
+const hasKnobs = () => isCyc() || isRfq(), knobX = () => isRfq() ? RFQ.zH : CYC.rS, knobMax = () => isRfq() ? 1 : SHIM_MAX, knobStep = () => isRfq() ? 0.02 : SHIM_STEP, knobDef = () => isRfq() ? 1 : 0;
+const wrap180 = d => ((d + 180) % 360 + 360) % 360 - 180;
+function rfqStats() {
+  const s = sim, D = 180 / Math.PI; s.dev0 = new Float32Array(s.nPart); s.off = new Float32Array(s.nPart);
+  for (let i = 0; i < s.nPart; i++) { const d = s.PH[i * s.Q] - s.cphi[0] * D; s.dev0[i] = wrap180(d); s.off[i] = s.dev0[i] - d; }
+  return { good:s.good, W:s.Wout, len:s.len };
+}
+const rfqDev = (i, k) => sim.PH[i * sim.Q + k] + sim.off[i] - sim.cphi[Math.min(sim.n - 1, k)] * 180 / Math.PI;
+// what to change next; the hint puts it into words
+function rfqAdvice(g) {
+  const p = shims, short = g === 2, [tp, tv] = short ? [[0, 0.76, 1, 1, 1, 1], 98] : [[0, 0.4, 0.9, 1, 1, 1], 88]; // a design known to work
+  if (sim.spark) return { k:'spark' };
+  if (p[0] > 0.03) return { k:'early', j:0 };
+  if (p[1] > tp[1] + 0.09) return { k:'early', j:1 };
+  for (let j = 1; j < 6; j++) if (p[j] < tp[j] - 0.07) return { k:short && j === 1 ? 'more' : 'late', j };
+  if (field < tv - 2) return { k:'volt', up:short || res.good > 0.8 };
+  return { k:'ok' };
+}
+function rfqHint() {
+  hintSlots = [];
+  const st = stars(level.id), g = level.goals.findIndex((x, i) => !st[i]);
+  if (g < 0) return T('<b>All three stars.</b> Your design does what every real RFQ does: a gentle start, then a hard push. Try full push from the start again and watch where the beam goes.');
+  const a = rfqAdvice(g), n = a.j + 1, lead = g > 0 && level.goals[0].test(res) ? T('<b>Goal reached.</b> Next star: {g}.', { g:lc(T(level.goals[g].text)) }) + '<br>' : '';
+  if (a.j !== undefined) hintSlots = [a.j];
+  if (a.k === 'spark') return T('<b>Sparks!</b> Above {n} kV the vanes arc over and the beam is gone. Turn the voltage down.', { n:RFQ.kVmax });
+  if (a.k === 'early') return lead + (a.j < 2 ? T('<b>Too hard, too early.</b> Near the entrance the beam is still a steady stream, and a hard push throws most of it into the vanes. Lower handle {n} (highlighted) so the protons can gather into bunches first.', { n })
+    : T('<b>Still a bit rough.</b> Lower handle {n} (highlighted) a little to keep more of the beam.', { n }));
+  if (a.k === 'volt') return lead + (a.up ? T('<b>Go for a stronger push.</b> More voltage accelerates faster. Stay below {n} kV, or the vanes spark.', { n:RFQ.kVmax })
+    : T('<b>The beam gets too wide.</b> The voltage also does the focusing. Turn it up, but stay below {n} kV.', { n:RFQ.kVmax }));
+  if (a.k === 'late') return lead + T('<b>Now push harder.</b> The bunches have formed, so they can take a strong push. Raise handle {n} (highlighted).', { n });
+  if (a.k === 'more') return lead + T('<b>A little more, a little earlier.</b> Raise handle {n} (highlighted) slightly. You lose some beam but save length.', { n });
+  return lead + T('<b>Almost there.</b> Fine-tune the handles and watch the percentage.');
+}
+function layoutRfq() {
+  const room = Math.max(286, Math.min(availH, phone() ? Math.max(snugH, 286) : 440)), lab = 21, rest = room - 3 * lab - 2 * 6 - 6 - 18, h = [0.37, 0.27, 0.36].map(f => rest * f), strips = [];
+  let y = 3; for (let k = 0; k < 3; k++) { strips.push({ y0:y + lab, h:h[k] }); y += lab + h[k] + 6; }
+  H = Math.round(y + 12);
+  const x0 = 68, x1 = W - 16, [sa, sb, sc] = strips;
+  geo = { rfq:true, x0, x1, lx:12, strips };
+  geo.xr = z => x0 + z / 4.12 * (x1 - x0);
+  geo.yU = u => sa.y0 + sa.h / 2 - u / 1.5 * sa.h / 2;
+  geo.yPh = d => sb.y0 + sb.h / 2 - Math.max(-190, Math.min(190, d)) / 190 * (sb.h / 2);
+  geo.yS = v => sc.y0 + sc.h - 12 - v * (sc.h - 24);
+  geo.sOfY = Y => (sc.y0 + sc.h - 12 - Y) / (sc.h - 24);
+  geo.strips = [sa, sc, sb]; // knob code expects the handles in strip 1
+}
+function drawStaticRfq() {
+  const c = cctx, s = sim, { x0, x1, lx, strips:[sa, sc, sb], xr } = geo;
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const bg = c.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, CV.bg1); bg.addColorStop(1, CV.bg0); c.fillStyle = bg; c.fillRect(0, 0, W, H);
+  c.fillStyle = CV.dot; for (let x = 8; x < W; x += 16) for (let y = 8; y < H; y += 16) c.fillRect(x, y, 1, 1);
+  const txt = (t, x, y, al = 'left', col = CV.label, f = '600 12px') => { c.font = f + ' "Atkinson Hyperlegible", system-ui, sans-serif'; c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(t, x, y); };
+  // beam between the vanes; ripples are drawn much longer than the real cells
+  txt(T('Between the vanes'), lx, sa.y0 - 10); panel(c, sa, x0, x1);
+  const mod = z => { let k = Math.min(s.n - 1, Math.floor(z / s.len * s.n)); while (k > 0 && s.cz[k] > z) k--; while (k < s.n - 1 && s.cz[k + 1] < z) k++; return [s.cp[k], k + (z - s.cz[k]) / Math.max(1e-6, s.cz[k + 1] - s.cz[k])]; };
+  const g0 = c.createLinearGradient(0, sa.y0, 0, sa.y0 + sa.h); g0.addColorStop(0, '#ffcf87'); g0.addColorStop(0.2, '#c27a2c'); g0.addColorStop(0.8, '#c27a2c'); g0.addColorStop(1, '#ffcf87');
+  for (const sg of [1, -1]) {
+    c.beginPath(); c.moveTo(xr(0), geo.yU(sg * 1.5));
+    for (let X = xr(0); X <= xr(s.len); X += 1) { const z = (X - x0) / (x1 - x0) * 4.12, [p, k] = mod(z), hf = p / (2 + p); c.lineTo(X, geo.yU(sg * (1 - hf * Math.cos(k * Math.PI / 5)))); }
+    c.lineTo(xr(s.len), geo.yU(sg * 1.5)); c.closePath(); c.fillStyle = g0; c.globalAlpha = 0.85; c.fill(); c.globalAlpha = 1;
+  }
+  { const h = sa.h * 0.62, y = sa.y0 + sa.h / 2; c.shadowColor = CV.src; c.shadowBlur = 10; c.fillStyle = 'rgba(95,242,210,0.18)'; c.strokeStyle = CV.src; c.lineWidth = 1.5; rr(c, 12, y - h / 2, x0 - 24, h, 6); c.fill(); c.stroke(); c.shadowBlur = 0; txt('100 keV', 12 + (x0 - 24) / 2, y, 'center', '#eafff9', '700 9px'); }
+  const bins = new Float32Array(84 * 2);
+  for (let i = 0; i < s.nPart; i++) if (s.status[i] === 2) bins[Math.min(83, Math.floor(s.cz[s.end[i]] * 20)) * 2 + (s.side[i] > 0 ? 0 : 1)] += 1 / s.nPart;
+  c.globalCompositeOperation = 'lighter';
+  if (!s.spark) for (let b = 0; b < bins.length; b++) { const v = bins[b]; if (v < 0.002) continue; const x = xr((Math.floor(b / 2) + 0.5) / 20), y = geo.yU(b % 2 ? -0.95 : 0.95), a = Math.min(0.95, 0.3 + v * 12), r = Math.min(30, 8 + v * 260);
+    const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${CV.heat},${a})`); g.addColorStop(1, `rgba(${CV.heat},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  c.globalCompositeOperation = 'source-over';
+  const xe = xr(s.len), ok = s.Wout > 2.99 && !s.spark;
+  for (const q of [sa, sb, sc]) { c.setLineDash([3, 3]); c.strokeStyle = ok ? 'rgba(130,236,180,0.7)' : 'rgba(255,150,110,0.6)'; c.lineWidth = 1.3; c.beginPath(); c.moveTo(xe, q.y0); c.lineTo(xe, q.y0 + q.h); c.stroke(); c.setLineDash([]); }
+  // phase of every proton against the wave
+  txt(T('Timing: a steady stream becomes bunches'), lx, sb.y0 - 10); panel(c, sb, x0, x1);
+  txt(T('late'), x0 - 9, geo.yPh(110), 'right', CV.label, '600 11px'); txt(T('early'), x0 - 9, geo.yPh(-110), 'right', CV.label, '600 11px'); txt(T('on time'), x0 - 9, geo.yPh(0), 'right', 'rgba(130,236,180,0.85)', '600 10px');
+  if (!s.spark) for (let i = 0; i < s.nPart; i += 3) { // broken where a proton drops out
+    c.beginPath(); let pen = false;
+    for (let k = 0; k <= s.end[i]; k += 3) { const d = rfqDev(i, k); if (Math.abs(d) > 188) break; const X = xr(s.cz[k]), Y = geo.yPh(d); pen ? c.lineTo(X, Y) : c.moveTo(X, Y); pen = true; }
+    c.strokeStyle = s.status[i] ? `rgba(${CV.heat},0.16)` : `rgba(${CV.beam},0.16)`; c.lineWidth = 1; c.stroke();
+  }
+  // push curve with handles, energy on top
+  txt(T('Push: drag to shape the RFQ'), lx, sc.y0 - 10); txt(T('orange = energy'), x1, sc.y0 - 10, 'right', 'rgba(255,190,100,0.95)', '600 11px'); panel(c, sc, x0, x1);
+  txt(T('hard'), x0 - 15, geo.yS(1), 'right', CV.label, '600 11px'); txt(T('gentle'), x0 - 15, geo.yS(0), 'right', CV.label, '600 11px');
+  const P = PHYS.monotone(RFQ.zH, shims);
+  c.beginPath(); c.moveTo(xr(0), geo.yS(0)); for (let z = 0; z < 4.001; z += 0.04) c.lineTo(xr(z), geo.yS(P(z)[0])); c.lineTo(xr(4), geo.yS(0)); c.closePath(); c.fillStyle = 'rgba(214,222,255,0.10)'; c.fill();
+  c.beginPath(); for (let z = 0; z < 4.001; z += 0.04) z ? c.lineTo(xr(z), geo.yS(P(z)[0])) : c.moveTo(xr(0), geo.yS(P(0)[0])); c.strokeStyle = 'rgba(214,222,255,0.65)'; c.lineWidth = 1.6; c.stroke();
+  c.beginPath(); for (let k = 0; k <= s.n; k += 2) { const X = xr(s.cz[k]), Y = geo.yS(s.cW[k] / 3); k ? c.lineTo(X, Y) : c.moveTo(X, Y); } c.strokeStyle = 'rgba(255,179,64,0.9)'; c.lineWidth = 2; c.stroke();
+  RFQ.zH.forEach((z, j) => { const X = xr(z), Y = geo.yS(shims[j]); c.beginPath(); c.arc(X, Y, 10, 0, 2 * Math.PI); c.fillStyle = '#e6eaff'; c.fill(); c.strokeStyle = '#0a0f2c'; c.lineWidth = 2; c.stroke(); txt(String(j + 1), X, Y + 0.5, 'center', '#0a0f2c', '700 11px'); });
+  const yt = sc.y0 + sc.h + 10; for (const z of [0, 1, 2, 3, 4]) txt(z + ' m', xr(z), yt, z === 4 ? 'right' : 'center', CV.label, '600 11px');
+  c.setTransform(1, 0, 0, 1, 0, 0);
+}
+function spawnRfq(base) { for (let k = 0; k < RFQ_PER; k++) { const i = (Math.random() * NRFQ) | 0; live.push({ i, t0:base, k:0, lead:k === 0, u:Math.random() < 0.5 }); } }
+function prefillRfq() { live.length = 0; rfqClock = 0; rfqBase = 0; if (!sim.spark) for (let b = 1; b * RF_T < sim.n * CELL_T + 0.5; b++) spawnRfq(-b * RF_T); }
+function frameRfq(dt, now) {
+  const s = sim, { xr } = geo;
+  bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.drawImage(cache, 0, 0); bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const pulse = reduceMotion ? 0.5 : 0.5 + 0.5 * Math.sin(now * 0.009);
+  rfqClock += dt * (reduceMotion ? 0.4 : 1);
+  flash[0] *= Math.exp(-dt * 5);
+  if (!s.spark) { const X = xr(s.len), Y = geo.yU(0), r = 26, a = Math.min(0.85, 0.1 + flash[0] * 0.06), g = bctx.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, `rgba(228,217,255,${a})`); g.addColorStop(1, 'rgba(228,217,255,0)'); bctx.fillStyle = g; bctx.fillRect(X - r, Y - r, 2 * r, 2 * r); }
+  for (const j of hintSlots) haloS(j, '#ffd27a', 0.35 + 0.45 * pulse, 2.5);
+  if (hover >= 0 && dragJ < 0) haloS(hover, '#ffffff', 0.4, 1.5);
+  const act = dragJ >= 0 ? dragJ : cursor >= 0 && document.activeElement === cvT ? cursor : -1;
+  if (act >= 0) { haloS(act, '#9fb0ff', 0.95, 2);
+    const X = xr(RFQ.zH[act]), Y = geo.yS(shims[act]), up = Y - 18 > geo.strips[1].y0 + 4; bctx.font = '700 12px "Atkinson Hyperlegible", system-ui, sans-serif'; bctx.textAlign = act === 5 ? 'right' : 'center'; bctx.textBaseline = up ? 'bottom' : 'top'; bctx.fillStyle = '#eef1ff'; bctx.fillText(pc(shims[act]), act === 5 ? X + 10 : X, up ? Y - 17 : Y + 17); }
+  tctx.setTransform(1, 0, 0, 1, 0, 0); tctx.globalCompositeOperation = 'destination-out'; tctx.fillStyle = `rgba(0,0,0,${1 - Math.pow(0.62, dt * 60)})`; tctx.fillRect(0, 0, cvT.width, cvT.height); tctx.globalCompositeOperation = 'lighter';
+  if (s.spark) { live.length = 0; rfqBase = rfqClock;
+    if (Math.random() < dt * 9) { const X = xr(Math.random() * s.len), Y = geo.yU(Math.random() < 0.5 ? 0.9 : -0.9); SND.loss(); for (let k = 0; k < 16; k++) addSpark(X, Y, (Math.random() - 0.5) * 160, (Y > geo.yU(0) ? -1 : 1) * Math.random() * 200, 0.15 + Math.random() * 0.25, '190,215,255', 1.6); } }
+  else while (rfqClock >= rfqBase) { if (live.length < 700) spawnRfq(rfqBase); rfqBase += RF_T; }
+  const Rs = sprites[0].width / dpr * 0.8, hh = Rs / 2, put = (spr, X, Y) => tctx.drawImage(spr, (X - hh) * dpr, (Y - hh) * dpr, Rs * dpr, Rs * dpr);
+  for (let n = live.length - 1; n >= 0; n--) {
+    const p = live[n], i = p.i, a = rfqClock - p.t0, end = s.end[i], at = k => k * CELL_T + Math.max(-200, Math.min(230, rfqDev(i, k))) / 360 * RF_T;
+    if (p.k > end) p.k = end;
+    while (p.k < end && a >= at(p.k + 1)) p.k++;
+    if (a < at(0)) continue;
+    const k = p.k, done = k >= end, dev = rfqDev(i, k), f = done ? 0 : Math.max(0, Math.min(1, (a - at(k)) / Math.max(0.002, at(k + 1) - at(k))));
+    const z = done ? s.cz[end] : s.cz[k] + (s.cz[k + 1] - s.cz[k]) * f, A = s.status[i] === 2 ? (s.plane[i] ? s.Y : s.X) : p.u ? s.X : s.Y, o = i * s.Q + k, u = A[o] + (done ? 0 : (A[o + 1] - A[o]) * f), X = xr(z);
+    if (done) {
+      if (s.status[i] === 2) { SND.loss(); const Y = geo.yU(s.side[i] * 0.9); for (let q = 0; q < 4; q++) addSpark(X, Y, 20 + Math.random() * 80, (Math.random() - 0.5) * 120, 0.2 + Math.random() * 0.3, CV.heat, 1.4); }
+      else if (s.status[i] === 0) { flash[0] += 1; if (p.lead) SND.pulse(1, 0); }
+      live.splice(n, 1); continue;
+    }
+    const lost = Math.abs(dev) > 185, spr = lost ? sprites[10] : sprites[Math.min(9, Math.round(s.WW[o] / 3 * 9))];
+    if (Math.abs(u) < 1.5) put(spr, X, geo.yU(u)); if (!lost) put(spr, X, geo.yPh(dev));
+  }
+  for (let n = sparks.length - 1; n >= 0; n--) { const sp = sparks[n]; sp.life -= dt; if (sp.life <= 0) { sparks.splice(n, 1); continue; }
+    tctx.strokeStyle = `rgba(${sp.rgb},${sp.life / sp.max})`; tctx.lineWidth = sp.size * dpr; tctx.beginPath(); tctx.moveTo(sp.x * dpr, sp.y * dpr); sp.x += sp.vx * dt; sp.y += sp.vy * dt; tctx.lineTo(sp.x * dpr, sp.y * dpr); tctx.stroke(); }
+  tctx.globalCompositeOperation = 'source-over';
+}
 
 // ---------- input ----------
 function slotAt(clientX, clientY) {
@@ -1424,14 +2042,16 @@ function slotAt(clientX, clientY) {
 }
 function setCfg(k, t) {
   if (isFixed(k)) { if (level.bend) $('bField').focus(); return; }
+  SND.place(t);
+  if (level.single && t !== '-') cfg.fill('-');
   cfg[k] = t; save.builds[level.id] = cfg.join(''); persist();
-  const colors = { F: CV.f, D: CV.d, R: CV.rf, '-': '#c8d0ff' };
+  const colors = { S: CV.sol, F: CV.f, D: CV.d, R: CV.rf, '-': '#c8d0ff' };
   if (!reduceMotion) pulses.push({ k, t0: performance.now(), col: colors[t] });
   recompute();
 }
 function place(k) { if (k < 0) return; const t = tool === 'X' ? '-' : tool; setCfg(k, cfg[k] === t ? '-' : t); }
 cvT.addEventListener('pointerdown', e => {
-  if (isCyc()) {
+  if (hasKnobs()) {
     const [X, Y] = localXY(e), j = shimAt(X, Y);
     if (j >= 0) { dragJ = j; cursor = j; try { cvT.setPointerCapture(e.pointerId); } catch (_) {} setShim(j, geo.sOfY(Y)); }
     return;
@@ -1439,41 +2059,42 @@ cvT.addEventListener('pointerdown', e => {
   const k = slotAt(e.clientX, e.clientY); if (k >= 0) { cursor = k; place(k); }
 });
 cvT.addEventListener('pointermove', e => {
-  if (isCyc()) { const [X, Y] = localXY(e); if (dragJ >= 0) setShim(dragJ, geo.sOfY(Y)); else if (e.pointerType === 'mouse') hover = shimAt(X, Y); return; }
+  if (hasKnobs()) { const [X, Y] = localXY(e); if (dragJ >= 0) setShim(dragJ, geo.sOfY(Y)); else if (e.pointerType === 'mouse') hover = shimAt(X, Y); return; }
   if (e.pointerType === 'mouse') hover = slotAt(e.clientX, e.clientY);
 });
 for (const ev of ['pointerup', 'pointercancel']) cvT.addEventListener(ev, () => { dragJ = -1; });
 cvT.addEventListener('pointerleave', () => hover = -1);
 // keep the page from scrolling while a finger drags a shim handle
-cvT.addEventListener('touchstart', e => { if (isCyc() && e.touches.length === 1) { const [X, Y] = localXY(e.touches[0]); if (shimAt(X, Y) >= 0) e.preventDefault(); } }, { passive: false });
+cvT.addEventListener('touchstart', e => { if (hasKnobs() && e.touches.length === 1) { const [X, Y] = localXY(e.touches[0]); if (shimAt(X, Y) >= 0) e.preventDefault(); } }, { passive: false });
 cvT.addEventListener('touchmove', e => { if (dragJ >= 0) e.preventDefault(); }, { passive: false });
 cvT.addEventListener('keydown', e => {
   const k = e.key;
-  if (isCyc()) {
-    const n = CYC.rS.length;
+  if (hasKnobs()) {
+    const n = shims.length;
     if (k === 'ArrowRight' || k === 'ArrowLeft') { cursor = cursor < 0 ? 0 : Math.max(0, Math.min(n - 1, cursor + (k === 'ArrowRight' ? 1 : -1))); e.preventDefault(); }
     else if (['ArrowUp', 'ArrowDown', 'PageUp', 'PageDown'].includes(k) && cursor >= 0) {
-      setShim(cursor, shims[cursor] + (k.startsWith('Page') ? 4 : 1) * SHIM_STEP * (k === 'ArrowUp' || k === 'PageUp' ? 1 : -1)); e.preventDefault();
+      setShim(cursor, shims[cursor] + (k.startsWith('Page') ? 4 : 1) * knobStep() * (k === 'ArrowUp' || k === 'PageUp' ? 1 : -1)); e.preventDefault();
     }
     return;
   }
   if (k === 'ArrowRight' || k === 'ArrowLeft') { cursor = cursor < 0 ? 0 : Math.max(0, Math.min(level.N - 1, cursor + (k === 'ArrowRight' ? 1 : -1))); e.preventDefault(); }
   else if ((k === 'Enter' || k === ' ') && cursor >= 0) { place(cursor); e.preventDefault(); }
   else if ((k === 'Delete' || k === 'Backspace') && cursor >= 0) { setCfg(cursor, '-'); e.preventDefault(); }
-  else if (k.length === 1 && 'fdr'.includes(k.toLowerCase())) { const t = k.toUpperCase(); if (level.tools.includes(t)) { tool = t; renderTools(); } }
+  else if (k.length === 1 && 'fdrs'.includes(k.toLowerCase())) { const t = k.toUpperCase(); if (level.tools.includes(t)) { tool = t; renderTools(); } }
 });
 cvT.addEventListener('focus', () => { if (cursor < 0) cursor = 0; });
 $('clear').onclick = () => {
-  if (isCyc()) { shims = CYC.rS.map(() => 0); save.shims[level.id] = shims.slice(); persist(); recompute(); return; }
+  if (hasKnobs()) { shims = knobX().map(knobDef); if (isRfq()) { field = level.dial.def; $('bField').value = field; save.field[level.id] = field; } save.shims[level.id] = shims.slice(); persist(); recompute(); return; }
   cfg = cfg.map((c, k) => isFixed(k) ? c : '-'); save.builds[level.id] = cfg.join(''); persist(); recompute(); };
 $('envT').onchange = e => { showEnv = e.target.checked; drawStatic(); };
 let rafQ = 0;
 const soon = () => { if (!rafQ) rafQ = requestAnimationFrame(() => { rafQ = 0; recompute(); }); };
-function curLabel() { $('curLbl').textContent = current < 0.01 ? 'Off' : current < 0.4 ? 'Low' : current < 0.8 ? 'Medium' : current > 0.995 ? 'Full' : 'High'; }
+function curLabel() { $('curLbl').textContent = T(current < 0.01 ? 'Off' : current < 0.4 ? 'Low' : current < 0.8 ? 'Medium' : current > 0.995 ? 'Full' : 'High'); }
 $('current').oninput = e => { if (!level.current) return; current = e.target.value / 100; save.current = current; persist(); curLabel(); soon(); };
 function setField(b) {
   const dl = level.dial; if (!dl) return;
   field = +Math.max(dl.min, Math.min(dl.max, Math.round(b / dl.step) * dl.step)).toFixed(6);
+  SND.dial((field - dl.min) / (dl.max - dl.min));
   $('bField').value = field; save.field[level.id] = field; persist(); soon();
 }
 $('bField').oninput = e => { if (level.dial) setField(+e.target.value); };
@@ -1489,14 +2110,28 @@ for (const [id, v] of [['poleFlat', false], ['poleHills', true]]) $(id).onclick 
   if (!isCyc() || hills === v) return;
   hills = v; save.hills[level.id] = v; persist(); renderPole(); recompute();
 };
+function renderAudio() { for (const [id, v, n] of [['sndBtn', SND.on, 'Sound'], ['musBtn', SND.music, 'Music']]) { $(id).setAttribute('aria-pressed', String(v)); $(id).setAttribute('aria-label', T(n)); $(id).title = T(n); } }
+$('sndBtn').onclick = () => { SND.setOn(!SND.on); save.sound = SND.on; persist(); renderAudio(); };
+$('musBtn').onclick = () => { SND.setMusic(!SND.music); save.music = SND.music; persist(); renderAudio(); };
+for (const ev of ['pointerup', 'keydown', 'input']) document.addEventListener(ev, () => SND.wake(), true);
+$('start').onclick = () => document.querySelector('.mission').classList.remove('open');
+$('task').onclick = () => document.querySelector('.mission').classList.toggle('open');
+$('hintBtn').onclick = () => { hintOpen = !hintOpen; renderHint(); };
+$('lang').onclick = () => { const ks = Object.keys(LANGS); lang = ks[(ks.indexOf(lang) + 1) % ks.length]; save.lang = lang; persist(); $('banner').classList.remove('show'); applyLang(); renderTexts(); recompute(true); };
 $('bClose').onclick = () => $('banner').classList.remove('show');
 $('bNext').onclick = () => { const next = LEVELS[LEVELS.indexOf(level) + 1]; if (next) setLevel(next.id); window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); };
 new ResizeObserver(() => { const w = Math.round(stage.getBoundingClientRect().width); if (w && w !== W) layout(); }).observe(stage);
 window.matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => { renderNav(); renderGoals(); });
 
-setLevel(save.level || 1);
+{ // language: link (#de), then last choice, then browser setting
+  const want = [location.hash.slice(1), save.lang, (navigator.language || '').slice(0, 2)].find(l => LANGS[l]); if (want) lang = want;
+}
+if (window.__test) window.__snd = SND, window.__rfq = { adv:rfqAdvice, get s() { return shims; }, get st() { return stars(7); }, res:() => res, f:() => field };
+SND.restore(save.sound === true, save.music === true);
+applyLang(); setLevel(save.level || 6, false);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => drawStatic());
 requestAnimationFrame(frame);
 })();
 </script>
-</body></html>
+</body>
+</html>
